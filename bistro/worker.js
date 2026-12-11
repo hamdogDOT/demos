@@ -77,8 +77,11 @@ ${Gt}${Xr}
 @compute @workgroup_size(64)
 fn scatter(@builtin(global_invocation_id) id: vec3<u32>) {
   if (id.x >= params.x) { return; }
-  let u = updates[id.x];
-  instances[u.index] = u.transform;
+  // field by field (Adreno whole-struct storage bug, tools/test/shell/transform_load.test.mjs)
+  let k = updates[id.x].index;
+  instances[k].pos = updates[id.x].transform.pos;
+  instances[k].scale = updates[id.x].transform.scale;
+  instances[k].rot = updates[id.x].transform.rot;
 }
 `,Zr=`
 ${Ht}
@@ -103,6 +106,16 @@ fn qrot(q: vec4<f32>, v: vec3<f32>) -> vec3<f32> {
 
 struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) n: vec3<f32> }
 
+// Field by field, never the whole struct at once: Adreno 8xx WebGPU (Chrome 158) reads a whole
+// Transform from storage wrong and every static mesh vanished (tools/test/shell/transform_load.test.mjs).
+fn load_xf(i: u32) -> Transform {
+  var t: Transform;
+  t.pos = instances[i].pos;
+  t.scale = instances[i].scale;
+  t.rot = instances[i].rot;
+  return t;
+}
+
 fn shade(vi: u32, t: Transform) -> VsOut {
   let local = CORNERS[INDICES[vi]] * t.scale;
   let world = qrot(t.rot, local) + t.pos;
@@ -114,12 +127,12 @@ fn shade(vi: u32, t: Transform) -> VsOut {
 
 @vertex
 fn vs(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VsOut {
-  return shade(vi, instances[dh.instance_base + ii]);
+  return shade(vi, load_xf(dh.instance_base + ii));
 }
 
 @vertex
 fn vs_indexed(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VsOut {
-  return shade(vi, instances[indices[dh.instance_base + ii]]);
+  return shade(vi, load_xf(indices[dh.instance_base + ii]));
 }
 
 override HDR: bool = false; // B2a: linear out for the HDR main pass (render-post)
