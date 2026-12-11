@@ -5,13 +5,13 @@
     "field": 1,
     "layout": 2,
     "meta": 1,
-    "msg": 1,
+    "msg": 2,
     "world": 1
   },
   "engineVersion": "0.0.1",
   "coreMib": 16,
   "pages": 256,
-  "schemaHash": 1402196510,
+  "schemaHash": 345168342,
   "capacities": {
     "maxEntities": 32768,
     "maxRenderSlots": 32768,
@@ -24,7 +24,9 @@
   },
   "features": [
     "anim",
+    "asset-cache",
     "asset-image",
+    "asset-ktx2",
     "asset-mesh",
     "audio",
     "input-actions",

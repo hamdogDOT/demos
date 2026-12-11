@@ -5,13 +5,13 @@
     "field": 1,
     "layout": 2,
     "meta": 1,
-    "msg": 1,
+    "msg": 2,
     "world": 1
   },
   "engineVersion": "0.0.1",
   "coreMib": 64,
   "pages": 1024,
-  "schemaHash": 1895151713,
+  "schemaHash": 2008504289,
   "capacities": {
     "maxEntities": 262144,
     "maxRenderSlots": 262144,
@@ -23,6 +23,7 @@
     "maxMaterials": 4096
   },
   "features": [
+    "asset-cache",
     "asset-image",
     "asset-ktx2",
     "asset-mesh",

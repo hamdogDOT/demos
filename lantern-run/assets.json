@@ -231,7 +231,7 @@
     },
     "13046875839804690213": {
       "kind": 3,
-      "artifact": "assets/b340f74c57aef3f2.wmat",
+      "artifact": "assets/760484a57c4ecddd.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -260,7 +260,7 @@
     },
     "12621763336840278842": {
       "kind": 3,
-      "artifact": "assets/6e64a50761ebdd60.wmat",
+      "artifact": "assets/545ef22c49d6e5e7.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -321,7 +321,7 @@
     },
     "13450030456850612708": {
       "kind": 3,
-      "artifact": "assets/dbe198b7f7e73c0e.wmat",
+      "artifact": "assets/42b31ec9fedecd96.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -462,7 +462,7 @@
     },
     "10971460395874845957": {
       "kind": 3,
-      "artifact": "assets/148dfad044cbb1a1.wmat",
+      "artifact": "assets/083a4cde9de7ae21.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -555,7 +555,7 @@
     },
     "13413228950237397407": {
       "kind": 3,
-      "artifact": "assets/d8eda1d3d12e026a.wmat",
+      "artifact": "assets/6c10011698d2f448.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -624,7 +624,7 @@
     },
     "17934418675441018495": {
       "kind": 3,
-      "artifact": "assets/2503425b9337674b.wmat",
+      "artifact": "assets/255c5236c52518d6.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -765,7 +765,7 @@
     },
     "12314977114830710022": {
       "kind": 3,
-      "artifact": "assets/3d82dd9cdc9da566.wmat",
+      "artifact": "assets/177534e935b28b67.wmat",
       "offset": 0,
       "length": 136,
       "deps": [
@@ -856,7 +856,7 @@
     },
     "9377406152477826652": {
       "kind": 3,
-      "artifact": "assets/367a1e70b0094284.wmat",
+      "artifact": "assets/ce60dbed9590498c.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -949,187 +949,207 @@
     },
     "9630024362704383412": {
       "kind": 2,
-      "artifact": "assets/65c31693f2a1fae8.png",
+      "artifact": "assets/1d4d42019e915ef7.ktx2",
       "offset": 0,
-      "length": 227418,
+      "length": 39678,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "16252733456585104773": {
       "kind": 2,
-      "artifact": "assets/5593493577c58bc3.png",
+      "artifact": "assets/9da9413b5953c9a3.ktx2",
       "offset": 0,
-      "length": 1514,
+      "length": 1498,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "12871176548047340832": {
       "kind": 2,
-      "artifact": "assets/7132056bc60a4b9e.png",
+      "artifact": "assets/2266d0823b7a30a0.ktx2",
       "offset": 0,
-      "length": 644438,
+      "length": 220474,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "18436634815727493488": {
       "kind": 2,
-      "artifact": "assets/de467b003a7cbd59.png",
+      "artifact": "assets/3db65eb2a131b9fd.ktx2",
       "offset": 0,
-      "length": 215555,
+      "length": 36802,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "10267702607877826606": {
       "kind": 2,
-      "artifact": "assets/6473344060dff6ad.png",
+      "artifact": "assets/6c1545733f0c6e53.ktx2",
       "offset": 0,
-      "length": 129638,
+      "length": 77778,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "10317958625970101900": {
       "kind": 2,
-      "artifact": "assets/973864333ee3f889.png",
+      "artifact": "assets/cfe7bcc7f7344e70.ktx2",
       "offset": 0,
-      "length": 473225,
+      "length": 207488,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "11286748028647134757": {
       "kind": 2,
-      "artifact": "assets/4d87590583802dca.png",
+      "artifact": "assets/0fae0e12c9a9f3b8.ktx2",
       "offset": 0,
-      "length": 229331,
+      "length": 36680,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "10032150173913302460": {
       "kind": 2,
-      "artifact": "assets/9b82489ba7ca5664.png",
+      "artifact": "assets/ac8d8aa7efce2711.ktx2",
       "offset": 0,
-      "length": 1514,
+      "length": 1501,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "9839592615176962665": {
       "kind": 2,
-      "artifact": "assets/f79c9d621b226643.png",
+      "artifact": "assets/6a7f244d113ecb73.ktx2",
       "offset": 0,
-      "length": 446860,
+      "length": 200640,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "11029574501534646709": {
       "kind": 2,
-      "artifact": "assets/59224dae1c4137e0.png",
+      "artifact": "assets/f32f1e4d723d3444.ktx2",
       "offset": 0,
-      "length": 148156,
+      "length": 24799,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "10312104758451072985": {
       "kind": 2,
-      "artifact": "assets/19822004c10fb71f.png",
+      "artifact": "assets/f6b0e5d6c14bbd99.ktx2",
       "offset": 0,
-      "length": 2294,
+      "length": 2155,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "10572957130935426441": {
       "kind": 2,
-      "artifact": "assets/1b5249cfed66fdb4.png",
+      "artifact": "assets/e73def6a035f3b53.ktx2",
       "offset": 0,
-      "length": 319173,
+      "length": 141930,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "12389843759942036133": {
       "kind": 2,
-      "artifact": "assets/dce41dbf6809a8b3.png",
+      "artifact": "assets/de91d610f707ac97.ktx2",
       "offset": 0,
-      "length": 72705,
+      "length": 26958,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "12024846586088460529": {
       "kind": 2,
-      "artifact": "assets/c01befa29a588304.png",
+      "artifact": "assets/703210f6f845a359.ktx2",
       "offset": 0,
-      "length": 4205,
+      "length": 2840,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "10005973990256549807": {
       "kind": 2,
-      "artifact": "assets/d1587e989efbdf59.png",
+      "artifact": "assets/04dec0337cb5ff4b.ktx2",
       "offset": 0,
-      "length": 228187,
+      "length": 153070,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "14528714866622568487": {
       "kind": 2,
-      "artifact": "assets/cb47668917675148.png",
+      "artifact": "assets/a7826eb3502477df.ktx2",
       "offset": 0,
-      "length": 34802,
+      "length": 12286,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "16364912050329876885": {
       "kind": 2,
-      "artifact": "assets/bc97be800d4b0ad0.png",
+      "artifact": "assets/ffa40a58bed28875.ktx2",
       "offset": 0,
-      "length": 137434,
+      "length": 37167,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "16946424307814779877": {
       "kind": 2,
-      "artifact": "assets/a5dbbed0d987f264.png",
+      "artifact": "assets/e7743b560a62b738.ktx2",
       "offset": 0,
-      "length": 175625,
+      "length": 114917,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "14583867760132712020": {
       "kind": 2,
-      "artifact": "assets/6986bba044540d67.png",
+      "artifact": "assets/10851b53ffccbfd8.ktx2",
       "offset": 0,
-      "length": 546039,
+      "length": 248145,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "10466136699837152486": {
       "kind": 2,
-      "artifact": "assets/2fe60cc32a112525.png",
+      "artifact": "assets/6795de7ed75ef8da.ktx2",
       "offset": 0,
-      "length": 404124,
+      "length": 362455,
       "deps": [],
-      "residentKib": 2192,
+      "residentKib": 731,
+      "format": "ktx2",
       "srgb": false
     },
     "18127698953310989311": {
       "kind": 3,
-      "artifact": "assets/1f64613fdf86c7ad.wmat",
+      "artifact": "assets/f97bc2cc71d4d832.wmat",
       "offset": 0,
       "length": 136,
       "deps": [
@@ -1148,7 +1168,7 @@
     },
     "16389389955827959346": {
       "kind": 3,
-      "artifact": "assets/8dc06fb23bd52e53.wmat",
+      "artifact": "assets/fb9882fe968e2231.wmat",
       "offset": 0,
       "length": 120,
       "deps": [],
@@ -1164,16 +1184,17 @@
     },
     "10603183555912944604": {
       "kind": 2,
-      "artifact": "assets/60ad29db67aab3f1.png",
+      "artifact": "assets/89d480bec89b2844.ktx2",
       "offset": 0,
-      "length": 71853,
+      "length": 53320,
       "deps": [],
-      "residentKib": 8192,
+      "residentKib": 2731,
+      "format": "ktx2",
       "srgb": true
     },
     "12972064153127286879": {
       "kind": 3,
-      "artifact": "assets/692988653364c067.wmat",
+      "artifact": "assets/6548e850b2bd8d5b.wmat",
       "offset": 0,
       "length": 152,
       "deps": [
@@ -1194,7 +1215,7 @@
     },
     "10972188463558178319": {
       "kind": 3,
-      "artifact": "assets/d00b10401340ef6e.wmat",
+      "artifact": "assets/28dfbce1d8cc16d9.wmat",
       "offset": 0,
       "length": 120,
       "deps": [],
@@ -1210,34 +1231,37 @@
     },
     "13250034915991226079": {
       "kind": 2,
-      "artifact": "assets/bb532f5221a784d4.png",
+      "artifact": "assets/6bebfd3c86ba286e.ktx2",
       "offset": 0,
-      "length": 80644,
+      "length": 20787,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": true
     },
     "14526845020315599321": {
       "kind": 2,
-      "artifact": "assets/c200199ace22caf7.png",
+      "artifact": "assets/23e24b90a176536a.ktx2",
       "offset": 0,
-      "length": 133530,
+      "length": 88995,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "17020040211198731360": {
       "kind": 2,
-      "artifact": "assets/a6be33e3c0f8a9be.png",
+      "artifact": "assets/f40b1e114df535d0.ktx2",
       "offset": 0,
-      "length": 433040,
+      "length": 147609,
       "deps": [],
-      "residentKib": 1024,
+      "residentKib": 342,
+      "format": "ktx2",
       "srgb": false
     },
     "13752697352697499269": {
       "kind": 3,
-      "artifact": "assets/eb99915afdca09db.wmat",
+      "artifact": "assets/ffd9c8746fb231dd.wmat",
       "offset": 0,
       "length": 120,
       "deps": [],
@@ -1253,7 +1277,7 @@
     },
     "16651096753001951044": {
       "kind": 3,
-      "artifact": "assets/9c2fb90d473f8c50.wmat",
+      "artifact": "assets/efc54d344e35cc54.wmat",
       "offset": 0,
       "length": 120,
       "deps": [],
@@ -1269,7 +1293,7 @@
     },
     "11501373271438426768": {
       "kind": 3,
-      "artifact": "assets/4a671af83abd9b57.wmat",
+      "artifact": "assets/bb5ecb1917979d1d.wmat",
       "offset": 0,
       "length": 128,
       "deps": [
@@ -1287,11 +1311,12 @@
     },
     "9604263226444335598": {
       "kind": 2,
-      "artifact": "assets/0298bc5202c3f3ba.png",
+      "artifact": "assets/99f03f9ca791b003.ktx2",
       "offset": 0,
-      "length": 26764,
+      "length": 35737,
       "deps": [],
-      "residentKib": 4096,
+      "residentKib": 1366,
+      "format": "ktx2",
       "srgb": true
     },
     "14293834794982306199": {
