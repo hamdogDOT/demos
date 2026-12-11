@@ -1,0 +1,129 @@
+{
+  "abi": {
+    "asset": 1,
+    "draw": 1,
+    "field": 1,
+    "layout": 2,
+    "meta": 1,
+    "msg": 1,
+    "world": 1
+  },
+  "engineVersion": "0.0.1",
+  "coreMib": 64,
+  "pages": 1024,
+  "schemaHash": 288569229,
+  "capacities": {
+    "maxEntities": 262144,
+    "maxRenderSlots": 262144,
+    "streamRows": 131072,
+    "l1UpdatesCap": 8192,
+    "ringSlotsCap": 2048,
+    "maxAssets": 16384,
+    "maxMeshes": 16384,
+    "maxMaterials": 4096
+  },
+  "features": [
+    "asset-image",
+    "asset-ktx2",
+    "asset-mesh",
+    "hierarchy",
+    "render-bloom",
+    "render-lightmap",
+    "render-pbr",
+    "render-post",
+    "render-shadow"
+  ],
+  "regions": [
+    {
+      "id": 1,
+      "name": "guard",
+      "offset": 0,
+      "size": 65536,
+      "flags": 0
+    },
+    {
+      "id": 2,
+      "name": "static",
+      "offset": 65536,
+      "size": 65536,
+      "flags": 0
+    },
+    {
+      "id": 4,
+      "name": "input_ring",
+      "offset": 131072,
+      "size": 262144,
+      "flags": 0
+    },
+    {
+      "id": 5,
+      "name": "event_ring",
+      "offset": 393216,
+      "size": 262144,
+      "flags": 0
+    },
+    {
+      "id": 3,
+      "name": "control",
+      "offset": 720896,
+      "size": 65536,
+      "flags": 0
+    },
+    {
+      "id": 6,
+      "name": "ecs_cmd",
+      "offset": 786432,
+      "size": 1048576,
+      "flags": 0
+    },
+    {
+      "id": 7,
+      "name": "entities",
+      "offset": 1835008,
+      "size": 2097152,
+      "flags": 1
+    },
+    {
+      "id": 8,
+      "name": "chunks",
+      "offset": 3932160,
+      "size": 29360128,
+      "flags": 1
+    },
+    {
+      "id": 9,
+      "name": "arena0",
+      "offset": 33292288,
+      "size": 8388608,
+      "flags": 2
+    },
+    {
+      "id": 10,
+      "name": "arena1",
+      "offset": 41680896,
+      "size": 8388608,
+      "flags": 2
+    },
+    {
+      "id": 11,
+      "name": "scratch",
+      "offset": 50069504,
+      "size": 2097152,
+      "flags": 2
+    },
+    {
+      "id": 12,
+      "name": "assets",
+      "offset": 52166656,
+      "size": 524288,
+      "flags": 1
+    },
+    {
+      "id": 13,
+      "name": "spare",
+      "offset": 52690944,
+      "size": 14417920,
+      "flags": 0
+    }
+  ]
+}

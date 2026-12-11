@@ -1,0 +1,43 @@
+# Bistro sample: third-party assets
+
+Nothing listed here is committed to this repository. `node tools/bistro/prepare.mjs` fetches and
+converts the files into `samples/bistro/weft/assets/` (git-ignored).
+
+## Amazon Lumberyard Bistro (interior)
+
+- Title: Amazon Lumberyard Bistro, Open Research Content Archive (ORCA)
+- Author: Amazon Lumberyard, 2017. Distributed by NVIDIA: <https://developer.nvidia.com/orca/amazon-lumberyard-bistro>
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/>
+  (the archive's `LICENSE.txt`; the ORCA page states "Creative Commons CC-BY 4.0", checked 2026-12-10)
+- Version used: `Bistro_v5_2.zip`, file `BistroInterior.fbx` and its textures
+- Changes made by `tools/bistro/` and `weft cook`:
+  - format conversion: FBX to glTF 2.0 (Blender 4.2), DDS textures to PNG
+  - textures scaled down to at most 1,024 texels a side (default of `prepare.mjs`), normal maps flipped
+    from the DirectX to the OpenGL convention, then compressed to KTX2 (UASTC / ETC1S)
+  - materials rebuilt as glTF metallic-roughness from the texture naming convention; glass materials
+    given a fixed opacity (0.3, frosted glass 0.7); foliage, cloth and curtains made double-sided
+  - geometry merged per material and 16 m grid cell (static merge), vertex data quantised
+  - the lights and camera of the FBX are not used as they are (four point lights at the FBX light
+    positions with the sample's own intensities)
+
+Citation requested by the asset's README:
+
+```
+@misc{ORCAAmazonBistro,
+ title = {Amazon Lumberyard Bistro, Open Research Content Archive (ORCA)},
+ author = {Amazon Lumberyard},
+ year = {2017},
+ month = {July},
+ note = {\small \texttt{http://developer.nvidia.com/orca/amazon-lumberyard-bistro}},
+ url = {http://developer.nvidia.com/orca/amazon-lumberyard-bistro}
+}
+```
+
+## studio_small_08_1k.hdr
+
+Poly Haven "Studio Small 08", CC0 (the same file as `samples/pbr`, see `samples/pbr/ATTRIBUTION.md`).
+Used for ambient light only.
+
+## Tools (not redistributed)
+
+Blender 4.2 LTS (GPL) is run once, offline, as a converter. No Blender code or data ships with the demo.

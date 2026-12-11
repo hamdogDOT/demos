@@ -1,0 +1,10 @@
+var m={Mesh:1,Texture:2,Material:3,Atlas:4,AnimClip:5,Skeleton:6,Audio:7,Zone:8,Prefab:9,TileLayer:10,Font:11,Blob:12,Environment:13,Collision:14,Lightmap:15,Navmesh:16},p={NotInManifest:1,NoLoader:2,Fetch:3,Decode:4,TooLarge:5},v=`
+@group(0) @binding(0) var src: texture_2d<f32>;
+@group(0) @binding(1) var samp: sampler;
+struct O { @builtin(position) p: vec4<f32>, @location(0) uv: vec2<f32> }
+@vertex fn vs(@builtin(vertex_index) i: u32) -> O {
+  let uv = vec2(f32((i << 1u) & 2u), f32(i & 2u));
+  return O(vec4(uv * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0), uv);
+}
+@fragment fn fs(i: O) -> @location(0) vec4<f32> { return textureSample(src, samp, i.uv); }
+`;function g(e){let t=e.device,i=new Map,n=null;return{generate(u,r,o){let l=i.get(r);if(!l){let a=t.createShaderModule({code:v,label:"mip"});l=t.createRenderPipeline({layout:"auto",vertex:{module:a,entryPoint:"vs"},fragment:{module:a,entryPoint:"fs",targets:[{format:r}]}}),i.set(r,l)}n??=t.createSampler({minFilter:"linear",magFilter:"linear"});let c=t.createCommandEncoder();for(let a=1;a<o;a++){let d=t.createBindGroup({layout:l.getBindGroupLayout(0),entries:[{binding:0,resource:u.createView({baseMipLevel:a-1,mipLevelCount:1})},{binding:1,resource:n}]}),s=c.beginRenderPass({colorAttachments:[{view:u.createView({baseMipLevel:a,mipLevelCount:1}),loadOp:"clear",storeOp:"store"}]});s.setPipeline(l),s.setBindGroup(0,d),s.draw(3),s.end()}t.queue.submit([c.finish()])}}}function f(e){let t=e.seam;!t||t.kind!=="webgpu"||!e.ext||e.ext.mips||(e.ext.mips=g(t))}var h=e=>createImageBitmap(e,{premultiplyAlpha:"none",colorSpaceConversion:"none"});function b(e){f(e.gpu);let t=e.decode??h;e.addLoader({kind:m.Texture,async load(i,n){let u=await e.fetchBytes(i,n),r;try{r=await t(u)}catch{throw{assetError:p.Decode}}if(n.aborted)throw r.close(),n.reason??new Error("aborted");let o;try{if(r.width>e.gpu.maxTextureSize||r.height>e.gpu.maxTextureSize)throw{assetError:p.TooLarge};o=e.gpu.createTexture(r,{srgb:i.srgb??!0,mips:i.mips??!0})}finally{r.close()}return{resource:o,residentKib:Math.ceil(o.width*o.height*4*(i.mips??!0?4:3)/3/1024)}}})}export{b as installWorker};

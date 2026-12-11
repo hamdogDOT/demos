@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bistro</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+    #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+    #hud { position: fixed; left: 8px; top: 8px; pointer-events: none; text-shadow: 0 1px 2px #000; }
+    #stats { margin-top: 4px; padding: 4px 6px; background: #0008; border-radius: 3px; font: 12px/1.35 ui-monospace, Consolas, monospace; white-space: pre; }
+    #stats:empty { display: none; }
+    #ui { position: fixed; inset: 0; pointer-events: none; } /* DOM menus (dialog, inventory) mount here */
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud"><div id="status">loading…</div><div id="stats"></div></div>
+  <div id="ui"></div>
+  
+  <script>window.__weftWorker=new Worker("./worker.js",{type:"module",name:"weft-game"}),window.__weftWorkerEarly=[],window.__weftWorker.onmessage=function(e){window.__weftWorkerEarly.push(e)},window.__weftWorker.onerror=function(e){window.__weftWorkerError=e.message||"worker.js failed to load"};</script>
+  <script type="module" src="./main.js"></script>
+<style>#stats{display:none}</style><script>(()=>{const s=document.getElementById("status");if(!s)return;const f=()=>{s.style.display=s.textContent.startsWith("backend")?"none":""};new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true})})()</script><a href="ATTRIBUTION.txt" target="_blank" rel="noopener" style="position:fixed;right:8px;bottom:6px;font:12px sans-serif;color:#aab;opacity:.7;z-index:9">credits</a></body>
+</html>
