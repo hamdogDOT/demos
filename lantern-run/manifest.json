@@ -6,15 +6,15 @@
       "asset": 1,
       "draw": 1,
       "field": 1,
-      "layout": 2,
+      "layout": 1,
       "meta": 1,
-      "msg": 2,
+      "msg": 1,
       "world": 1
     },
     "engineVersion": "0.0.1",
     "coreMib": 16,
     "pages": 256,
-    "schemaHash": 345168342,
+    "schemaHash": 1565319269,
     "capacities": {
       "maxEntities": 32768,
       "maxRenderSlots": 32768,
@@ -32,6 +32,7 @@
       "asset-ktx2",
       "asset-mesh",
       "audio",
+      "foliage",
       "input-actions",
       "input-gamepad",
       "nav",
@@ -41,7 +42,10 @@
       "render-post",
       "render-shadow",
       "render-text",
-      "spatial"
+      "spatial",
+      "text-dynamic",
+      "ui-i18n",
+      "vfx"
     ],
     "regions": [
       {
@@ -73,8 +77,8 @@
         "flags": 0
       },
       {
-        "id": 39,
-        "name": "nav",
+        "id": 44,
+        "name": "foliage",
         "offset": 655360,
         "size": 65536,
         "flags": 0
@@ -143,24 +147,45 @@
         "flags": 0
       },
       {
+        "id": 39,
+        "name": "nav",
+        "offset": 11403264,
+        "size": 65536,
+        "flags": 0
+      },
+      {
         "id": 40,
         "name": "text",
-        "offset": 11403264,
+        "offset": 11468800,
         "size": 65536,
         "flags": 0
       },
       {
         "id": 36,
         "name": "spatial",
-        "offset": 11468800,
+        "offset": 11534336,
         "size": 1048576,
+        "flags": 0
+      },
+      {
+        "id": 41,
+        "name": "text_dyn",
+        "offset": 12582912,
+        "size": 65536,
+        "flags": 0
+      },
+      {
+        "id": 43,
+        "name": "vfx",
+        "offset": 12648448,
+        "size": 65536,
         "flags": 0
       },
       {
         "id": 13,
         "name": "spare",
-        "offset": 12517376,
-        "size": 4259840,
+        "offset": 12713984,
+        "size": 4063232,
         "flags": 0
       }
     ]

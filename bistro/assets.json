@@ -2,7 +2,7 @@
   "assets": {
     "4001": {
       "kind": 9,
-      "artifact": "assets/6e1204ff7f7fccd5.wpfb",
+      "artifact": "assets/3188eb8bccf0e3de.wpfb",
       "offset": 0,
       "length": 15784,
       "deps": [
@@ -230,13 +230,23 @@
     },
     "4003": {
       "kind": 15,
-      "artifact": "assets/0454cabd26bfbdd6.wlm",
+      "artifact": "assets/0bb787e222670899.wlm",
       "offset": 0,
       "length": 24,
       "deps": [
         "15324581010371211727"
       ],
       "residentKib": 1
+    },
+    "4010": {
+      "kind": 11,
+      "artifact": "assets/5e900c9331951b13.wfont",
+      "offset": 0,
+      "length": 88,
+      "deps": [
+        "12322686006048973702"
+      ],
+      "residentKib": 0
     },
     "10520321443202837502": {
       "kind": 3,
@@ -252,9 +262,9 @@
     },
     "17609144998490338830": {
       "kind": 1,
-      "artifact": "assets/fbc1a78af1c509eb.wmesh",
+      "artifact": "assets/caaa7136ba5df075.wmesh",
       "offset": 0,
-      "length": 50983,
+      "length": 50378,
       "deps": [],
       "residentKib": 90
     },
@@ -272,15 +282,15 @@
     },
     "9760994699570028115": {
       "kind": 1,
-      "artifact": "assets/c6828c7366027a19.wmesh",
+      "artifact": "assets/b8c56b3fa84545f8.wmesh",
       "offset": 0,
-      "length": 111602,
+      "length": 109480,
       "deps": [],
       "residentKib": 183
     },
     "17091650277522094561": {
       "kind": 3,
-      "artifact": "assets/07e67eead4ef30a2.wmat",
+      "artifact": "assets/c7adc61faad535cc.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -292,9 +302,9 @@
     },
     "12004759621021461927": {
       "kind": 1,
-      "artifact": "assets/22c90ced6094ba3e.wmesh",
+      "artifact": "assets/9705608a80f11db3.wmesh",
       "offset": 0,
-      "length": 763,
+      "length": 773,
       "deps": [],
       "residentKib": 1
     },
@@ -312,25 +322,25 @@
     },
     "9832917230679592584": {
       "kind": 1,
-      "artifact": "assets/57fedca1a631c7aa.wmesh",
+      "artifact": "assets/622c91bc5ee92dcb.wmesh",
       "offset": 0,
-      "length": 1452,
+      "length": 1411,
       "deps": [],
       "residentKib": 3
     },
     "16991349300973321105": {
       "kind": 1,
-      "artifact": "assets/d6ff41d35525c94a.wmesh",
+      "artifact": "assets/260389e9a9fdc34d.wmesh",
       "offset": 0,
-      "length": 224948,
+      "length": 226268,
       "deps": [],
       "residentKib": 405
     },
     "9338371947235248799": {
       "kind": 1,
-      "artifact": "assets/fb70409bd37cab2a.wmesh",
+      "artifact": "assets/e0dc3c6fa1dc052a.wmesh",
       "offset": 0,
-      "length": 99329,
+      "length": 99463,
       "deps": [],
       "residentKib": 176
     },
@@ -348,11 +358,11 @@
     },
     "13540978850991963242": {
       "kind": 1,
-      "artifact": "assets/86ffe45177fc48d7.wmesh",
+      "artifact": "assets/4dc2d628fd729967.wmesh",
       "offset": 0,
-      "length": 111414,
+      "length": 116418,
       "deps": [],
-      "residentKib": 190
+      "residentKib": 201
     },
     "18002972785153071166": {
       "kind": 3,
@@ -368,25 +378,25 @@
     },
     "14813497109515063314": {
       "kind": 1,
-      "artifact": "assets/87ce82bb8fb7c1a5.wmesh",
+      "artifact": "assets/ecfa86c9473dbad9.wmesh",
       "offset": 0,
-      "length": 465,
+      "length": 473,
       "deps": [],
       "residentKib": 1
     },
     "12847326720165599313": {
       "kind": 1,
-      "artifact": "assets/26dd688507cce1cc.wmesh",
+      "artifact": "assets/22d0b54c64e9acf4.wmesh",
       "offset": 0,
-      "length": 490234,
+      "length": 500902,
       "deps": [],
       "residentKib": 910
     },
     "9664955242405325837": {
       "kind": 1,
-      "artifact": "assets/4085540e3db7ccbb.wmesh",
+      "artifact": "assets/d0d502ad76dcb172.wmesh",
       "offset": 0,
-      "length": 1659,
+      "length": 1670,
       "deps": [],
       "residentKib": 3
     },
@@ -404,15 +414,15 @@
     },
     "9440382667008836217": {
       "kind": 1,
-      "artifact": "assets/ee0ae059e1a5f1b5.wmesh",
+      "artifact": "assets/a8659f80a0667ec0.wmesh",
       "offset": 0,
-      "length": 117979,
+      "length": 117879,
       "deps": [],
       "residentKib": 169
     },
     "15041439405984469368": {
       "kind": 3,
-      "artifact": "assets/a77bb77a8b2f0295.wmat",
+      "artifact": "assets/866be065d4744125.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -424,31 +434,31 @@
     },
     "17970504934015855966": {
       "kind": 1,
-      "artifact": "assets/fb407d071cefa39c.wmesh",
+      "artifact": "assets/c7693b04f433c80d.wmesh",
       "offset": 0,
-      "length": 24200,
+      "length": 24274,
       "deps": [],
-      "residentKib": 35
+      "residentKib": 36
     },
     "15767510201699014574": {
       "kind": 1,
-      "artifact": "assets/444421d7b2771f0e.wmesh",
+      "artifact": "assets/37f861c8e7cd91d3.wmesh",
       "offset": 0,
-      "length": 1541841,
+      "length": 1544682,
       "deps": [],
-      "residentKib": 3171
+      "residentKib": 3173
     },
     "17039993139986091027": {
       "kind": 1,
-      "artifact": "assets/801d32308101bcff.wmesh",
+      "artifact": "assets/79bad7d6244150d6.wmesh",
       "offset": 0,
-      "length": 414423,
+      "length": 415460,
       "deps": [],
-      "residentKib": 650
+      "residentKib": 651
     },
     "18246307040067436825": {
       "kind": 3,
-      "artifact": "assets/7d54c75dcad819bf.wmat",
+      "artifact": "assets/8cd81fd9f54c16be.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -460,25 +470,25 @@
     },
     "11266081909624174555": {
       "kind": 1,
-      "artifact": "assets/1d128b6910da8538.wmesh",
+      "artifact": "assets/264a3fbb3367db4c.wmesh",
       "offset": 0,
-      "length": 4510,
+      "length": 4535,
       "deps": [],
       "residentKib": 7
     },
     "11395764846134146856": {
       "kind": 1,
-      "artifact": "assets/e5b65e036fe1f0b5.wmesh",
+      "artifact": "assets/1f9776c191cdbceb.wmesh",
       "offset": 0,
-      "length": 315441,
+      "length": 316109,
       "deps": [],
       "residentKib": 550
     },
     "12026601536363646878": {
       "kind": 1,
-      "artifact": "assets/328a7f7c9fc69bf1.wmesh",
+      "artifact": "assets/752bc892e9d938b3.wmesh",
       "offset": 0,
-      "length": 24208,
+      "length": 24271,
       "deps": [],
       "residentKib": 41
     },
@@ -496,25 +506,25 @@
     },
     "18381426880566296704": {
       "kind": 1,
-      "artifact": "assets/72237775a378578c.wmesh",
+      "artifact": "assets/e99c1fc330baf17a.wmesh",
       "offset": 0,
-      "length": 3047,
+      "length": 3077,
       "deps": [],
       "residentKib": 5
     },
     "9817680615369741930": {
       "kind": 1,
-      "artifact": "assets/76392b1f6e05a03c.wmesh",
+      "artifact": "assets/5e47ab3cc8e37911.wmesh",
       "offset": 0,
-      "length": 747262,
+      "length": 751223,
       "deps": [],
       "residentKib": 1288
     },
     "9668181224570154765": {
       "kind": 1,
-      "artifact": "assets/fe6551acf0388ed3.wmesh",
+      "artifact": "assets/423461a3e0b42a16.wmesh",
       "offset": 0,
-      "length": 14530,
+      "length": 14637,
       "deps": [],
       "residentKib": 25
     },
@@ -532,11 +542,11 @@
     },
     "10415909424559125489": {
       "kind": 1,
-      "artifact": "assets/2703d0b0a4bebc00.wmesh",
+      "artifact": "assets/e14809f91a54a4bc.wmesh",
       "offset": 0,
-      "length": 200407,
+      "length": 200558,
       "deps": [],
-      "residentKib": 338
+      "residentKib": 339
     },
     "12186580359082383508": {
       "kind": 3,
@@ -552,9 +562,9 @@
     },
     "12733531879119041285": {
       "kind": 1,
-      "artifact": "assets/833634416fe56f49.wmesh",
+      "artifact": "assets/c6e674e160f5463b.wmesh",
       "offset": 0,
-      "length": 19780,
+      "length": 19932,
       "deps": [],
       "residentKib": 29
     },
@@ -571,25 +581,25 @@
     },
     "14852298633939977273": {
       "kind": 1,
-      "artifact": "assets/e549f474136d9cfa.wmesh",
+      "artifact": "assets/ca53fefc1756a11b.wmesh",
       "offset": 0,
-      "length": 15460,
+      "length": 15353,
       "deps": [],
       "residentKib": 29
     },
     "14940872921037650218": {
       "kind": 1,
-      "artifact": "assets/9df8570543bcc920.wmesh",
+      "artifact": "assets/c72d2dcb3a158e06.wmesh",
       "offset": 0,
-      "length": 150194,
+      "length": 150241,
       "deps": [],
       "residentKib": 309
     },
     "15607580403425660293": {
       "kind": 1,
-      "artifact": "assets/2acfdf5f1eac051c.wmesh",
+      "artifact": "assets/2c2b0abf23bb4e3d.wmesh",
       "offset": 0,
-      "length": 237541,
+      "length": 237105,
       "deps": [],
       "residentKib": 484
     },
@@ -607,17 +617,17 @@
     },
     "14148059695738467274": {
       "kind": 1,
-      "artifact": "assets/6098482305556f6b.wmesh",
+      "artifact": "assets/222d8dd54eff7a21.wmesh",
       "offset": 0,
-      "length": 23217,
+      "length": 22827,
       "deps": [],
       "residentKib": 42
     },
     "13745936069945572584": {
       "kind": 1,
-      "artifact": "assets/a30305873064c11a.wmesh",
+      "artifact": "assets/4769aebc1f9d458c.wmesh",
       "offset": 0,
-      "length": 132084,
+      "length": 133688,
       "deps": [],
       "residentKib": 234
     },
@@ -635,17 +645,17 @@
     },
     "14926772604570519296": {
       "kind": 1,
-      "artifact": "assets/e0a229376b7bb55a.wmesh",
+      "artifact": "assets/a673cd6b3fd3576c.wmesh",
       "offset": 0,
-      "length": 182129,
+      "length": 181557,
       "deps": [],
       "residentKib": 293
     },
     "14831209186923576591": {
       "kind": 1,
-      "artifact": "assets/06e06ed2c5ddcd97.wmesh",
+      "artifact": "assets/91b8143c3c368adf.wmesh",
       "offset": 0,
-      "length": 182039,
+      "length": 181516,
       "deps": [],
       "residentKib": 293
     },
@@ -663,25 +673,25 @@
     },
     "9982941545993553519": {
       "kind": 1,
-      "artifact": "assets/e85d700c0653e5d2.wmesh",
+      "artifact": "assets/e5888895ae8371cc.wmesh",
       "offset": 0,
-      "length": 12050,
+      "length": 11878,
       "deps": [],
       "residentKib": 19
     },
     "16632619030127851681": {
       "kind": 1,
-      "artifact": "assets/a34bfbe0496e0e63.wmesh",
+      "artifact": "assets/d66b9b96db293f50.wmesh",
       "offset": 0,
-      "length": 162988,
+      "length": 160845,
       "deps": [],
       "residentKib": 282
     },
     "15445020156298252340": {
       "kind": 1,
-      "artifact": "assets/ae359c21cb9c4cf6.wmesh",
+      "artifact": "assets/a761e34890bd92b7.wmesh",
       "offset": 0,
-      "length": 224721,
+      "length": 221663,
       "deps": [],
       "residentKib": 376
     },
@@ -699,25 +709,25 @@
     },
     "11189287051029293316": {
       "kind": 1,
-      "artifact": "assets/87da2d1783bb399d.wmesh",
+      "artifact": "assets/7fa1bdc90de295de.wmesh",
       "offset": 0,
-      "length": 4934,
+      "length": 4941,
       "deps": [],
       "residentKib": 8
     },
     "14094682838917879900": {
       "kind": 1,
-      "artifact": "assets/9214a8f8d32cd327.wmesh",
+      "artifact": "assets/76c7fbdec4914289.wmesh",
       "offset": 0,
-      "length": 66908,
+      "length": 67462,
       "deps": [],
       "residentKib": 115
     },
     "9622637889278777890": {
       "kind": 1,
-      "artifact": "assets/167b013ddcf422c1.wmesh",
+      "artifact": "assets/3c6a148ca3820527.wmesh",
       "offset": 0,
-      "length": 94316,
+      "length": 94382,
       "deps": [],
       "residentKib": 158
     },
@@ -735,17 +745,17 @@
     },
     "11783605494021233289": {
       "kind": 1,
-      "artifact": "assets/8a04d3a014b9f8b8.wmesh",
+      "artifact": "assets/9831126dbd59c9f7.wmesh",
       "offset": 0,
-      "length": 610,
+      "length": 612,
       "deps": [],
       "residentKib": 1
     },
     "14902875097836535528": {
       "kind": 1,
-      "artifact": "assets/b927a302a3626ae6.wmesh",
+      "artifact": "assets/faf27f10beedf9d1.wmesh",
       "offset": 0,
-      "length": 542,
+      "length": 543,
       "deps": [],
       "residentKib": 1
     },
@@ -763,25 +773,25 @@
     },
     "13060359487396262117": {
       "kind": 1,
-      "artifact": "assets/b87287d8c8da089f.wmesh",
+      "artifact": "assets/90702ec289335de1.wmesh",
       "offset": 0,
-      "length": 13922,
+      "length": 13799,
       "deps": [],
       "residentKib": 21
     },
     "15725027286048703743": {
       "kind": 1,
-      "artifact": "assets/ad1c1bcefec0c373.wmesh",
+      "artifact": "assets/8e5864382c840e38.wmesh",
       "offset": 0,
-      "length": 139366,
+      "length": 134702,
       "deps": [],
       "residentKib": 226
     },
     "16069888221962910179": {
       "kind": 1,
-      "artifact": "assets/1c8a4fe2834dc1fe.wmesh",
+      "artifact": "assets/385637ef3e7a617c.wmesh",
       "offset": 0,
-      "length": 76394,
+      "length": 76060,
       "deps": [],
       "residentKib": 124
     },
@@ -799,9 +809,9 @@
     },
     "14317525604813968689": {
       "kind": 1,
-      "artifact": "assets/5e03ea2d3b6af5c2.wmesh",
+      "artifact": "assets/e62296fd4974b683.wmesh",
       "offset": 0,
-      "length": 8282,
+      "length": 8156,
       "deps": [],
       "residentKib": 12
     },
@@ -819,9 +829,9 @@
     },
     "10016955522159196857": {
       "kind": 1,
-      "artifact": "assets/123fc6f1de30a6e4.wmesh",
+      "artifact": "assets/24a1c97dfe6da878.wmesh",
       "offset": 0,
-      "length": 49387,
+      "length": 47010,
       "deps": [],
       "residentKib": 77
     },
@@ -839,9 +849,9 @@
     },
     "17594234944954114867": {
       "kind": 1,
-      "artifact": "assets/2de864cead0c076b.wmesh",
+      "artifact": "assets/83de78057c7a3167.wmesh",
       "offset": 0,
-      "length": 4645,
+      "length": 4608,
       "deps": [],
       "residentKib": 7
     },
@@ -859,17 +869,17 @@
     },
     "15056318033532870621": {
       "kind": 1,
-      "artifact": "assets/ee5ef8ba75602758.wmesh",
+      "artifact": "assets/6d5ffeffdd588135.wmesh",
       "offset": 0,
-      "length": 690021,
+      "length": 689631,
       "deps": [],
       "residentKib": 1217
     },
     "13899387409129455814": {
       "kind": 1,
-      "artifact": "assets/1e5d9a3fd248da02.wmesh",
+      "artifact": "assets/4c6730fac48fdc9b.wmesh",
       "offset": 0,
-      "length": 8433,
+      "length": 8476,
       "deps": [],
       "residentKib": 13
     },
@@ -887,9 +897,9 @@
     },
     "11186651388944276739": {
       "kind": 1,
-      "artifact": "assets/18a82efe8e83e3a2.wmesh",
+      "artifact": "assets/da1876fecd5278ad.wmesh",
       "offset": 0,
-      "length": 167546,
+      "length": 169216,
       "deps": [],
       "residentKib": 273
     },
@@ -907,7 +917,7 @@
     },
     "9394891202141601717": {
       "kind": 1,
-      "artifact": "assets/8a42ea063d363582.wmesh",
+      "artifact": "assets/f555a8cd7398a8fd.wmesh",
       "offset": 0,
       "length": 248,
       "deps": [],
@@ -915,7 +925,7 @@
     },
     "18233452831171262599": {
       "kind": 1,
-      "artifact": "assets/7fa2c39f24bcb6da.wmesh",
+      "artifact": "assets/90470fea8303eaaa.wmesh",
       "offset": 0,
       "length": 1381,
       "deps": [],
@@ -923,7 +933,7 @@
     },
     "9449516327944343426": {
       "kind": 1,
-      "artifact": "assets/0717ef896ad47c60.wmesh",
+      "artifact": "assets/4c3cf383a530fcc6.wmesh",
       "offset": 0,
       "length": 468,
       "deps": [],
@@ -943,33 +953,33 @@
     },
     "13469296700745841634": {
       "kind": 1,
-      "artifact": "assets/fe3a71147da1e9da.wmesh",
+      "artifact": "assets/507df586c169344a.wmesh",
       "offset": 0,
-      "length": 10158,
+      "length": 10196,
       "deps": [],
       "residentKib": 16
     },
     "11475216430987041332": {
       "kind": 1,
-      "artifact": "assets/0c3a306c5f55ee07.wmesh",
+      "artifact": "assets/5582bd2321f44dfb.wmesh",
       "offset": 0,
-      "length": 3607,
+      "length": 3631,
       "deps": [],
       "residentKib": 6
     },
     "15148765960488025045": {
       "kind": 1,
-      "artifact": "assets/12e235595ba5c987.wmesh",
+      "artifact": "assets/d70172cb8e887acb.wmesh",
       "offset": 0,
-      "length": 253816,
+      "length": 253435,
       "deps": [],
-      "residentKib": 417
+      "residentKib": 418
     },
     "12278402892607182926": {
       "kind": 1,
-      "artifact": "assets/05be9808af5e01cc.wmesh",
+      "artifact": "assets/5fb39357dcf0f5bd.wmesh",
       "offset": 0,
-      "length": 25689,
+      "length": 25710,
       "deps": [],
       "residentKib": 42
     },
@@ -987,33 +997,33 @@
     },
     "18317186198898558947": {
       "kind": 1,
-      "artifact": "assets/d56bd5c68d79a5a9.wmesh",
+      "artifact": "assets/6d853250f7e10f29.wmesh",
       "offset": 0,
-      "length": 1181,
+      "length": 1163,
       "deps": [],
       "residentKib": 2
     },
     "10696044115638780408": {
       "kind": 1,
-      "artifact": "assets/f3c06cbde981fa91.wmesh",
+      "artifact": "assets/f0b6eb0982916cad.wmesh",
       "offset": 0,
-      "length": 362,
+      "length": 363,
       "deps": [],
       "residentKib": 1
     },
     "13345009279050238424": {
       "kind": 1,
-      "artifact": "assets/9c79d7df0ca642f4.wmesh",
+      "artifact": "assets/9f86fb0df38bcbff.wmesh",
       "offset": 0,
-      "length": 6156,
+      "length": 6006,
       "deps": [],
       "residentKib": 10
     },
     "14515177884668339903": {
       "kind": 1,
-      "artifact": "assets/842c68d7a58f5e94.wmesh",
+      "artifact": "assets/9044a66ec95cfed8.wmesh",
       "offset": 0,
-      "length": 1520,
+      "length": 1476,
       "deps": [],
       "residentKib": 3
     },
@@ -1031,33 +1041,33 @@
     },
     "13489090039259280610": {
       "kind": 1,
-      "artifact": "assets/cf7baf4a1919c106.wmesh",
+      "artifact": "assets/67322e6cbf533acf.wmesh",
       "offset": 0,
-      "length": 2266,
+      "length": 2173,
       "deps": [],
       "residentKib": 4
     },
     "17762774798957009149": {
       "kind": 1,
-      "artifact": "assets/0364bcfa7e86d47b.wmesh",
+      "artifact": "assets/295628a93fc6e524.wmesh",
       "offset": 0,
-      "length": 592,
+      "length": 568,
       "deps": [],
       "residentKib": 1
     },
     "16800774465874928845": {
       "kind": 1,
-      "artifact": "assets/c000c1df40803344.wmesh",
+      "artifact": "assets/abc865df191c514f.wmesh",
       "offset": 0,
-      "length": 7081,
+      "length": 6865,
       "deps": [],
       "residentKib": 12
     },
     "14100789105134642358": {
       "kind": 1,
-      "artifact": "assets/fb31c1a22f585133.wmesh",
+      "artifact": "assets/0b6b468ed72e1f20.wmesh",
       "offset": 0,
-      "length": 2863,
+      "length": 2770,
       "deps": [],
       "residentKib": 5
     },
@@ -1075,17 +1085,17 @@
     },
     "12323636972409969268": {
       "kind": 1,
-      "artifact": "assets/8312372d10104a69.wmesh",
+      "artifact": "assets/5c131e84e6193526.wmesh",
       "offset": 0,
-      "length": 615,
+      "length": 582,
       "deps": [],
       "residentKib": 1
     },
     "14914473889757468399": {
       "kind": 1,
-      "artifact": "assets/67059b30030c55f7.wmesh",
+      "artifact": "assets/95bef6ee84ab2468.wmesh",
       "offset": 0,
-      "length": 604,
+      "length": 580,
       "deps": [],
       "residentKib": 1
     },
@@ -1103,9 +1113,9 @@
     },
     "18243733985919353988": {
       "kind": 1,
-      "artifact": "assets/ddd5f2b9cfb81ea2.wmesh",
+      "artifact": "assets/f6587e44dabf5275.wmesh",
       "offset": 0,
-      "length": 489,
+      "length": 473,
       "deps": [],
       "residentKib": 1
     },
@@ -1123,25 +1133,25 @@
     },
     "9822359812727993609": {
       "kind": 1,
-      "artifact": "assets/9f1f091140775c59.wmesh",
+      "artifact": "assets/ce567603756f355a.wmesh",
       "offset": 0,
-      "length": 867,
+      "length": 888,
       "deps": [],
       "residentKib": 2
     },
     "10333660301227154834": {
       "kind": 1,
-      "artifact": "assets/503145b95e88ed3c.wmesh",
+      "artifact": "assets/ebe5ad3a28f5b015.wmesh",
       "offset": 0,
-      "length": 208905,
+      "length": 207884,
       "deps": [],
-      "residentKib": 347
+      "residentKib": 348
     },
     "12377262733825816728": {
       "kind": 1,
-      "artifact": "assets/cf8ec450617500a6.wmesh",
+      "artifact": "assets/10253c5fd502e8b5.wmesh",
       "offset": 0,
-      "length": 496,
+      "length": 488,
       "deps": [],
       "residentKib": 1
     },
@@ -1159,7 +1169,7 @@
     },
     "11740446009181652551": {
       "kind": 1,
-      "artifact": "assets/72b7e891d93f67e7.wmesh",
+      "artifact": "assets/df9a92e7c6365b9d.wmesh",
       "offset": 0,
       "length": 335,
       "deps": [],
@@ -1167,7 +1177,7 @@
     },
     "15445638948299601985": {
       "kind": 3,
-      "artifact": "assets/c229549021101560.wmat",
+      "artifact": "assets/f96a8e640fb7a967.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -1179,7 +1189,7 @@
     },
     "12914241942602871375": {
       "kind": 1,
-      "artifact": "assets/5279842b5af4c52c.wmesh",
+      "artifact": "assets/9e10f62f90c04799.wmesh",
       "offset": 0,
       "length": 387,
       "deps": [],
@@ -1199,7 +1209,7 @@
     },
     "9732221873068011038": {
       "kind": 1,
-      "artifact": "assets/f8f891c794a6d72e.wmesh",
+      "artifact": "assets/7460ac775ca8bf69.wmesh",
       "offset": 0,
       "length": 473,
       "deps": [],
@@ -1207,17 +1217,17 @@
     },
     "16488034954570279514": {
       "kind": 1,
-      "artifact": "assets/7f01f8676e40aa86.wmesh",
+      "artifact": "assets/6a2a362d2c30872c.wmesh",
       "offset": 0,
-      "length": 7207,
+      "length": 7480,
       "deps": [],
       "residentKib": 15
     },
     "10705533877831236084": {
       "kind": 1,
-      "artifact": "assets/1733b5169568ab26.wmesh",
+      "artifact": "assets/0f2cfb031c167143.wmesh",
       "offset": 0,
-      "length": 1578,
+      "length": 1603,
       "deps": [],
       "residentKib": 3
     },
@@ -1235,17 +1245,17 @@
     },
     "17053752358336823156": {
       "kind": 1,
-      "artifact": "assets/f426ff2423182598.wmesh",
+      "artifact": "assets/f7a894e159c3ca98.wmesh",
       "offset": 0,
-      "length": 73923,
+      "length": 73828,
       "deps": [],
       "residentKib": 127
     },
     "10869800938162832619": {
       "kind": 1,
-      "artifact": "assets/74ac239a12986e42.wmesh",
+      "artifact": "assets/56807c2050e0da72.wmesh",
       "offset": 0,
-      "length": 5542,
+      "length": 5541,
       "deps": [],
       "residentKib": 8
     },
@@ -1263,17 +1273,17 @@
     },
     "15912581521648455547": {
       "kind": 1,
-      "artifact": "assets/2b1104fdbf14d30a.wmesh",
+      "artifact": "assets/71e344453cd7fb1c.wmesh",
       "offset": 0,
-      "length": 17588,
+      "length": 17663,
       "deps": [],
       "residentKib": 30
     },
     "16529858644162751267": {
       "kind": 1,
-      "artifact": "assets/4c51fcb3c9782ff8.wmesh",
+      "artifact": "assets/677bd157cd95e989.wmesh",
       "offset": 0,
-      "length": 7192,
+      "length": 7228,
       "deps": [],
       "residentKib": 12
     },
@@ -1291,17 +1301,17 @@
     },
     "16156346381261394037": {
       "kind": 1,
-      "artifact": "assets/c6a87509e4ff4065.wmesh",
+      "artifact": "assets/926e00e93a9e0bae.wmesh",
       "offset": 0,
-      "length": 12882,
+      "length": 12850,
       "deps": [],
       "residentKib": 22
     },
     "13713621781423828946": {
       "kind": 1,
-      "artifact": "assets/53b6da511589d390.wmesh",
+      "artifact": "assets/096165f9ee4a0d34.wmesh",
       "offset": 0,
-      "length": 5306,
+      "length": 5266,
       "deps": [],
       "residentKib": 9
     },
@@ -1319,7 +1329,7 @@
     },
     "13506962957020826017": {
       "kind": 1,
-      "artifact": "assets/9a7c161a34e2ada6.wmesh",
+      "artifact": "assets/9dd26ef7695117b8.wmesh",
       "offset": 0,
       "length": 256,
       "deps": [],
@@ -1340,9 +1350,9 @@
     },
     "18141373432788488682": {
       "kind": 1,
-      "artifact": "assets/f6e9b3c29593872e.wmesh",
+      "artifact": "assets/a1dd29a5c1be9234.wmesh",
       "offset": 0,
-      "length": 103159,
+      "length": 101315,
       "deps": [],
       "residentKib": 180
     },
@@ -1361,17 +1371,17 @@
     },
     "18438507682470623784": {
       "kind": 1,
-      "artifact": "assets/d80583ca00e13576.wmesh",
+      "artifact": "assets/ade3fa302b4b516d.wmesh",
       "offset": 0,
-      "length": 64384,
+      "length": 64925,
       "deps": [],
       "residentKib": 120
     },
     "15409260422810772415": {
       "kind": 1,
-      "artifact": "assets/f4092a28d8f0972f.wmesh",
+      "artifact": "assets/51c71dbd0f19961d.wmesh",
       "offset": 0,
-      "length": 22687,
+      "length": 22865,
       "deps": [],
       "residentKib": 40
     },
@@ -1390,17 +1400,17 @@
     },
     "12043213943904369623": {
       "kind": 1,
-      "artifact": "assets/ac430137767fff24.wmesh",
+      "artifact": "assets/b82b142c0472d485.wmesh",
       "offset": 0,
-      "length": 70367,
+      "length": 71271,
       "deps": [],
       "residentKib": 115
     },
     "10164740724152392988": {
       "kind": 1,
-      "artifact": "assets/d7d009a1d93e3a8c.wmesh",
+      "artifact": "assets/2249754bd6b094de.wmesh",
       "offset": 0,
-      "length": 70043,
+      "length": 70914,
       "deps": [],
       "residentKib": 115
     },
@@ -1418,25 +1428,25 @@
     },
     "11879229298124250748": {
       "kind": 1,
-      "artifact": "assets/e55063309541a7f0.wmesh",
+      "artifact": "assets/09535190a4c583c3.wmesh",
       "offset": 0,
-      "length": 54565,
+      "length": 55216,
       "deps": [],
       "residentKib": 94
     },
     "9917258213722548432": {
       "kind": 1,
-      "artifact": "assets/e7ef3734e98bc2f2.wmesh",
+      "artifact": "assets/e1cb32d617929a84.wmesh",
       "offset": 0,
-      "length": 666222,
+      "length": 672268,
       "deps": [],
       "residentKib": 1184
     },
     "11832015629543380293": {
       "kind": 1,
-      "artifact": "assets/0c0d5ce6e971468d.wmesh",
+      "artifact": "assets/1b9d76fb610c182d.wmesh",
       "offset": 0,
-      "length": 988998,
+      "length": 998336,
       "deps": [],
       "residentKib": 2162
     },
@@ -1454,17 +1464,17 @@
     },
     "15812418634060937132": {
       "kind": 1,
-      "artifact": "assets/daa8310476ec0e4a.wmesh",
+      "artifact": "assets/bc8aa4a2054ca31a.wmesh",
       "offset": 0,
-      "length": 189359,
+      "length": 186830,
       "deps": [],
       "residentKib": 320
     },
     "12753771130073066229": {
       "kind": 1,
-      "artifact": "assets/12c5f640ee57cd7a.wmesh",
+      "artifact": "assets/781ca328115bbc6e.wmesh",
       "offset": 0,
-      "length": 241349,
+      "length": 236773,
       "deps": [],
       "residentKib": 414
     },
@@ -1482,9 +1492,9 @@
     },
     "11132873256853701273": {
       "kind": 1,
-      "artifact": "assets/f93cb13a29702ae6.wmesh",
+      "artifact": "assets/b6e0305abb7c9550.wmesh",
       "offset": 0,
-      "length": 437,
+      "length": 436,
       "deps": [],
       "residentKib": 1
     },
@@ -1502,9 +1512,9 @@
     },
     "15135744028655407849": {
       "kind": 1,
-      "artifact": "assets/4f2850113d0ac985.wmesh",
+      "artifact": "assets/5fab43f2fa13457d.wmesh",
       "offset": 0,
-      "length": 15415,
+      "length": 15497,
       "deps": [],
       "residentKib": 24
     },
@@ -1522,17 +1532,17 @@
     },
     "18215793026269177816": {
       "kind": 1,
-      "artifact": "assets/811ac0663c0009ef.wmesh",
+      "artifact": "assets/a54855cf866364d3.wmesh",
       "offset": 0,
-      "length": 20294,
+      "length": 20675,
       "deps": [],
       "residentKib": 32
     },
     "17850353397698854628": {
       "kind": 1,
-      "artifact": "assets/6e875198911273f4.wmesh",
+      "artifact": "assets/e7a5f51e57012ee3.wmesh",
       "offset": 0,
-      "length": 28967,
+      "length": 28908,
       "deps": [],
       "residentKib": 47
     },
@@ -1550,23 +1560,23 @@
     },
     "9520345308807123463": {
       "kind": 1,
-      "artifact": "assets/86121379c9430daa.wmesh",
+      "artifact": "assets/2189339e6f3a7df6.wmesh",
       "offset": 0,
-      "length": 17832,
+      "length": 18035,
       "deps": [],
       "residentKib": 28
     },
     "13083480549183549780": {
       "kind": 1,
-      "artifact": "assets/a2b4a7c82a45f76a.wmesh",
+      "artifact": "assets/ed591d5b93810eae.wmesh",
       "offset": 0,
-      "length": 16261,
+      "length": 16364,
       "deps": [],
       "residentKib": 24
     },
     "14432393829946462686": {
       "kind": 3,
-      "artifact": "assets/7716b435995d549d.wmat",
+      "artifact": "assets/65e9831c69686062.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -1578,15 +1588,15 @@
     },
     "14203645786200621476": {
       "kind": 1,
-      "artifact": "assets/ab41cc629630de58.wmesh",
+      "artifact": "assets/582c7ab0b4b9087c.wmesh",
       "offset": 0,
-      "length": 614274,
+      "length": 612596,
       "deps": [],
       "residentKib": 1055
     },
     "11074593966625974138": {
       "kind": 3,
-      "artifact": "assets/9d61b61ee000b2e5.wmat",
+      "artifact": "assets/7bd67acc51426626.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -1598,15 +1608,15 @@
     },
     "18277317808519381179": {
       "kind": 1,
-      "artifact": "assets/278cd84bc6c4d409.wmesh",
+      "artifact": "assets/dbe9755edc910373.wmesh",
       "offset": 0,
-      "length": 423594,
+      "length": 423479,
       "deps": [],
       "residentKib": 654
     },
     "13998644700296394376": {
       "kind": 3,
-      "artifact": "assets/d60039831ad987a5.wmat",
+      "artifact": "assets/2d73c73041388f22.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -1618,9 +1628,9 @@
     },
     "15236723546797004822": {
       "kind": 1,
-      "artifact": "assets/68a542204a452ceb.wmesh",
+      "artifact": "assets/2c53b247332a3885.wmesh",
       "offset": 0,
-      "length": 176890,
+      "length": 177691,
       "deps": [],
       "residentKib": 294
     },
@@ -1638,17 +1648,17 @@
     },
     "9786762817394510440": {
       "kind": 1,
-      "artifact": "assets/c6375a07ab444a35.wmesh",
+      "artifact": "assets/9116d88d57434fa8.wmesh",
       "offset": 0,
-      "length": 68527,
+      "length": 67604,
       "deps": [],
       "residentKib": 112
     },
     "16644466440798057047": {
       "kind": 1,
-      "artifact": "assets/60716219e5765208.wmesh",
+      "artifact": "assets/e4c388eea2e22e25.wmesh",
       "offset": 0,
-      "length": 36403,
+      "length": 35924,
       "deps": [],
       "residentKib": 59
     },
@@ -1666,15 +1676,15 @@
     },
     "16944817241991480349": {
       "kind": 1,
-      "artifact": "assets/5bc57d069e5095a7.wmesh",
+      "artifact": "assets/86cae60278905d90.wmesh",
       "offset": 0,
-      "length": 1545,
+      "length": 1549,
       "deps": [],
       "residentKib": 3
     },
     "11717620016810548805": {
       "kind": 1,
-      "artifact": "assets/5d084306156cff64.wmesh",
+      "artifact": "assets/ba738bf1ce20e073.wmesh",
       "offset": 0,
       "length": 393,
       "deps": [],
@@ -1682,7 +1692,7 @@
     },
     "9666609468136523666": {
       "kind": 3,
-      "artifact": "assets/4c240357ccd285b4.wmat",
+      "artifact": "assets/886ae019abbd6ab4.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -1694,7 +1704,7 @@
     },
     "9611546208713825237": {
       "kind": 1,
-      "artifact": "assets/d86c4ae2cfb85ab1.wmesh",
+      "artifact": "assets/3c28cd561dde0ce8.wmesh",
       "offset": 0,
       "length": 360,
       "deps": [],
@@ -1714,25 +1724,25 @@
     },
     "17666817546515402768": {
       "kind": 1,
-      "artifact": "assets/462b06778a6c8f75.wmesh",
+      "artifact": "assets/7efeeca117cc3841.wmesh",
       "offset": 0,
-      "length": 2275,
+      "length": 2260,
       "deps": [],
       "residentKib": 4
     },
     "13826934291214549649": {
       "kind": 1,
-      "artifact": "assets/db072ff006af3168.wmesh",
+      "artifact": "assets/5a02e56e3c03004e.wmesh",
       "offset": 0,
-      "length": 48956,
+      "length": 48563,
       "deps": [],
       "residentKib": 87
     },
     "9945118667023652065": {
       "kind": 1,
-      "artifact": "assets/2f73ab9775250a13.wmesh",
+      "artifact": "assets/480c25f0487bf6ff.wmesh",
       "offset": 0,
-      "length": 45323,
+      "length": 45139,
       "deps": [],
       "residentKib": 77
     },
@@ -1750,27 +1760,27 @@
     },
     "17366866406123367431": {
       "kind": 1,
-      "artifact": "assets/3a18f423c4877f9b.wmesh",
+      "artifact": "assets/3246e73e087d495e.wmesh",
       "offset": 0,
-      "length": 23649,
+      "length": 23926,
       "deps": [],
       "residentKib": 40
     },
     "15101290585068068941": {
       "kind": 1,
-      "artifact": "assets/7cbde3aed2e2b22c.wmesh",
+      "artifact": "assets/d6ee60b9f452cb9f.wmesh",
       "offset": 0,
-      "length": 534809,
+      "length": 540238,
       "deps": [],
-      "residentKib": 1015
+      "residentKib": 1019
     },
     "15956713949517494131": {
       "kind": 1,
-      "artifact": "assets/69b51f74ecf2494d.wmesh",
+      "artifact": "assets/6262af5333fe20e7.wmesh",
       "offset": 0,
-      "length": 488171,
+      "length": 493941,
       "deps": [],
-      "residentKib": 879
+      "residentKib": 882
     },
     "18281420851961822334": {
       "kind": 3,
@@ -1786,25 +1796,25 @@
     },
     "9851958991162072573": {
       "kind": 1,
-      "artifact": "assets/2262cb377000a3ac.wmesh",
+      "artifact": "assets/de7009d118fe4df7.wmesh",
       "offset": 0,
-      "length": 100471,
+      "length": 100590,
       "deps": [],
       "residentKib": 164
     },
     "12283931939479356043": {
       "kind": 1,
-      "artifact": "assets/0bd44af114b315f9.wmesh",
+      "artifact": "assets/9c53d4efa4573b8c.wmesh",
       "offset": 0,
-      "length": 377843,
+      "length": 378558,
       "deps": [],
       "residentKib": 655
     },
     "17397381086568644214": {
       "kind": 1,
-      "artifact": "assets/fa708f27091919ad.wmesh",
+      "artifact": "assets/9ebed92730524975.wmesh",
       "offset": 0,
-      "length": 101201,
+      "length": 101306,
       "deps": [],
       "residentKib": 164
     },
@@ -1822,7 +1832,7 @@
     },
     "14912877670333415980": {
       "kind": 1,
-      "artifact": "assets/f00fc76714dc99bf.wmesh",
+      "artifact": "assets/87351002dce15bff.wmesh",
       "offset": 0,
       "length": 310,
       "deps": [],
@@ -1842,9 +1852,9 @@
     },
     "12740772037298202609": {
       "kind": 1,
-      "artifact": "assets/2843586364741c7f.wmesh",
+      "artifact": "assets/85a3bff1d973370b.wmesh",
       "offset": 0,
-      "length": 9225,
+      "length": 9258,
       "deps": [],
       "residentKib": 15
     },
@@ -1862,9 +1872,9 @@
     },
     "13172325995796901208": {
       "kind": 1,
-      "artifact": "assets/ef1d2ee8a766239c.wmesh",
+      "artifact": "assets/2a559271c8116b0c.wmesh",
       "offset": 0,
-      "length": 236895,
+      "length": 237506,
       "deps": [],
       "residentKib": 367
     },
@@ -1883,25 +1893,25 @@
     },
     "17000113571858796485": {
       "kind": 1,
-      "artifact": "assets/f2e22f61c5a5e556.wmesh",
+      "artifact": "assets/d985dceb08f63747.wmesh",
       "offset": 0,
-      "length": 49862,
+      "length": 50149,
       "deps": [],
       "residentKib": 87
     },
     "10936924445131969938": {
       "kind": 1,
-      "artifact": "assets/ff0f96fc8aa1f46c.wmesh",
+      "artifact": "assets/fccc63649d6ad170.wmesh",
       "offset": 0,
-      "length": 93968,
+      "length": 94490,
       "deps": [],
       "residentKib": 173
     },
     "11202466273699837918": {
       "kind": 1,
-      "artifact": "assets/6b964e2975e49913.wmesh",
+      "artifact": "assets/4052c61008fffb65.wmesh",
       "offset": 0,
-      "length": 138421,
+      "length": 138705,
       "deps": [],
       "residentKib": 259
     },
@@ -1919,25 +1929,25 @@
     },
     "10131430676421432921": {
       "kind": 1,
-      "artifact": "assets/0ec3ae69a8a2f85c.wmesh",
+      "artifact": "assets/5131879542e7afa9.wmesh",
       "offset": 0,
-      "length": 2311,
+      "length": 2321,
       "deps": [],
       "residentKib": 4
     },
     "14145765162593524912": {
       "kind": 1,
-      "artifact": "assets/8a663a166ad6e60f.wmesh",
+      "artifact": "assets/d6b34ac496b44a5d.wmesh",
       "offset": 0,
-      "length": 6010,
+      "length": 5989,
       "deps": [],
       "residentKib": 10
     },
     "11298300029267673868": {
       "kind": 1,
-      "artifact": "assets/98e5cff83ec6fa15.wmesh",
+      "artifact": "assets/1bbd6e1b0ba2755a.wmesh",
       "offset": 0,
-      "length": 6483,
+      "length": 6517,
       "deps": [],
       "residentKib": 10
     },
@@ -1955,9 +1965,9 @@
     },
     "11701192165156017239": {
       "kind": 1,
-      "artifact": "assets/76fbe470d401b39e.wmesh",
+      "artifact": "assets/8e0920f99a1723ce.wmesh",
       "offset": 0,
-      "length": 23614,
+      "length": 24059,
       "deps": [],
       "residentKib": 39
     },
@@ -1975,9 +1985,9 @@
     },
     "17848390945639903387": {
       "kind": 1,
-      "artifact": "assets/8287746a51051d67.wmesh",
+      "artifact": "assets/35495e198cb94b8e.wmesh",
       "offset": 0,
-      "length": 14702,
+      "length": 14726,
       "deps": [],
       "residentKib": 23
     },
@@ -1995,9 +2005,9 @@
     },
     "17935391228759782048": {
       "kind": 1,
-      "artifact": "assets/d4bae52a3a96ed95.wmesh",
+      "artifact": "assets/36aae7d4aea01f9f.wmesh",
       "offset": 0,
-      "length": 399540,
+      "length": 400149,
       "deps": [],
       "residentKib": 728
     },
@@ -2015,39 +2025,39 @@
     },
     "13223176286396009371": {
       "kind": 1,
-      "artifact": "assets/3d2653bad28f1238.wmesh",
+      "artifact": "assets/0702b0625b31d19c.wmesh",
       "offset": 0,
-      "length": 144964,
+      "length": 147461,
       "deps": [],
       "residentKib": 258
     },
     "13390529671111498841": {
       "kind": 1,
-      "artifact": "assets/a4f2b64890988f1e.wmesh",
+      "artifact": "assets/c901ad7f7a3d7d68.wmesh",
       "offset": 0,
-      "length": 20494,
+      "length": 20972,
       "deps": [],
       "residentKib": 35
     },
     "10827197203567112413": {
       "kind": 1,
-      "artifact": "assets/625c026d702c19fe.wmesh",
+      "artifact": "assets/11fc9e048610ba02.wmesh",
       "offset": 0,
-      "length": 62996,
+      "length": 63322,
       "deps": [],
       "residentKib": 108
     },
     "11010586327552073961": {
       "kind": 1,
-      "artifact": "assets/74f3a04f69232af5.wmesh",
+      "artifact": "assets/72feb35f57e3506d.wmesh",
       "offset": 0,
-      "length": 34202,
+      "length": 34533,
       "deps": [],
       "residentKib": 55
     },
     "12362047239309174290": {
       "kind": 3,
-      "artifact": "assets/1340fca5a436ade2.wmat",
+      "artifact": "assets/5d2c458753822d90.wmat",
       "offset": 0,
       "length": 144,
       "deps": [
@@ -2059,7 +2069,7 @@
     },
     "13700735863411936908": {
       "kind": 1,
-      "artifact": "assets/c5a790aeeb0621f0.wmesh",
+      "artifact": "assets/0e79dd44fccd702e.wmesh",
       "offset": 0,
       "length": 332,
       "deps": [],
@@ -2079,33 +2089,33 @@
     },
     "9960231152256361636": {
       "kind": 1,
-      "artifact": "assets/c607c8b182f3805e.wmesh",
+      "artifact": "assets/da78f6d35a61dd6d.wmesh",
       "offset": 0,
-      "length": 83697,
+      "length": 82682,
       "deps": [],
       "residentKib": 140
     },
     "9954344520720627152": {
       "kind": 1,
-      "artifact": "assets/c6620dda0a223bae.wmesh",
+      "artifact": "assets/0db5a4d4a6e66560.wmesh",
       "offset": 0,
-      "length": 10495,
+      "length": 10050,
       "deps": [],
       "residentKib": 15
     },
     "10556024823623119958": {
       "kind": 1,
-      "artifact": "assets/94683d6e558900f7.wmesh",
+      "artifact": "assets/85710cdf81861994.wmesh",
       "offset": 0,
-      "length": 4866,
+      "length": 4563,
       "deps": [],
       "residentKib": 8
     },
     "15335575183254199895": {
       "kind": 1,
-      "artifact": "assets/8e06844cb02700ca.wmesh",
+      "artifact": "assets/dba585a11b19cd3f.wmesh",
       "offset": 0,
-      "length": 9018,
+      "length": 8419,
       "deps": [],
       "residentKib": 14
     },
@@ -2123,25 +2133,25 @@
     },
     "10421095692662556703": {
       "kind": 1,
-      "artifact": "assets/0bf2bfd63c633e6b.wmesh",
+      "artifact": "assets/bf74f6a8632e8a23.wmesh",
       "offset": 0,
-      "length": 1224,
+      "length": 1205,
       "deps": [],
       "residentKib": 2
     },
     "14521943472826011555": {
       "kind": 1,
-      "artifact": "assets/2c2a65a5a45e7753.wmesh",
+      "artifact": "assets/9ee4026be5af20f7.wmesh",
       "offset": 0,
-      "length": 574,
+      "length": 579,
       "deps": [],
       "residentKib": 1
     },
     "12714041220012890730": {
       "kind": 1,
-      "artifact": "assets/958d14602e80e643.wmesh",
+      "artifact": "assets/be3bd6b17d1008cf.wmesh",
       "offset": 0,
-      "length": 675,
+      "length": 665,
       "deps": [],
       "residentKib": 1
     },
@@ -2159,9 +2169,9 @@
     },
     "14556998855327980673": {
       "kind": 1,
-      "artifact": "assets/31c899ebeb87f19e.wmesh",
+      "artifact": "assets/c7f8e541603e2fc4.wmesh",
       "offset": 0,
-      "length": 1699,
+      "length": 1643,
       "deps": [],
       "residentKib": 3
     },
@@ -2179,9 +2189,9 @@
     },
     "9626427999624027368": {
       "kind": 1,
-      "artifact": "assets/e606562b7e78561f.wmesh",
+      "artifact": "assets/7dd2aa2d9e2de1fb.wmesh",
       "offset": 0,
-      "length": 1256,
+      "length": 1209,
       "deps": [],
       "residentKib": 2
     },
@@ -2199,17 +2209,17 @@
     },
     "13390810466184495476": {
       "kind": 1,
-      "artifact": "assets/6b5414c3f6761d87.wmesh",
+      "artifact": "assets/1c736237ea41016d.wmesh",
       "offset": 0,
-      "length": 1228,
+      "length": 1169,
       "deps": [],
       "residentKib": 2
     },
     "11541888782095112465": {
       "kind": 1,
-      "artifact": "assets/b78d682891d87de8.wmesh",
+      "artifact": "assets/6d5cf3494d19232e.wmesh",
       "offset": 0,
-      "length": 1002,
+      "length": 966,
       "deps": [],
       "residentKib": 2
     },
@@ -4345,13 +4355,23 @@
     },
     "15324581010371211727": {
       "kind": 2,
-      "artifact": "assets/50dd5eb06924939c.ktx2",
+      "artifact": "assets/8a54857454b507d9.ktx2",
       "offset": 0,
-      "length": 2846655,
+      "length": 2836931,
       "deps": [],
-      "residentKib": 4082,
+      "residentKib": 4077,
       "format": "ktx2",
       "srgb": false
+    },
+    "12322686006048973702": {
+      "kind": 2,
+      "artifact": "assets/82820d539a97ccd3.png",
+      "offset": 0,
+      "length": 68,
+      "deps": [],
+      "residentKib": 1,
+      "srgb": false,
+      "mips": false
     }
   }
 }

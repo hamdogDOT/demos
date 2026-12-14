@@ -3,15 +3,15 @@
     "asset": 1,
     "draw": 1,
     "field": 1,
-    "layout": 2,
+    "layout": 1,
     "meta": 1,
-    "msg": 2,
+    "msg": 1,
     "world": 1
   },
   "engineVersion": "0.0.1",
   "coreMib": 64,
   "pages": 1024,
-  "schemaHash": 2008504289,
+  "schemaHash": 996766266,
   "capacities": {
     "maxEntities": 262144,
     "maxRenderSlots": 262144,
@@ -32,7 +32,9 @@
     "render-lightmap",
     "render-pbr",
     "render-post",
-    "render-shadow"
+    "render-shadow",
+    "render-text",
+    "text-dynamic"
   ],
   "regions": [
     {
@@ -61,6 +63,13 @@
       "name": "event_ring",
       "offset": 393216,
       "size": 262144,
+      "flags": 0
+    },
+    {
+      "id": 41,
+      "name": "text_dyn",
+      "offset": 655360,
+      "size": 65536,
       "flags": 0
     },
     {
@@ -120,10 +129,17 @@
       "flags": 1
     },
     {
+      "id": 40,
+      "name": "text",
+      "offset": 52690944,
+      "size": 262144,
+      "flags": 0
+    },
+    {
       "id": 13,
       "name": "spare",
-      "offset": 52690944,
-      "size": 14417920,
+      "offset": 52953088,
+      "size": 14155776,
       "flags": 0
     }
   ]
