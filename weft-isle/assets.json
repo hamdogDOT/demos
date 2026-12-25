@@ -160,6 +160,17 @@
       ],
       "residentKib": 1
     },
+    "12025": {
+      "kind": 9,
+      "artifact": "assets/4bed490cf63a3c14.wpfb",
+      "offset": 0,
+      "length": 152,
+      "deps": [
+        "14792482953933531991",
+        "11578975625131091695"
+      ],
+      "residentKib": 1
+    },
     "12030": {
       "kind": 2,
       "artifact": "assets/791b031472dcdc8a.ktx2",
@@ -299,6 +310,30 @@
         "12031"
       ],
       "residentKib": 0
+    },
+    "12056": {
+      "kind": 18,
+      "artifact": "assets/55a494af09f8b2b0.wfx",
+      "offset": 0,
+      "length": 7785,
+      "deps": [],
+      "residentKib": 0
+    },
+    "12057": {
+      "kind": 18,
+      "artifact": "assets/fb9a53b8ea1ab3a9.wfx",
+      "offset": 0,
+      "length": 7787,
+      "deps": [],
+      "residentKib": 0
+    },
+    "12059": {
+      "kind": 32,
+      "artifact": "assets/2615807052712c43.wwater",
+      "offset": 0,
+      "length": 10299,
+      "deps": [],
+      "residentKib": 5717
     },
     "12060": {
       "kind": 23,
@@ -1412,6 +1447,56 @@
       "artifact": "assets/abae69098ac44f78.ktx2",
       "offset": 0,
       "length": 249415,
+      "deps": [],
+      "residentKib": 342,
+      "format": "ktx2",
+      "srgb": false
+    },
+    "11578975625131091695": {
+      "kind": 3,
+      "artifact": "assets/691e7b28bc437171.wmat",
+      "offset": 0,
+      "length": 160,
+      "deps": [
+        "10028062673193095612",
+        "9391402428591927432",
+        "17328645343649453024"
+      ],
+      "residentKib": 1
+    },
+    "14792482953933531991": {
+      "kind": 1,
+      "artifact": "assets/d676d72f7ed08277.wmesh",
+      "offset": 0,
+      "length": 14887,
+      "deps": [],
+      "residentKib": 37
+    },
+    "10028062673193095612": {
+      "kind": 2,
+      "artifact": "assets/04a246cdc1472870.ktx2",
+      "offset": 0,
+      "length": 140582,
+      "deps": [],
+      "residentKib": 1366,
+      "format": "ktx2",
+      "srgb": true
+    },
+    "9391402428591927432": {
+      "kind": 2,
+      "artifact": "assets/150975bbf836911d.ktx2",
+      "offset": 0,
+      "length": 121901,
+      "deps": [],
+      "residentKib": 342,
+      "format": "ktx2",
+      "srgb": false
+    },
+    "17328645343649453024": {
+      "kind": 2,
+      "artifact": "assets/9f33ad502810c6f6.ktx2",
+      "offset": 0,
+      "length": 112481,
       "deps": [],
       "residentKib": 342,
       "format": "ktx2",

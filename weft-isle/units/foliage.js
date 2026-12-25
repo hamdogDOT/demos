@@ -1,4 +1,4 @@
-var H={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},le=(e=>(e[e.size=112]="size",e[e.align=4]="align",e[e.jobs=0]="jobs",e[e.draws=4]="draws",e[e.buckets=8]="buckets",e[e.bytes=12]="bytes",e[e.bucketsOff=16]="bucketsOff",e[e.drawsOff=20]="drawsOff",e[e.impostorK2=24]="impostorK2",e[e.entries=28]="entries",e[e.eyeX=32]="eyeX",e[e.eyeY=36]="eyeY",e[e.eyeZ=40]="eyeZ",e[e.k2=44]="k2",e[e.sideX=48]="sideX",e[e.sideY=52]="sideY",e[e.sideZ=56]="sideZ",e[e.near=60]="near",e[e.upX=64]="upX",e[e.upY=68]="upY",e[e.upZ=72]="upZ",e[e.far=76]="far",e[e.fwdX=80]="fwdX",e[e.fwdY=84]="fwdY",e[e.fwdZ=88]="fwdZ",e[e.slopeX=92]="slopeX",e[e.slopeY=96]="slopeY",e[e.invX=100]="invX",e[e.invY=104]="invY",e[e.reserved2=108]="reserved2",e))(le||{}),ee=1024;var be=48,ze=256,He=1<<20,Je=ee*32,Qe=ee*4,et=ze*be,v=le,Fe=4294967295,R=e=>`${e>>>2}u`,_=e=>`bitcast<f32>(tab[${R(e)}])`,Ee=`
+var H={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},le=(e=>(e[e.size=112]="size",e[e.align=4]="align",e[e.jobs=0]="jobs",e[e.draws=4]="draws",e[e.buckets=8]="buckets",e[e.bytes=12]="bytes",e[e.bucketsOff=16]="bucketsOff",e[e.drawsOff=20]="drawsOff",e[e.impostorK2=24]="impostorK2",e[e.entries=28]="entries",e[e.eyeX=32]="eyeX",e[e.eyeY=36]="eyeY",e[e.eyeZ=40]="eyeZ",e[e.k2=44]="k2",e[e.sideX=48]="sideX",e[e.sideY=52]="sideY",e[e.sideZ=56]="sideZ",e[e.near=60]="near",e[e.upX=64]="upX",e[e.upY=68]="upY",e[e.upZ=72]="upZ",e[e.far=76]="far",e[e.fwdX=80]="fwdX",e[e.fwdY=84]="fwdY",e[e.fwdZ=88]="fwdZ",e[e.slopeX=92]="slopeX",e[e.slopeY=96]="slopeY",e[e.invX=100]="invX",e[e.invY=104]="invY",e[e.reserved2=108]="reserved2",e))(le||{}),ee=1024;var be=48,ze=256,He=1<<20,Je=ee*32,Qe=ee*4,et=ze*be,v=le,Fe=4294967295,L=e=>`${e>>>2}u`,_=e=>`bitcast<f32>(tab[${L(e)}])`,Ee=`
 @group(0) @binding(0) var<storage, read> tab: array<u32>;
 @group(0) @binding(1) var<storage, read> pool: array<vec4<u32>>;
 @group(0) @binding(2) var<storage, read_write> cnt: array<atomic<u32>>;
@@ -8,15 +8,15 @@ var H={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1
 
 @compute @workgroup_size(64)
 fn cull(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) li: u32) {
-  let j = ${R(256)} + wg.x * 4u;
-  let first = tab[j + ${R(0)}];
-  let count = tab[j + ${R(4)}];
-  let b = tab[j + ${R(8)}] & 0x0FFFFFFFu;
-  let top = (tab[j + ${R(8)}] >> 28u) & 7u;
-  let imp = (tab[j + ${R(8)}] >> 31u) != 0u;
+  let j = ${L(256)} + wg.x * 4u;
+  let first = tab[j + ${L(0)}];
+  let count = tab[j + ${L(4)}];
+  let b = tab[j + ${L(8)}] & 0x0FFFFFFFu;
+  let top = (tab[j + ${L(8)}] >> 28u) & 7u;
+  let imp = (tab[j + ${L(8)}] >> 31u) != 0u;
   let ik2 = ${_(v.impostorK2)};
-  let rad = bitcast<f32>(tab[j + ${R(12)}]);
-  let bases = tab[${R(v.bucketsOff)}] / 4u;
+  let rad = bitcast<f32>(tab[j + ${L(12)}]);
+  let bases = tab[${L(v.bucketsOff)}] / 4u;
   let eye = vec3(${_(v.eyeX)}, ${_(v.eyeY)}, ${_(v.eyeZ)});
   let sd = vec3(${_(v.sideX)}, ${_(v.sideY)}, ${_(v.sideZ)});
   let up = vec3(${_(v.upX)}, ${_(v.upY)}, ${_(v.upZ)});
@@ -52,24 +52,24 @@ fn cull(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) l
 @compute @workgroup_size(64)
 fn finish(@builtin(global_invocation_id) g: vec3<u32>) {
   let d = g.x;
-  if (d >= tab[${R(v.draws)}]) { return; }
-  let e = tab[${R(v.drawsOff)}] / 4u + d * 2u;
+  if (d >= tab[${L(v.draws)}]) { return; }
+  let e = tab[${L(v.drawsOff)}] / 4u + d * 2u;
   let o = d * 5u;
   args[o] = counts[d];
-  args[o + 1u] = atomicLoad(&cnt[tab[e + ${R(4)}]]);
+  args[o + 1u] = atomicLoad(&cnt[tab[e + ${L(4)}]]);
   args[o + 2u] = 0u;
   args[o + 3u] = 0u;
   args[o + 4u] = 0u;
 }
-`,Ue=16384;function qe(e,t,l,a,d,f,g){let n=e.device,s=GPUBufferUsage.STORAGE,i=4096,r=1048576,o=n.createBuffer({size:d,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-table"}),p=n.createBuffer({size:4*i,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-counters"}),u=Ue,z=()=>n.createBuffer({size:4*u,usage:s,label:"foliage-cull-list"}),w=z(),T=n.createBuffer({size:20*i,usage:s|GPUBufferUsage.INDIRECT,label:"foliage-cull-args"}),h=n.createBuffer({size:4*i,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-index-counts"}),D=new Uint32Array(i),q=GPUShaderStage.COMPUTE,c={type:"read-only-storage"},y={type:"storage"},F=n.createBindGroupLayout({label:"foliage-cull",entries:[{binding:0,visibility:q,buffer:c},{binding:1,visibility:q,buffer:c},{binding:2,visibility:q,buffer:y},{binding:3,visibility:q,buffer:y},{binding:4,visibility:q,buffer:y},{binding:5,visibility:q,buffer:c}]}),x=()=>n.createBindGroup({layout:F,entries:[{binding:0,resource:{buffer:o}},{binding:1,resource:{buffer:t()}},{binding:2,resource:{buffer:p}},{binding:3,resource:{buffer:w}},{binding:4,resource:{buffer:T}},{binding:5,resource:{buffer:h}}]}),E=x(),U=n.createShaderModule({code:Ee,label:"foliage-cull"}),O=n.createPipelineLayout({bindGroupLayouts:[F]}),$=n.createComputePipeline({layout:O,compute:{module:U,entryPoint:"cull"},label:"foliage-cull"}),A=n.createComputePipeline({layout:O,compute:{module:U,entryPoint:"finish"},label:"foliage-cull-finish"}),I={label:"foliage-cull"},m=e.meshes,k=e.meshLive,S=new Uint32Array(l.buffer),M=C=>S[a+C>>>2],Z={name:"foliage-cull",reads:[],writes:[],encode:C=>{f.jobs=0,f.draws=0;let P=Math.min(M(v.draws),i);if(P===0)return;let X=Math.min(M(v.entries),r);if(X>u){for(;u<X;)u*=2;let V=w;w=z(),E=x(),g(),V.destroy()}let L=M(v.jobs),te=Math.min(M(v.buckets),i),we=Math.min(M(v.bytes),d)&-4,ye=a+M(v.drawsOff);for(let V=0;V<P;V++){let W=S[ye+V*8+0>>>2];D[V]=W===Fe?6:W<k.length&&k[W]===1?m[W]?.count??0:0}let re=n.queue;re.writeBuffer(o,0,l.buffer,a,we),re.writeBuffer(h,0,D,0,P),te>0&&C.clearBuffer(p,0,4*te);let G=C.beginComputePass(I);G.setBindGroup(0,E),L>0&&(G.setPipeline($),G.dispatchWorkgroups(Math.min(L,65535))),G.setPipeline(A),G.dispatchWorkgroups(Math.ceil(P/64)),G.end(),f.jobs=L,f.draws=P,f.frames++}};return e.graph.addPass(Z,"main"),{args:T,argSlots:i,listEntries:r,listBglEntry:()=>({binding:15,visibility:GPUShaderStage.VERTEX,buffer:{type:"read-only-storage"}}),listBindEntry:()=>({binding:15,resource:{buffer:w}}),poolMoved(){E=x()}}}var Y="(3.14159265 / 65536.0)",Te={wgslFrom:"@group(2) @binding(0) var<uniform> dh: DrawHeader;",wgslTo:`struct FoliageDraw { instance_base: u32, flags: u32, user0: u32, user1: u32, off: vec4<f32>, wind: vec4<f32>, }
-@group(2) @binding(0) var<uniform> dh: FoliageDraw;`,glslFrom:"layout(std140) uniform Draw { uvec4 dh; };",glslTo:"layout(std140) uniform Draw { uvec4 dh; vec4 dofs; vec4 dwind; };"},$e=`
+`,Ue=16384;function qe(e,t,l,a,d,f,g){let n=e.device,s=GPUBufferUsage.STORAGE,i=4096,r=1048576,o=n.createBuffer({size:d,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-table"}),p=n.createBuffer({size:4*i,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-counters"}),c=Ue,z=()=>n.createBuffer({size:4*c,usage:s,label:"foliage-cull-list"}),w=z(),T=n.createBuffer({size:20*i,usage:s|GPUBufferUsage.INDIRECT,label:"foliage-cull-args"}),h=n.createBuffer({size:4*i,usage:s|GPUBufferUsage.COPY_DST,label:"foliage-cull-index-counts"}),$=new Uint32Array(i),q=GPUShaderStage.COMPUTE,u={type:"read-only-storage"},y={type:"storage"},F=n.createBindGroupLayout({label:"foliage-cull",entries:[{binding:0,visibility:q,buffer:u},{binding:1,visibility:q,buffer:u},{binding:2,visibility:q,buffer:y},{binding:3,visibility:q,buffer:y},{binding:4,visibility:q,buffer:y},{binding:5,visibility:q,buffer:u}]}),x=()=>n.createBindGroup({layout:F,entries:[{binding:0,resource:{buffer:o}},{binding:1,resource:{buffer:t()}},{binding:2,resource:{buffer:p}},{binding:3,resource:{buffer:w}},{binding:4,resource:{buffer:T}},{binding:5,resource:{buffer:h}}]}),E=x(),U=n.createShaderModule({code:Ee,label:"foliage-cull"}),O=n.createPipelineLayout({bindGroupLayouts:[F]}),D=n.createComputePipeline({layout:O,compute:{module:U,entryPoint:"cull"},label:"foliage-cull"}),C=n.createComputePipeline({layout:O,compute:{module:U,entryPoint:"finish"},label:"foliage-cull-finish"}),N={label:"foliage-cull"},m=e.meshes,k=e.meshLive,S=new Uint32Array(l.buffer),M=A=>S[a+A>>>2],Z={name:"foliage-cull",reads:[],writes:[],encode:A=>{f.jobs=0,f.draws=0;let P=Math.min(M(v.draws),i);if(P===0)return;let X=Math.min(M(v.entries),r);if(X>c){for(;c<X;)c*=2;let V=w;w=z(),E=x(),g(),V.destroy()}let R=M(v.jobs),te=Math.min(M(v.buckets),i),we=Math.min(M(v.bytes),d)&-4,ye=a+M(v.drawsOff);for(let V=0;V<P;V++){let W=S[ye+V*8+0>>>2];$[V]=W===Fe?6:W<k.length&&k[W]===1?m[W]?.count??0:0}let re=n.queue;re.writeBuffer(o,0,l.buffer,a,we),re.writeBuffer(h,0,$,0,P),te>0&&A.clearBuffer(p,0,4*te);let G=A.beginComputePass(N);G.setBindGroup(0,E),R>0&&(G.setPipeline(D),G.dispatchWorkgroups(Math.min(R,65535))),G.setPipeline(C),G.dispatchWorkgroups(Math.ceil(P/64)),G.end(),f.jobs=R,f.draws=P,f.frames++}};return e.graph.addPass(Z,"main"),{args:T,argSlots:i,listEntries:r,listBglEntry:()=>({binding:15,visibility:GPUShaderStage.VERTEX,buffer:{type:"read-only-storage"}}),listBindEntry:()=>({binding:15,resource:{buffer:w}}),poolMoved(){E=x()}}}var Y="(3.14159265 / 65536.0)",Te={wgslFrom:"@group(2) @binding(0) var<uniform> dh: DrawHeader;",wgslTo:`struct FoliageDraw { instance_base: u32, flags: u32, user0: u32, user1: u32, off: vec4<f32>, wind: vec4<f32>, }
+@group(2) @binding(0) var<uniform> dh: FoliageDraw;`,glslFrom:"layout(std140) uniform Draw { uvec4 dh; };",glslTo:"layout(std140) uniform Draw { uvec4 dh; vec4 dofs; vec4 dwind; };"},De=`
 fn foliage_origin() -> vec3<f32> {
   let v = bitcast<i32>(dh.flags);
   return vec3(f32((v << 11u) >> 21u), 0.0, f32(v >> 21u)) * 64.0;
 }
 `,se=`
 vec3 foliage_origin() { int v = int(dh.y); return vec3(float((v << 11) >> 21), 0.0, float(v >> 21)) * 64.0; }
-`,Q=$e+`
+`,Q=De+`
 fn wind_offset(p: vec3<f32>, root: vec3<f32>, yl: f32, s: f32) -> vec3<f32> {
   let w = dh.wind;
   let lean = length(w.xz);
@@ -96,7 +96,7 @@ vec3 wind_offset(vec3 p, vec3 root, float yl, float s) {
   if ((dh.y & 2u) != 0u) q.y += 0.05 * lean * k * sin(23.0 * dwind.y + ph + dot(p, vec3(4.1, 3.3, 2.7)));
   return normalize(q) * length(p) - p;
 }
-`,N=256,ne=`
+`,j=256,ne=`
 @group(0) @binding(0) var<uniform> frame: FrameUniforms;
 @group(0) @binding(4) var<storage, read> meshes: array<MeshTableRow>;
 @group(0) @binding(5) var<storage, read> materials: array<MaterialParams>;
@@ -110,9 +110,9 @@ fn qrot(q: vec4<f32>, v: vec3<f32>) -> vec3<f32> {
   let t = 2.0 * cross(q.xyz, v);
   return v + q.w * t + cross(q.xyz, t);
 }
-`,De=`${ne}
+`,$e=`${ne}
 struct CasterIn { @location(0) pos: vec4<f32>, @location(1) nt: vec4<f32>, @location(2) uv: vec2<f32>, }
-struct CasterOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32>, }
+struct CasterOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32>, @location(1) @interpolate(flat) cut: f32, }
 
 @vertex
 fn vs_foliage_caster(v: CasterIn, @builtin(instance_index) ii: u32) -> CasterOut {
@@ -127,19 +127,23 @@ fn vs_foliage_caster(v: CasterIn, @builtin(instance_index) ii: u32) -> CasterOut
   let lp = qrot(rot, pl * s);
   o.pos = frame.view_proj * vec4(lp + (root + foliage_origin()) + wind_offset(lp, root, pl.y, s), 1.0);
   o.pos.z = max(o.pos.z, -1e6 * abs(o.pos.w - 1.0));
-  o.uv = v.uv;
+  // the material's part of the alpha test, once a vertex; an opaque part passes any alpha
+  let p = materials[dh.user1];
+  let uv = v.uv * p.uv_offset_scale.zw;
+  let c = cos(p.alpha_uv.y);
+  let sn = sin(p.alpha_uv.y);
+  o.uv = p.uv_offset_scale.xy + vec2(c * uv.x + sn * uv.y, -sn * uv.x + c * uv.y);
+  o.cut = select(-1.0, p.alpha_uv.x / max(p.base_color.a, 1e-6), (dh.flags & 1u) != 0u);
   return o;
 }
 
 @fragment
 fn fs_foliage_caster(i: CasterOut) {
-  if ((dh.flags & 1u) == 0u) { return; }
-  let p = materials[dh.user1];
-  let s = i.uv * p.uv_offset_scale.zw;
-  let c = cos(p.alpha_uv.y);
-  let sn = sin(p.alpha_uv.y);
-  let uv = p.uv_offset_scale.xy + vec2(c * s.x + sn * s.y, -sn * s.x + c * s.y);
-  if (p.base_color.a * textureSample(t_base, samp, uv).a < p.alpha_uv.x) { discard; }
+  // one trilinear sample: the material's sampler is anisotropic, and a level given by hand is not
+  let size = vec2<f32>(textureDimensions(t_base));
+  let dx = dpdx(i.uv) * size;
+  let dy = dpdy(i.uv) * size;
+  if (textureSampleLevel(t_base, samp, i.uv, 0.5 * log2(max(max(dot(dx, dx), dot(dy, dy)), 1e-8))).a < i.cut) { discard; }
 }
 `,ke=`#version 300 es
 precision highp float;
@@ -180,7 +184,7 @@ layout(std140) uniform Draw { uvec4 dh; vec4 dofs; vec4 dwind; };
 uniform highp sampler2D u_materials;
 uniform sampler2D t_base;
 in vec2 v_uv;
-vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${N}) * 6 + k, m / ${N}), 0); }
+vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${j}) * 6 + k, m / ${j}), 0); }
 void main() {
   if ((dh.y & 1u) == 0u) return;
   int m = int(dh.w);
@@ -281,7 +285,7 @@ fn imp_uv(l: vec2<f32>, f: vec2<f32>, n: f32, m: f32) -> vec2<f32> { return (f +
   let a0 = imp_uv(i.uv01.xy, i.f01.xy, n, m);
   let a1 = imp_uv(i.uv01.zw, i.f01.zw, n, m);
   let a2 = imp_uv(i.uv2, i.f2r.xy, n, m);
-`,Re=`${fe("vs_impostor",`var i = dh.instance_base + ii;
+`,Le=`${fe("vs_impostor",`var i = dh.instance_base + ii;
   if ((dh.flags & 4u) != 0u) { i = foliage_list[i]; } // an indirect draw reads its list (M4-C6d)`,`let te = frame.camera_pos - centre;
   let vw = select(vec3(0.0, 0.0, 1.0), te / max(length(te), 1e-9), dot(te, te) > 1e-18);`,"")}
 @fragment
@@ -299,14 +303,14 @@ fn fs_impostor(i: ImpOut) -> @location(0) vec4<f32> {${ve}  let c = textureSampl
   if (HDR) { return vec4(color * lighting.exposure_flags.x, 1.0); }
   return vec4(srgb_oetf(clamp(pbr_neutral(color * lighting.exposure_flags.x), vec3(0.0), vec3(1.0))), 1.0);
 }
-`,ue="normalize(vec3(frame.view_proj[0].z, frame.view_proj[1].z, frame.view_proj[2].z))",Le=`${ne}${fe("vs_impostor_caster","let i = ii;",`let vw = -${ue};`,`
+`,ce="normalize(vec3(frame.view_proj[0].z, frame.view_proj[1].z, frame.view_proj[2].z))",Re=`${ne}${fe("vs_impostor_caster","let i = ii;",`let vw = -${ce};`,`
   o.pos.z = max(o.pos.z, -1e6 * abs(o.pos.w - 1.0));`)}
 @fragment
 fn fs_impostor_caster(i: ImpOut) {${ve}
   if (textureSampleLevel(t_base, samp, a0, lod).a * i.w.x + textureSampleLevel(t_base, samp, a1, lod).a * i.w.y
     + textureSampleLevel(t_base, samp, a2, lod).a * i.w.z < p.alpha_uv.x) { discard; }
 }
-`,ce=(e,t,l,a)=>`#version 300 es
+`,ue=(e,t,l,a)=>`#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -325,7 +329,7 @@ flat out vec4 v_f2r;
 flat out float v_rad;
 
 vec3 qrot(vec4 q, vec3 v) { vec3 t = 2.0 * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }
-vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${N}) * 6 + k, m / ${N}), 0); }
+vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${j}) * 6 + k, m / ${j}), 0); }
 vec3 imp_hemi(vec2 g) {
   float tx = (g.x + g.y) * 0.5, tz = (g.x - g.y) * 0.5;
   return normalize(vec3(tx, 1.0 - abs(tx) - abs(tz), tz));
@@ -385,8 +389,8 @@ void main() {
   v_f01 = vec4(f0, f1);
   v_f2r = vec4(f2, rot.y, rot.w);
   v_rad = rad;
-}`,Be=ce("","dh.x",`vec3 te = frame.camera_pos - centre;
-  vec3 vw = dot(te, te) > 1e-18 ? te / max(length(te), 1e-9) : vec3(0.0, 0.0, 1.0);`,"gl_Position.z"),Oe=ce("uniform uint u_first; // DrawRecord.first_instance","u_first",`vec3 vw = -${ue};`,"max(gl_Position.z, -1e6 * abs(gl_Position.w - 1.0))"),de=`in vec3 v_world;
+}`,Be=ue("","dh.x",`vec3 te = frame.camera_pos - centre;
+  vec3 vw = dot(te, te) > 1e-18 ? te / max(length(te), 1e-9) : vec3(0.0, 0.0, 1.0);`,"gl_Position.z"),Oe=ue("uniform uint u_first; // DrawRecord.first_instance","u_first",`vec3 vw = -${ce};`,"max(gl_Position.z, -1e6 * abs(gl_Position.w - 1.0))"),de=`in vec3 v_world;
 in vec4 v_uv01;
 in vec2 v_uv2;
 flat in vec3 v_w;
@@ -408,7 +412,7 @@ precision highp int;
 layout(std140) uniform Draw { uvec4 dh; vec4 dofs; vec4 dwind; };
 uniform highp sampler2D u_materials;
 uniform sampler2D t_base;
-${de}vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${N}) * 6 + k, m / ${N}), 0); }
+${de}vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${j}) * 6 + k, m / ${j}), 0); }
 ${me}  if (textureLod(t_base, a0, lod).a * v_w.x + textureLod(t_base, a1, lod).a * v_w.y + textureLod(t_base, a2, lod).a * v_w.z < alphaUv.x) discard;
 }`,Me=`vec3 imp_rot(vec4 q, vec3 v) { vec3 t = 2.0 * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }
 ${me}  vec4 c = textureLod(t_base, a0, lod) * v_w.x + textureLod(t_base, a1, lod) * v_w.y + textureLod(t_base, a2, lod) * v_w.z;
@@ -422,7 +426,7 @@ ${me}  vec4 c = textureLod(t_base, a0, lod) * v_w.x + textureLod(t_base, a1, lod
   vec3 color = pbr_light(world, N, N, V, c.rgb, vec3(0.04), mat(m, 2).y, 1.0, c.rgb * (sh9_irradiance(N) / PI));
   color = mix(color, frame.fog_color.rgb / max(lighting.exposure_flags.x, 1e-8), fog_share(world)); // M4-V1a-1
   o = vec4(out_rgb(color * lighting.exposure_flags.x), 1.0);
-}`,Ae=`
+}`,Ce=`
 struct GrassOut {
   @builtin(position) pos: vec4<f32>,
   @location(0) world: vec3<f32>,
@@ -547,7 +551,7 @@ fn fs_grass(i: GrassOut) -> @location(0) vec4<f32> {
   if (HDR) { return vec4(color * lighting.exposure_flags.x, 1.0); }
   return vec4(srgb_oetf(clamp(pbr_neutral(color * lighting.exposure_flags.x), vec3(0.0), vec3(1.0))), 1.0);
 }
-`,Ce=`#version 300 es
+`,Ae=`#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -563,7 +567,7 @@ out vec3 v_n;
 out float v_t;
 flat out float v_tint;
 
-vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${N}) * 6 + k, m / ${N}), 0); }
+vec4 mat(int m, int k) { return texelFetch(u_materials, ivec2((m % ${j}) * 6 + k, m / ${j}), 0); }
 uint grass_hash(uint v) {
   uint s = v * 747796405u + 2891336453u;
   uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
@@ -649,11 +653,11 @@ ${se}void main() {
   v_n = face;
   v_t = t;
   v_tint = r6;
-}`,je=`in vec3 v_world;
+}`,Ie=`in vec3 v_world;
 in vec3 v_n;
 in float v_t;
 flat in float v_tint;
-`,Ne=`void main() {
+`,je=`void main() {
   int m = int(dh.w);
   vec3 V = normalize(frame.camera_pos - v_world);
   vec3 n = normalize(v_n);
@@ -664,7 +668,7 @@ flat in float v_tint;
   vec3 color = pbr_light(v_world, N, N, V, base, vec3(0.04), 1.0, ao, base * (sh9_irradiance(N) / PI) * ao);
   color = mix(color, frame.fog_color.rgb / max(lighting.exposure_flags.x, 1e-8), fog_share(v_world)); // M4-V1a-1
   o = vec4(out_rgb(color * lighting.exposure_flags.x), 1.0);
-}`,pe={grass:{wgsl:Ae,vsEntry:"vs_grass",fsEntry:"fs_grass",glslVs:Ce,glslFsIns:je,glslFsMain:Ne},impostor:{wgsl:Re,vsEntry:"vs_impostor",fsEntry:"fs_impostor",glslVs:Be,glslFsIns:de,glslFsMain:Me},impostorCaster:{wgsl:Le,vsEntry:"vs_impostor_caster",fsEntry:"fs_impostor_caster",glslVs:Oe,glslFs:Se},pbrEntry:"vs_pbr_foliage",draw:Te,windWgsl:Q,windGlsl:K,caster:{wgsl:De,vsEntry:"vs_foliage_caster",fsEntry:"fs_foliage_caster",glslVs:ke,glslFs:Pe},pbrWgsl:`
+}`,pe={grass:{wgsl:Ce,vsEntry:"vs_grass",fsEntry:"fs_grass",glslVs:Ae,glslFsIns:Ie,glslFsMain:je},impostor:{wgsl:Le,vsEntry:"vs_impostor",fsEntry:"fs_impostor",glslVs:Be,glslFsIns:de,glslFsMain:Me},impostorCaster:{wgsl:Re,vsEntry:"vs_impostor_caster",fsEntry:"fs_impostor_caster",glslVs:Oe,glslFs:Se},pbrEntry:"vs_pbr_foliage",draw:Te,windWgsl:Q,windGlsl:K,caster:{wgsl:$e,vsEntry:"vs_foliage_caster",fsEntry:"fs_foliage_caster",glslVs:ke,glslFs:Pe},pbrWgsl:`
 @group(0) @binding(14) var<storage, read> foliage: array<vec4<u32>>;
 @group(0) @binding(15) var<storage, read> foliage_list: array<u32>; // M4-C6d: pool indices of the GPU cull lists
 // dh.off = the prefab node's offset (xyz) and scale (w) in the instance's space (FrameRecorder, ring slot +16)
@@ -740,4 +744,4 @@ void main() {
   v_t = vec4(qrot(rot, oct_decode(a_nt.zw)), 1.0 - 2.0 * neg);
   v_ao = 1.0 - (a_pos.w - neg * (32768.0 / 65535.0)) * (65535.0 / 32767.0);
   v_uv = a_uv;
-}`},ae=21,b=1024,ge=262144/1024,j=128,ie=262144/j,he=4;function _e(e){let t=new Uint8Array(ie).fill(1,0,b/j);return{alloc(l){let a=Math.max(1,Math.ceil(l/j));for(let d=0,f=0;d<ie;d++)if(f=t[d]?0:f+1,f===a)return t.fill(1,d+1-a,d+1),e((d+1)*j),(d+1-a)*j;return-1},free(l,a){t.fill(0,l/j,l/j+Math.max(1,Math.ceil(a/j)))}}}var xe=(e,t)=>{for(;e*b<t;)e*=2;return Math.min(e,ge)};function Ie(e,t){let l=e.device,a=he,d=()=>l.createBuffer({size:a*b*16,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST|GPUBufferUsage.COPY_SRC,label:"foliage-pool"}),f=d(),g=t?qe(e,()=>f,t.core,t.off,t.bytes,t.stats,()=>n.moved?.(!1)):void 0,n={get instances(){return a*b},stages:pe,..._e(s=>{let i=xe(a,s),r=f;if(i===a)return;a=i,f=d();let o=l.createCommandEncoder({label:"foliage-pool"});o.copyBufferToBuffer(r,0,f,0,r.size),l.queue.submit([o.finish()]),g?.poolMoved(),n.moved?.(!0),r.destroy()}),bglEntry:()=>({binding:14,visibility:GPUShaderStage.VERTEX,buffer:{type:"read-only-storage"}}),bindEntry:()=>({binding:14,resource:{buffer:f}}),glProgram(){},write(s,i){l.queue.writeBuffer(f,s*16,i)},upload(s,i,r,o){l.queue.writeBuffer(f,s,o,i,r)},...g?{cull:g}:{}};return n}function Xe(e){let t=e.gl,l=e.st,a=e.graph.supports("rgba32f")?he:ge,d=()=>{let g=t.createTexture();return t.activeTexture(t.TEXTURE0+ae),t.bindTexture(t.TEXTURE_2D,g),t.texStorage2D(t.TEXTURE_2D,1,t.RGBA32F,b,a),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.NEAREST),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.NEAREST),t.activeTexture(t.TEXTURE0),l.invalidate(),g},f=d();return{get instances(){return a*b},stages:pe,..._e(g=>{let n=xe(a,g),s=f,i=a;if(n===a)return;a=n,f=d();let r=t.createFramebuffer(),o=t.createFramebuffer();t.bindFramebuffer(t.READ_FRAMEBUFFER,r),t.framebufferTexture2D(t.READ_FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,s,0),t.bindFramebuffer(t.DRAW_FRAMEBUFFER,o),t.framebufferTexture2D(t.DRAW_FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,f,0),t.blitFramebuffer(0,0,b,i,0,0,b,i,t.COLOR_BUFFER_BIT,t.NEAREST),t.bindFramebuffer(t.FRAMEBUFFER,null),t.deleteFramebuffer(r),t.deleteFramebuffer(o),t.deleteTexture(s),l.invalidate()}),bglEntry:()=>({binding:14,visibility:0}),bindEntry:()=>({binding:14,resource:null}),glProgram(g){t.uniform1i(t.getUniformLocation(g,"u_foliage"),ae)},write(g,n){l.bindTexture0(f);let s=new Float32Array(n.buffer,n.byteOffset,n.length),i=g+s.length/4;for(let r=g;r<i;){let o=r%b,p=o||i-r<b?Math.min(b-o,i-r):i-r-(i-r)%b;t.texSubImage2D(t.TEXTURE_2D,0,o,(r-o)/b,Math.min(p,b),Math.ceil(p/b),t.RGBA,t.FLOAT,s,4*(r-g)),r+=p}},upload(g,n,s,i,r){let o=g>>>4;l.bindTexture0(f),t.texSubImage2D(t.TEXTURE_2D,0,o%b,o/b|0,s>>>4,1,t.RGBA,t.FLOAT,r,n>>>2)}}}function Ge(e,t){let l=e.seam;if(!l||!e.ext||e.ext.foliage)return;let a=e.ext.foliage=l.kind==="webgpu"?Ie(l,t):Xe(l);(e.ext.targets??=[])[9]={cap:ee*16,unit:16,dstUnit:16,block:1,upload:(d,f,g,n,s)=>a.upload(f,g,n,s.u8,s.f32)}}var J=19799,oe=1,Ve=16,Ye=1,Ze=256*1024,We=(()=>{let e=new Uint16Array(256),t=new Float32Array(1),l=new Uint32Array(t.buffer);for(let a=0;a<256;a++)t[0]=2**(a/255*8-4),e[a]=(l[0]+4096>>>13)-114688;return e})(),B=()=>{throw{assetError:4}};function Ke(e){if(!e)return[0,0];let t=new DataView(e.buffer),l=t.getUint32(H.addr+16,!0);for(let a=0;a<l;a++){let d=H.addr+H.bytes+a*16;if(t.getUint32(d+0,!0)===44)return[t.getUint32(d+4,!0),t.getUint32(d+8,!0)]}return[0,0]}function tt(e){let[t,l]=Ke(e.core),a={jobs:0,draws:0,frames:0};Ge(e.render,e.core&&l>0?{core:e.core,off:t,bytes:l,stats:a}:void 0),e.render.ext?.foliage?.cull&&e.report?.("foliage.cull",a);let d=e.render.ext?.foliage,f={scatters:0,instances:0},g=()=>e.report?.("foliage",{...f});g(),e.addLoader({kind:19,async load(n,s){let i=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),r=new DataView(i.buffer,i.byteOffset,i.byteLength),o=8;(i.byteLength<o+40||r.getUint16(0,!0)!==J||r.getUint16(2,!0)!==oe)&&B();let p=r.getUint32(4,!0),u=O=>r.getUint32(o+O,!0),z=u(0),w=u(4),T=u(8),h=u(12),D=o+40,q=D+Ve*w,c=q+32*z;if((p>Ze||p!==c+16*T||u(16)!==p||h>262144||i.byteLength!==p+8*h)&&B(),!d)return{resource:{destroy(){}},residentKib:0,meta:i.subarray(0,p)};let y=new Uint32Array(Math.max(1,h)*4),F=new Float32Array(y.buffer),x=0;for(let O=0;O<z;O++){let $=q+32*O,A=[0,1,2].map(S=>r.getFloat32($+0+4*S,!0)),I=[0,1,2].map(S=>r.getFloat32($+12+4*S,!0)),m=r.getUint32($+24,!0),k=r.getUint32($+28,!0);(m+k>T||!A.every(Number.isFinite)||!I.every(Number.isFinite))&&B();for(let S=m;S<m+k;S++){let M=c+16*S,Z=r.getUint32(M+4,!0),C=r.getUint32(M+8,!0);(Z+C>h||r.getUint32(M+0,!0)>=w)&&B();for(let P=Z;P<Z+C;P++){y[4*P+3]&&B();let X=p+8*P;for(let L=0;L<3;L++)F[4*P+L]=A[L]+r.getUint16(X+0+2*L,!0)/65535*(I[L]-A[L]);y[4*P+3]=i[X+6]<<8|We[i[X+7]]<<16}x+=C}}x!==h&&B();let E=d.alloc(h);if(E<0)throw{assetError:5};d.write(E,y),r.setUint32(o+20,E,!0),f.scatters++,f.instances+=h,g();let U=!0;return{resource:{destroy(){U&&(U=!1,d.free(E,h),f.scatters--,f.instances-=h,g())}},residentKib:Math.ceil(h*16/1024),meta:i.subarray(0,p)}}}),e.addLoader({kind:20,gpuKind:"material",async load(n,s,i){let r=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),o=new DataView(r.buffer,r.byteOffset,r.byteLength),p=8;(r.byteLength<p+48||o.getUint16(0,!0)!==J||o.getUint16(2,!0)!==Ye)&&B();let u=m=>o.getUint32(p+m,!0),z=m=>o.getFloat32(p+m,!0),w=u(16),T=u(20),h=u(24),D=z(28),q=z(44),c=[z(32),z(36),z(40)];if((w<1||w>64||T<1||T>4096||(h&1)===0||!(D>0&&D<1e9)||!(q>0&&q<=1)||!c.every(Number.isFinite))&&B(),!e.render.ext?.pbr)return{resource:{destroy(){}},residentKib:0};let y=[o.getBigUint64(p+0,!0),o.getBigUint64(p+8,!0)],F=await Promise.allSettled(y.map(m=>e.loadDep(m,s))),x=[],E=null;for(let m of F)m.status==="fulfilled"?m.value?x.push(m.value.resource):E??={assetError:4}:E??=m.reason;if(E!==null||s.aborted){for(let m of x)m.destroy();throw E??s.reason??new Error("aborted")}let[U,O]=F.map(m=>{let k=m.value;return k.inner??k.resource}),$=new Float32Array(24);$.set([1,1,1,1],0),$.set([0,q,1,0],8),$.set([.5,0,0,0],12),$.set([w,T,h,0],16),$.set([c[0],c[1],c[2],D],20);let A;try{A=e.render.createMaterial($,[U,null,O,null,null],i)}catch(m){for(let k of x)k.destroy();throw m}let I=F.reduce((m,k)=>m+(k.value.residentKib??0),0);return{resource:{destroy:()=>{A.destroy();for(let m of x)m.destroy()}},residentKib:I}}}),e.addLoader({kind:21,gpuKind:"material",async load(n,s,i){let r=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),o=new DataView(r.buffer,r.byteOffset,r.byteLength),p=8;(r.byteLength!==p+96||o.getUint16(0,!0)!==J||o.getUint16(2,!0)!==oe||o.getUint32(4,!0)!==r.byteLength)&&B();let u=U=>o.getFloat32(p+U,!0),z=U=>o.getUint32(p+U,!0),w=[u(8),u(12),u(16),u(20)],T=z(32),h=z(36),D=z(52),q=z(68),c=[u(24),u(28),u(40),u(44),u(48),u(56),u(60),u(64)],y=[72,76,80,84,88,92].map(u);if((!w.every(Number.isFinite)||!(w[0]<w[2]&&w[1]<w[3])||T<2||h<2||T>2048||h>2048||D<1||D>1024||!c.every(Number.isFinite)||c[1]<0||!(c[2]>=0&&c[3]>=c[2])||!(c[5]>0&&c[6]>0&&c[7]>0)||!y.every(U=>U>=0&&U<=64))&&B(),!e.render.ext?.pbr)return{resource:{destroy(){}},residentKib:0,meta:r};let F=await e.loadDep(o.getBigUint64(p+0,!0),s);if(F||B(),s.aborted)throw F.resource.destroy(),s.reason??new Error("aborted");let x=new Float32Array(24);x.set(w,0),x.set([c[0],c[1],T,h],4),x.set([c[2],c[3],c[4],D],8),x.set([c[5],c[6],c[7],q],12),x.set([y[0],y[1],y[2],0],16),x.set([y[3],y[4],y[5],0],20);let E;try{E=e.render.createMaterial(x,[F.inner??F.resource,null,null,null,null],i)}catch(U){throw F.resource.destroy(),U}return{resource:{destroy:()=>{E.destroy(),F.resource.destroy()}},residentKib:F.residentKib??0,meta:r}}})}export{tt as installWorker};
+}`},ae=21,b=1024,ge=262144/1024,I=128,ie=262144/I,he=4;function _e(e){let t=new Uint8Array(ie).fill(1,0,b/I);return{alloc(l){let a=Math.max(1,Math.ceil(l/I));for(let d=0,f=0;d<ie;d++)if(f=t[d]?0:f+1,f===a)return t.fill(1,d+1-a,d+1),e((d+1)*I),(d+1-a)*I;return-1},free(l,a){t.fill(0,l/I,l/I+Math.max(1,Math.ceil(a/I)))}}}var xe=(e,t)=>{for(;e*b<t;)e*=2;return Math.min(e,ge)};function Ne(e,t){let l=e.device,a=he,d=()=>l.createBuffer({size:a*b*16,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST|GPUBufferUsage.COPY_SRC,label:"foliage-pool"}),f=d(),g=t?qe(e,()=>f,t.core,t.off,t.bytes,t.stats,()=>n.moved?.(!1)):void 0,n={get instances(){return a*b},stages:pe,..._e(s=>{let i=xe(a,s),r=f;if(i===a)return;a=i,f=d();let o=l.createCommandEncoder({label:"foliage-pool"});o.copyBufferToBuffer(r,0,f,0,r.size),l.queue.submit([o.finish()]),g?.poolMoved(),n.moved?.(!0),r.destroy()}),bglEntry:()=>({binding:14,visibility:GPUShaderStage.VERTEX,buffer:{type:"read-only-storage"}}),bindEntry:()=>({binding:14,resource:{buffer:f}}),glProgram(){},write(s,i){l.queue.writeBuffer(f,s*16,i)},upload(s,i,r,o){l.queue.writeBuffer(f,s,o,i,r)},...g?{cull:g}:{}};return n}function Xe(e){let t=e.gl,l=e.st,a=e.graph.supports("rgba32f")?he:ge,d=()=>{let g=t.createTexture();return t.activeTexture(t.TEXTURE0+ae),t.bindTexture(t.TEXTURE_2D,g),t.texStorage2D(t.TEXTURE_2D,1,t.RGBA32F,b,a),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.NEAREST),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.NEAREST),t.activeTexture(t.TEXTURE0),l.invalidate(),g},f=d();return{get instances(){return a*b},stages:pe,..._e(g=>{let n=xe(a,g),s=f,i=a;if(n===a)return;a=n,f=d();let r=t.createFramebuffer(),o=t.createFramebuffer();t.bindFramebuffer(t.READ_FRAMEBUFFER,r),t.framebufferTexture2D(t.READ_FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,s,0),t.bindFramebuffer(t.DRAW_FRAMEBUFFER,o),t.framebufferTexture2D(t.DRAW_FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,f,0),t.blitFramebuffer(0,0,b,i,0,0,b,i,t.COLOR_BUFFER_BIT,t.NEAREST),t.bindFramebuffer(t.FRAMEBUFFER,null),t.deleteFramebuffer(r),t.deleteFramebuffer(o),t.deleteTexture(s),l.invalidate()}),bglEntry:()=>({binding:14,visibility:0}),bindEntry:()=>({binding:14,resource:null}),glProgram(g){t.uniform1i(t.getUniformLocation(g,"u_foliage"),ae)},write(g,n){l.bindTexture0(f);let s=new Float32Array(n.buffer,n.byteOffset,n.length),i=g+s.length/4;for(let r=g;r<i;){let o=r%b,p=o||i-r<b?Math.min(b-o,i-r):i-r-(i-r)%b;t.texSubImage2D(t.TEXTURE_2D,0,o,(r-o)/b,Math.min(p,b),Math.ceil(p/b),t.RGBA,t.FLOAT,s,4*(r-g)),r+=p}},upload(g,n,s,i,r){let o=g>>>4;l.bindTexture0(f),t.texSubImage2D(t.TEXTURE_2D,0,o%b,o/b|0,s>>>4,1,t.RGBA,t.FLOAT,r,n>>>2)}}}function Ge(e,t){let l=e.seam;if(!l||!e.ext||e.ext.foliage)return;let a=e.ext.foliage=l.kind==="webgpu"?Ne(l,t):Xe(l);(e.ext.targets??=[])[9]={cap:ee*16,unit:16,dstUnit:16,block:1,upload:(d,f,g,n,s)=>a.upload(f,g,n,s.u8,s.f32)}}var J=19799,oe=1,Ve=16,Ye=1,Ze=256*1024,We=(()=>{let e=new Uint16Array(256),t=new Float32Array(1),l=new Uint32Array(t.buffer);for(let a=0;a<256;a++)t[0]=2**(a/255*8-4),e[a]=(l[0]+4096>>>13)-114688;return e})(),B=()=>{throw{assetError:4}};function Ke(e){if(!e)return[0,0];let t=new DataView(e.buffer),l=t.getUint32(H.addr+16,!0);for(let a=0;a<l;a++){let d=H.addr+H.bytes+a*16;if(t.getUint32(d+0,!0)===44)return[t.getUint32(d+4,!0),t.getUint32(d+8,!0)]}return[0,0]}function tt(e){let[t,l]=Ke(e.core),a={jobs:0,draws:0,frames:0};Ge(e.render,e.core&&l>0?{core:e.core,off:t,bytes:l,stats:a}:void 0),e.render.ext?.foliage?.cull&&e.report?.("foliage.cull",a);let d=e.render.ext?.foliage,f={scatters:0,instances:0},g=()=>e.report?.("foliage",{...f});g(),e.addLoader({kind:19,async load(n,s){let i=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),r=new DataView(i.buffer,i.byteOffset,i.byteLength),o=8;(i.byteLength<o+40||r.getUint16(0,!0)!==J||r.getUint16(2,!0)!==oe)&&B();let p=r.getUint32(4,!0),c=O=>r.getUint32(o+O,!0),z=c(0),w=c(4),T=c(8),h=c(12),$=o+40,q=$+Ve*w,u=q+32*z;if((p>Ze||p!==u+16*T||c(16)!==p||h>262144||i.byteLength!==p+8*h)&&B(),!d)return{resource:{destroy(){}},residentKib:0,meta:i.subarray(0,p)};let y=new Uint32Array(Math.max(1,h)*4),F=new Float32Array(y.buffer),x=0;for(let O=0;O<z;O++){let D=q+32*O,C=[0,1,2].map(S=>r.getFloat32(D+0+4*S,!0)),N=[0,1,2].map(S=>r.getFloat32(D+12+4*S,!0)),m=r.getUint32(D+24,!0),k=r.getUint32(D+28,!0);(m+k>T||!C.every(Number.isFinite)||!N.every(Number.isFinite))&&B();for(let S=m;S<m+k;S++){let M=u+16*S,Z=r.getUint32(M+4,!0),A=r.getUint32(M+8,!0);(Z+A>h||r.getUint32(M+0,!0)>=w)&&B();for(let P=Z;P<Z+A;P++){y[4*P+3]&&B();let X=p+8*P;for(let R=0;R<3;R++)F[4*P+R]=C[R]+r.getUint16(X+0+2*R,!0)/65535*(N[R]-C[R]);y[4*P+3]=i[X+6]<<8|We[i[X+7]]<<16}x+=A}}x!==h&&B();let E=d.alloc(h);if(E<0)throw{assetError:5};d.write(E,y),r.setUint32(o+20,E,!0),f.scatters++,f.instances+=h,g();let U=!0;return{resource:{destroy(){U&&(U=!1,d.free(E,h),f.scatters--,f.instances-=h,g())}},residentKib:Math.ceil(h*16/1024),meta:i.subarray(0,p)}}}),e.addLoader({kind:20,gpuKind:"material",async load(n,s,i){let r=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),o=new DataView(r.buffer,r.byteOffset,r.byteLength),p=8;(r.byteLength<p+48||o.getUint16(0,!0)!==J||o.getUint16(2,!0)!==Ye)&&B();let c=m=>o.getUint32(p+m,!0),z=m=>o.getFloat32(p+m,!0),w=c(16),T=c(20),h=c(24),$=z(28),q=z(44),u=[z(32),z(36),z(40)];if((w<1||w>64||T<1||T>4096||(h&1)===0||!($>0&&$<1e9)||!(q>0&&q<=1)||!u.every(Number.isFinite))&&B(),!e.render.ext?.pbr)return{resource:{destroy(){}},residentKib:0};let y=[o.getBigUint64(p+0,!0),o.getBigUint64(p+8,!0)],F=await Promise.allSettled(y.map(m=>e.loadDep(m,s))),x=[],E=null;for(let m of F)m.status==="fulfilled"?m.value?x.push(m.value.resource):E??={assetError:4}:E??=m.reason;if(E!==null||s.aborted){for(let m of x)m.destroy();throw E??s.reason??new Error("aborted")}let[U,O]=F.map(m=>{let k=m.value;return k.inner??k.resource}),D=new Float32Array(24);D.set([1,1,1,1],0),D.set([0,q,1,0],8),D.set([.5,0,0,0],12),D.set([w,T,h,0],16),D.set([u[0],u[1],u[2],$],20);let C;try{C=e.render.createMaterial(D,[U,null,O,null,null],i)}catch(m){for(let k of x)k.destroy();throw m}let N=F.reduce((m,k)=>m+(k.value.residentKib??0),0);return{resource:{destroy:()=>{C.destroy();for(let m of x)m.destroy()}},residentKib:N}}}),e.addLoader({kind:21,gpuKind:"material",async load(n,s,i){let r=new Uint8Array(await(await e.fetchBytes(n,s)).arrayBuffer()),o=new DataView(r.buffer,r.byteOffset,r.byteLength),p=8;(r.byteLength!==p+96||o.getUint16(0,!0)!==J||o.getUint16(2,!0)!==oe||o.getUint32(4,!0)!==r.byteLength)&&B();let c=U=>o.getFloat32(p+U,!0),z=U=>o.getUint32(p+U,!0),w=[c(8),c(12),c(16),c(20)],T=z(32),h=z(36),$=z(52),q=z(68),u=[c(24),c(28),c(40),c(44),c(48),c(56),c(60),c(64)],y=[72,76,80,84,88,92].map(c);if((!w.every(Number.isFinite)||!(w[0]<w[2]&&w[1]<w[3])||T<2||h<2||T>2048||h>2048||$<1||$>1024||!u.every(Number.isFinite)||u[1]<0||!(u[2]>=0&&u[3]>=u[2])||!(u[5]>0&&u[6]>0&&u[7]>0)||!y.every(U=>U>=0&&U<=64))&&B(),!e.render.ext?.pbr)return{resource:{destroy(){}},residentKib:0,meta:r};let F=await e.loadDep(o.getBigUint64(p+0,!0),s);if(F||B(),s.aborted)throw F.resource.destroy(),s.reason??new Error("aborted");let x=new Float32Array(24);x.set(w,0),x.set([u[0],u[1],T,h],4),x.set([u[2],u[3],u[4],$],8),x.set([u[5],u[6],u[7],q],12),x.set([y[0],y[1],y[2],0],16),x.set([y[3],y[4],y[5],0],20);let E;try{E=e.render.createMaterial(x,[F.inner??F.resource,null,null,null,null],i)}catch(U){throw F.resource.destroy(),U}return{resource:{destroy:()=>{E.destroy(),F.resource.destroy()}},residentKib:F.residentKib??0,meta:r}}})}export{tt as installWorker};

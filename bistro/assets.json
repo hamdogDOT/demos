@@ -2,7 +2,7 @@
   "assets": {
     "4001": {
       "kind": 9,
-      "artifact": "assets/99b69381c727b66d.wpfb",
+      "artifact": "assets/2733e89cc8709cb5.wpfb",
       "offset": 0,
       "length": 15784,
       "deps": [
@@ -1335,7 +1335,7 @@
     },
     "12771296763664559780": {
       "kind": 3,
-      "artifact": "assets/19850e66a9535db3.wmat",
+      "artifact": "assets/334f42597947fb00.wmat",
       "offset": 0,
       "length": 168,
       "deps": [
@@ -1356,7 +1356,7 @@
     },
     "12407229561645656149": {
       "kind": 3,
-      "artifact": "assets/ec8a2ccc442885f0.wmat",
+      "artifact": "assets/fc6153a666c39f02.wmat",
       "offset": 0,
       "length": 168,
       "deps": [
@@ -1878,7 +1878,7 @@
     },
     "10029379760956222638": {
       "kind": 3,
-      "artifact": "assets/0a765f9ccaa6f86c.wmat",
+      "artifact": "assets/00d934ea4b658af7.wmat",
       "offset": 0,
       "length": 168,
       "deps": [

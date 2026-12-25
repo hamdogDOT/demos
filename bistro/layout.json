@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 64,
   "pages": 1024,
-  "schemaHash": 1282320062,
+  "schemaHash": 356350595,
   "capacities": {
     "maxEntities": 262144,
     "maxRenderSlots": 262144,
@@ -46,7 +46,7 @@
   "options": {
     "shadow": "2,2048",
     "taa": "max:0.5/0.6/0.77/1",
-    "hooks": "[{\"name\":\"polish\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh1_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh1_surface(PbrSurface s, PbrHookIn h) {\\n  PbrSurface o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\"}]"
+    "hooks": "[{\"name\":\"polish\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh1_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh1_surface(PbrSurface s, PbrHookIn h) {\\n  PbrSurface o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\"},{\"name\":\"lamp\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh2_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.emissive = s.emissive * h.params.xyz;\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh2_surface(PbrSurface s, PbrHookIn h) {\\n  s.emissive *= h.params.xyz;\\n  return s;\\n}\\n\"}]"
   },
   "regions": [
     {

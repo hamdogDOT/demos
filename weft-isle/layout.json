@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 32,
   "pages": 512,
-  "schemaHash": 180466641,
+  "schemaHash": 2032039280,
   "capacities": {
     "maxEntities": 131072,
     "maxRenderSlots": 65536,
@@ -28,6 +28,7 @@
     "asset-mesh",
     "debug-report",
     "fluid2d",
+    "fluid3d",
     "foliage",
     "hierarchy",
     "material-hooks",
@@ -156,38 +157,45 @@
       "flags": 1
     },
     {
+      "id": 53,
+      "name": "fluid3d",
+      "offset": 24641536,
+      "size": 65536,
+      "flags": 0
+    },
+    {
       "id": 44,
       "name": "foliage",
-      "offset": 24641536,
+      "offset": 24707072,
       "size": 131072,
       "flags": 0
     },
     {
       "id": 51,
       "name": "physics",
-      "offset": 24772608,
+      "offset": 24838144,
       "size": 262144,
       "flags": 0
     },
     {
       "id": 36,
       "name": "spatial",
-      "offset": 25034752,
+      "offset": 25100288,
       "size": 2097152,
       "flags": 0
     },
     {
       "id": 43,
       "name": "vfx",
-      "offset": 27131904,
+      "offset": 27197440,
       "size": 131072,
       "flags": 0
     },
     {
       "id": 13,
       "name": "spare",
-      "offset": 27262976,
-      "size": 6291456,
+      "offset": 27328512,
+      "size": 6225920,
       "flags": 0
     }
   ]

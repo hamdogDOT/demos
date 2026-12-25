@@ -51,7 +51,7 @@ vec3 pbr_neutral(vec3 c) {
 }
 `,D=`
 vec3 srgb_oetf(vec3 c) { return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-`,O=[[1,0,0,0,0,-1,0,-1,0],[-1,0,0,0,0,1,0,-1,0],[0,1,0,1,0,0,0,0,1],[0,-1,0,1,0,0,0,0,-1],[0,0,1,1,0,0,0,-1,0],[0,0,-1,-1,0,0,0,-1,0]],X=(a,t)=>{let r=O[t],e=a/5;return[r[0],r[1],r[2],(1<<a)/64,r[3],r[4],r[5],e*e,r[6],r[7],r[8],0]},G=(a,t="0.0")=>`#version 300 es
+`,O=[[1,0,0,0,0,-1,0,-1,0],[-1,0,0,0,0,1,0,-1,0],[0,1,0,1,0,0,0,0,1],[0,-1,0,1,0,0,0,0,-1],[0,0,1,1,0,0,0,-1,0],[0,0,-1,-1,0,0,0,-1,0]],X=(a,t)=>{let f=O[t],e=a/5;return[f[0],f[1],f[2],(1<<a)/64,f[3],f[4],f[5],e*e,f[6],f[7],f[8],0]},G=(a,t="0.0")=>`#version 300 es
 ${a}
 layout(std140) uniform Frame { FrameUniforms frame; };
 out vec3 ray;
@@ -130,7 +130,7 @@ f1 cloud_shade(f3 p) {
   return 0.1 + 0.9 * exp(-0.5 * ck.shape.z * v * v / (0.8 + v));
 }
 f1 cloud_sun() { return ck.shade.y; }
-`,W=(a,t,r,e)=>({decl:a.decl+t,fn:`${a.fn.replace(/\bshadow_factor\(/g,"shadow_map(")}${r}${e}`,sun:" * cloud_sun()"}),z=`f1 c = dot(d, ck.sun.xyz);
+`,W=(a,t,f,e)=>({decl:a.decl+t,fn:`${a.fn.replace(/\bshadow_factor\(/g,"shadow_map(")}${f}${e}`,sun:" * cloud_sun()"}),U=`f1 c = dot(d, ck.sun.xyz);
   f1 near = min(lobe(0.76, c), 9.0) * 0.32 + lobe(-0.25, c) * 0.3;`,Q=[`${R}
 f4 clouds(f3 d, f1 px, f1 jit) {
   f2 far = hit(max(d.y, 0.0), ck.at.w);
@@ -143,7 +143,7 @@ f4 clouds(f3 d, f1 px, f1 jit) {
   f1 over = max(field(uv + ck.sun.xz * ck.sun.w, lod + 1.0, more), 0.0);
   f1 deep = full * full / (0.8 + full) * 0.5 * ck.shape.z;
   f1 s = deep * 0.3 + over * over / (0.8 + over) * 0.3 * ck.shape.z;
-  ${z}
+  ${U}
   f1 lit = near * exp(-s) + 0.62 * exp(-s * 0.22);
   f3 col = ck.light.rgb * (lit * 0.3183) + ck.sky.rgb * (0.6 + 0.4 / (1.0 + full));
   f3 clear = exp(-ck.air.rgb * far.x);
@@ -158,7 +158,7 @@ f4 clouds(f3 d, f1 px, f1 jit) {
   f1 way1 = min(b.x - a.x, 5.0 * ck.shape.w);
   f1 thick = min(ck.shape.z * step1 * way1 / ck.shape.w, 1.4);
   f1 lod = clamp(log2(512.0 * ck.at.z * max(a.x * px / sqrt(a.y), way1 * step1 * 0.3)), 0.0, 9.0);
-  ${z}
+  ${U}
   f1 more = region(ck.at.xy + d.xz * ((a.x + way1 * 0.3) * ck.at.z), lod);
   f3 sum = vec3(0.0);
   f1 left = 1.0;
@@ -185,7 +185,7 @@ f4 clouds(f3 d, f1 px, f1 jit) {
   f3 clear = exp(-ck.air.rgb * (way / max(alpha, 0.0001)));
   return vec4(sum * clear, alpha * clear.g) * (smoothstep(0.0, 0.01, d.y) * ck.air.w);
 }
-`.replaceAll("STEPS","10")],Y={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},Z=a=>a.replace(/\b[fui]\d\b/g,t=>Y[t]),U=256,A=48/4+3,I=64/4+3,J=class{constructor(a){this.sky=a,this.head[112/4+1]=1}head=new Float32Array(128/4);version=0;serial=0;mode(){return this.sky.shown()?Math.min(this.head[A],2):0}wanted(){return this.sky.shown()&&this.head[A]===3}read(a,t){let r=this.head;for(let e=0,f=t>>>2;e<r.length;e++)r[e]=a[f+e];this.version++,r[I]!==this.serial&&(this.serial=r[I],this.sky.again())}},K=["at","shape","sun","light","sky","air","ground","shade"],k=a=>Z(a).replace(/\bck\.(\w+)/g,(t,r)=>`ck[${K.indexOf(r)}]`),w=`#version 300 es
+`.replaceAll("STEPS","10")],Y={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},Z=a=>a.replace(/\b[fui]\d\b/g,t=>Y[t]),A=256,z=48/4+3,I=64/4+3,J=class{constructor(a){this.sky=a,this.head[112/4+1]=1}head=new Float32Array(128/4);version=0;serial=0;mode(){return this.sky.shown()?Math.min(this.head[z],2):0}wanted(){return this.sky.shown()&&this.head[z]===3}read(a,t){let f=this.head;for(let e=0,r=t>>>2;e<f.length;e++)f[e]=a[r+e];this.version++,f[I]!==this.serial&&(this.serial=f[I],this.sky.again())}},K=["at","shape","sun","light","sky","air","ground","shade"],k=a=>Z(a).replace(/\bck\.(\w+)/g,(t,f)=>`ck[${K.indexOf(f)}]`),w=`#version 300 es
 precision highp float;
 precision highp int;
 out vec4 frag;
@@ -205,12 +205,12 @@ void main() {
   vec4 c = clouds(d, length(fwidth(d)) * 0.7, jit);
   frag = ${t?"vec4(min(c.rgb * lighting.exposure_flags.x, vec3(65000.0)), c.a)":"vec4(srgb_oetf(clamp(pbr_neutral(c.rgb / max(c.a, 0.0001) * lighting.exposure_flags.x), vec3(0.0), vec3(1.0))) * c.a, c.a)"};
 }
-`,re=()=>`${w}${N(0)}uniform vec4 face[3];
+`,fe=()=>`${w}${N(0)}uniform vec4 face[3];
 void main() {
   vec2 p = gl_FragCoord.xy * face[0].w * 2.0 - 1.0;
   frag = clouds(normalize(face[0].xyz + face[1].xyz * p.x + face[2].xyz * p.y), 2.0 * face[0].w + face[1].w * 1.5, 0.5);
 }
-`,fe=a=>W(a,`layout(std140) uniform Clouds { vec4 ck[8]; };
+`,re=a=>W(a,`layout(std140) uniform Clouds { vec4 ck[8]; };
 uniform sampler2D t_clouds;
 `,k(H).replace("tx(","textureLod(t_clouds, "),`float shadow_factor(vec3 world, vec3 n) { return shadow_map(world, n) * cloud_shade(world); }
-`),L=28,B=24,P=15;function te(a,t,r){let e=a.gl,f=a.st,i=e.TEXTURE_2D,n=e.createTexture(),m=e.createFramebuffer(),v=a.compile(T,ee),x=()=>{e.activeTexture(e.TEXTURE0+L),e.bindTexture(i,n)},h=()=>{f.bindVertexArray(a.emptyVao),f.cull(!1)};x(),e.texStorage2D(i,10,e.RGBA8,512,512),e.texParameteri(i,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),f.bindFramebuffer(m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,i,n,0),f.viewport(0,0,512,512),f.useProgram(v),h(),f.blend(!1),f.depth(!1),e.drawArrays(e.TRIANGLES,0,3),f.bindFramebuffer(null),e.generateMipmap(i),e.activeTexture(e.TEXTURE0),e.deleteFramebuffer(m);let g=(o,s)=>{let l=a.compile(o,s);return f.useProgram(l),e.uniform1i(e.getUniformLocation(l,"t_noise"),L),{p:l,ck:e.getUniformLocation(l,"ck"),face:e.getUniformLocation(l,"face"),sent:-1}},_=o=>{f.useProgram(o.p),o.sent!==r.version&&(o.sent=r.version,e.uniform4fv(o.ck,r.head)),h(),f.blend(!0),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),x(),e.activeTexture(e.TEXTURE0)},b=()=>{e.blendFuncSeparate(e.SRC_ALPHA,e.ONE_MINUS_SRC_ALPHA,e.ONE,e.ONE_MINUS_SRC_ALPHA),f.blend(!1)};if(t.cube){let o=[],s=[],l=null;for(let c=0;c<6;c++)for(let u=0;u<6;u++){let d=e.createFramebuffer();f.bindFramebuffer(d),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_CUBE_MAP_POSITIVE_X+u,t.cube,c),o.push(d),s.push(new Float32Array(X(c,u)))}f.bindFramebuffer(null),a.graph.addPass({name:"clouds-cube",reads:[],writes:[],run(){let c=t.fresh[0]*6,u=t.fresh[1]*6;if(c!==u&&(t.fresh[0]=t.fresh[1],r.mode()!==0)){_(l??=g(T,re())),f.depth(!1);for(let d=c;d<u;d++){let F=64>>Math.floor(d/6);f.bindFramebuffer(o[d]),f.viewport(0,0,F,F),e.uniform4fv(l.face,s[d]),e.drawArrays(e.TRIANGLES,0,3)}f.bindFramebuffer(null),b()}}},"main")}let p=[],E=[!1,!1],M=()=>{let o=r.mode();if(o===0)return;let s=a.mode,l=a.main.hdr,c=s*2+o-1;if(E[s]!==l&&(E[s]=l,p[s*2]=p[s*2+1]=void 0),!p[c]){let u=p[c]=g(G(a.structs,j),ae(o-1,l));e.uniformBlockBinding(u.p,e.getUniformBlockIndex(u.p,"Frame"),0),e.uniformBlockBinding(u.p,e.getUniformBlockIndex(u.p,"Lighting"),2)}_(p[c]),f.bindRange(0,a.frame.ring,0,256),f.bindRange(2,a.frame.ring,U,2*U),f.depth(!0),f.depthMask(!1),f.depthFunc(e.GEQUAL),e.drawArrays(e.TRIANGLES,0,3),f.depthFunc(e.GREATER),b()},y=null;return{noise:n,draw:M,onGround:o=>{let s=o,l=o.glProgram;y=e.createBuffer(),e.bindBufferBase(e.UNIFORM_BUFFER,P,y),e.bufferData(e.UNIFORM_BUFFER,r.head,e.DYNAMIC_DRAW),s.glsl=fe(o.glsl),s.glProgram=c=>{l.call(o,c),e.uniformBlockBinding(c,e.getUniformBlockIndex(c,"Clouds"),P),e.uniform1i(e.getUniformLocation(c,"t_clouds"),B)},a.graph.addPass({name:"clouds-lit",reads:[],writes:[],run(){e.activeTexture(e.TEXTURE0+B),e.bindTexture(i,n),e.activeTexture(e.TEXTURE0)}},"main")},upload(o,s,l,c,u){r.read(u.f32,l),y&&(e.bindBuffer(e.UNIFORM_BUFFER,y),e.bufferSubData(e.UNIFORM_BUFFER,0,r.head))}}}var $=23;function oe(a){let t=a.render.seam,r=a.render.ext,e=r?.sky;if(!t||!r||!e||r.targets[$])return;let f=new J(e),i=e.draw,n=t.kind==="webgpu"?null(t,e,f):te(t,e,f);a.options?.clouds==="shadows"&&r.shadow&&n.onGround(r.shadow);let m=r.clouds={noise:n.noise,head:f.head,wanted:()=>f.wanted(),volume:null};e.draw=v=>{i(v),m.volume?.draw(v)||n.draw(v)},r.targets[$]={cap:128,unit:16,dstUnit:16,block:1,upload(v,x,h,g,_){n.upload(v,x,h,g,_),m.volume?.block()}}}export{oe as installWorker};
+`),L=28,B=24,P=15;function te(a,t,f){let e=a.gl,r=a.st,i=e.TEXTURE_2D,n=e.createTexture(),m=e.createFramebuffer(),v=a.compile(T,ee),x=()=>{e.activeTexture(e.TEXTURE0+L),e.bindTexture(i,n)},h=()=>{r.bindVertexArray(a.emptyVao),r.cull(!1)};x(),e.texStorage2D(i,10,e.RGBA8,512,512),e.texParameteri(i,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),r.bindFramebuffer(m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,i,n,0),r.viewport(0,0,512,512),r.useProgram(v),h(),r.blend(!1),r.depth(!1),e.drawArrays(e.TRIANGLES,0,3),r.bindFramebuffer(null),e.generateMipmap(i),e.activeTexture(e.TEXTURE0),e.deleteFramebuffer(m);let g=(o,s)=>{let l=a.compile(o,s);return r.useProgram(l),e.uniform1i(e.getUniformLocation(l,"t_noise"),L),{p:l,ck:e.getUniformLocation(l,"ck"),face:e.getUniformLocation(l,"face"),sent:-1}},y=o=>{r.useProgram(o.p),o.sent!==f.version&&(o.sent=f.version,e.uniform4fv(o.ck,f.head)),h(),r.blend(!0),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),x(),e.activeTexture(e.TEXTURE0)},b=()=>{e.blendFuncSeparate(e.SRC_ALPHA,e.ONE_MINUS_SRC_ALPHA,e.ONE,e.ONE_MINUS_SRC_ALPHA),r.blend(!1)};if(t.cube){let o=[],s=[],l=null;for(let c=0;c<6;c++)for(let u=0;u<6;u++){let d=e.createFramebuffer();r.bindFramebuffer(d),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_CUBE_MAP_POSITIVE_X+u,t.cube,c),o.push(d),s.push(new Float32Array(X(c,u)))}r.bindFramebuffer(null),a.graph.addPass({name:"clouds-cube",reads:[],writes:[],run(){let c=t.fresh[0]*6,u=t.fresh[1]*6;if(c!==u&&(t.fresh[0]=t.fresh[1],f.mode()!==0)){y(l??=g(T,fe())),r.depth(!1);for(let d=c;d<u;d++){let F=64>>Math.floor(d/6);r.bindFramebuffer(o[d]),r.viewport(0,0,F,F),e.uniform4fv(l.face,s[d]),e.drawArrays(e.TRIANGLES,0,3)}r.bindFramebuffer(null),b()}}},"main")}let p=[],E=[!1,!1],M=()=>{let o=f.mode();if(o===0)return;let s=a.mode,l=a.main.hdr,c=s*2+o-1;if(E[s]!==l&&(E[s]=l,p[s*2]=p[s*2+1]=void 0),!p[c]){let u=p[c]=g(G(a.structs,j),ae(o-1,l));e.uniformBlockBinding(u.p,e.getUniformBlockIndex(u.p,"Frame"),0),e.uniformBlockBinding(u.p,e.getUniformBlockIndex(u.p,"Lighting"),2)}y(p[c]),r.bindRange(0,a.frame.ring,0,256),r.bindRange(2,a.frame.ring,A,2*A),r.depth(!0),r.depthMask(!1),r.depthFunc(e.GEQUAL),e.drawArrays(e.TRIANGLES,0,3),r.depthFunc(e.GREATER),b()},_=null;return{noise:n,draw:M,onGround:o=>{let s=o,l=o.glProgram;_=e.createBuffer(),e.bindBufferBase(e.UNIFORM_BUFFER,P,_),e.bufferData(e.UNIFORM_BUFFER,f.head,e.DYNAMIC_DRAW),s.glsl=re(o.glsl),s.glProgram=c=>{l.call(o,c),e.uniformBlockBinding(c,e.getUniformBlockIndex(c,"Clouds"),P),e.uniform1i(e.getUniformLocation(c,"t_clouds"),B)},a.graph.addPass({name:"clouds-lit",reads:[],writes:[],run(){e.activeTexture(e.TEXTURE0+B),e.bindTexture(i,n),e.activeTexture(e.TEXTURE0)}},"main")},upload(o,s,l,c,u){f.read(u.f32,l),_&&(e.bindBuffer(e.UNIFORM_BUFFER,_),e.bufferSubData(e.UNIFORM_BUFFER,0,f.head))}}}var $=23;function oe(a){let t=a.render.seam,f=a.render.ext,e=f?.sky;if(!t||!f||!e||f.targets[$])return;let r=new J(e),i=e.draw,n=t.kind==="webgpu"?null(t,e,r):te(t,e,r);a.options?.clouds==="shadows"&&f.shadow&&n.onGround(f.shadow);let m=f.clouds={noise:n.noise,head:r.head,wanted:()=>r.wanted(),volume:null};e.draw=v=>{i(v),m.volume?.draw(v)||n.draw(v)},f.targets[$]={cap:128,unit:16,dstUnit:16,block:1,upload(v,x,h,g,y){n.upload(v,x,h,g,y),m.volume?.block()}}}export{oe as installWorker};
