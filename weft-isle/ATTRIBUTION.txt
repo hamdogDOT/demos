@@ -1,0 +1,5 @@
+# Weft Isle: assets
+
+Everything was made for this demo and is dedicated to the public domain (CC0 1.0): the island, its plants, stones,
+ground textures, buildings, sky picture, effects and fluids are computed by the scripts in `weft/assets/`
+(`make_assets.mjs` and the files it lists). Nothing is downloaded and nothing comes from a third party.
