@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 64,
   "pages": 1024,
-  "schemaHash": 996766266,
+  "schemaHash": 331380101,
   "capacities": {
     "maxEntities": 262144,
     "maxRenderSlots": 262144,
@@ -28,14 +28,26 @@
     "asset-ktx2",
     "asset-mesh",
     "hierarchy",
+    "material-hooks",
+    "quality",
     "render-bloom",
+    "render-light-shadows",
     "render-lightmap",
+    "render-lights",
     "render-pbr",
     "render-post",
+    "render-probes",
     "render-shadow",
-    "render-text",
-    "text-dynamic"
+    "render-ssao",
+    "render-ssr",
+    "render-taa",
+    "ui-dom"
   ],
+  "options": {
+    "shadow": "2,2048",
+    "taa": "max:0.5/0.6/0.77/1",
+    "hooks": "[{\"name\":\"polish\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh1_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh1_surface(PbrSurface s, PbrHookIn h) {\\n  PbrSurface o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\"}]"
+  },
   "regions": [
     {
       "id": 1,
@@ -63,13 +75,6 @@
       "name": "event_ring",
       "offset": 393216,
       "size": 262144,
-      "flags": 0
-    },
-    {
-      "id": 41,
-      "name": "text_dyn",
-      "offset": 655360,
-      "size": 65536,
       "flags": 0
     },
     {
@@ -129,17 +134,10 @@
       "flags": 1
     },
     {
-      "id": 40,
-      "name": "text",
-      "offset": 52690944,
-      "size": 262144,
-      "flags": 0
-    },
-    {
       "id": 13,
       "name": "spare",
-      "offset": 52953088,
-      "size": 14155776,
+      "offset": 52690944,
+      "size": 14417920,
       "flags": 0
     }
   ]

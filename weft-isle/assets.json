@@ -170,6 +170,16 @@
       "format": "ktx2",
       "srgb": true
     },
+    "12031": {
+      "kind": 2,
+      "artifact": "assets/293c7c97ac111e98.ktx2",
+      "offset": 0,
+      "length": 11438,
+      "deps": [],
+      "residentKib": 86,
+      "format": "ktx2",
+      "srgb": true
+    },
     "12040": {
       "kind": 18,
       "artifact": "assets/c80a7fc36eaffc16.wfx",
@@ -268,6 +278,26 @@
       "offset": 0,
       "length": 9253,
       "deps": [],
+      "residentKib": 0
+    },
+    "12054": {
+      "kind": 18,
+      "artifact": "assets/1a6493da7d267084.wfx",
+      "offset": 0,
+      "length": 29461,
+      "deps": [
+        "12031"
+      ],
+      "residentKib": 0
+    },
+    "12055": {
+      "kind": 18,
+      "artifact": "assets/f2f2a218c61163a9.wfx",
+      "offset": 0,
+      "length": 29451,
+      "deps": [
+        "12031"
+      ],
       "residentKib": 0
     },
     "12060": {
@@ -2501,9 +2531,9 @@
     },
     "4611737560182423552": {
       "kind": 30,
-      "artifact": "assets/85ef4156af9a7455.wcells",
+      "artifact": "assets/ce814b80bdb84c05.wcells",
       "offset": 0,
-      "length": 165578,
+      "length": 165703,
       "deps": [],
       "residentKib": 0
     },
