@@ -1,18 +1,18 @@
-var fe={header:0,runtimeCaps:1024,frameDesc:4096,stepState:4352,highWater:8192,jsTrace:9216,cvars:12288},xe={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},ue=256,oe=1024;var he=48,ye=256,Ve=1<<20,Y=(t,r)=>t+r>>>2,Se=oe*32,Xe=oe*4,Be=ye*he,ie=18,_="water-scene",H=256,_e=80,ge={format:"rgba16f",sampled:!0,dynamic:!0};function be(t){let r=t.u32,i=r[Y(t.desc,36)],n=t.base+r[Y(t.desc,32)]>>>2;for(let a=0;a<i;a++){let e=n+a*4;if(r[e]!==ie)continue;let s=r[e+2]>>>2;return r[e+3]<=_e?0:r[s]===0?1:r[s+1]===0?2:3}return 0}var $e=class{constructor(t,r,i,n,a,e){this.g=t,this.scene=r,this.full=i,this.plain=n,this.ready=a,this.report=e}#t=0;#e=!1;frame(t,r){let i=this.g,n=r||t===3,a=t>1&&this.ready(n)?n?1:2:0;if(this.#e&&a!==2&&(t!==1||r)&&(this.#e=!1,this.#t!==2&&i.dropTarget(_)),a===this.#t)return;let e=this.#t;if(this.#t=a,e>0&&i.removePass(this.full.name),e===2&&(i.removePass(_),this.#e||i.dropTarget(_)),a>0){let s=-1;for(let b of["main","decals-end","ssao-apply","ssr-apply"])s=Math.max(s,i.passIndex(b));let u=i.passes[s+1]?.name;a===2&&(this.#e||i.declareTarget(_,ge),this.#e=!0,i.addPass(this.scene,u)),i.addPass(a===2?this.full:this.plain,u)}this.report(a>0,a===1)}},se=`
+var ue={header:0,runtimeCaps:1024,frameDesc:4096,stepState:4352,highWater:8192,jsTrace:9216,cvars:12288},he={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},ye=256,se=1024;var _e=48,ge=256,Se=1<<20,Z=(t,o)=>t+o>>>2,Xe=se*32,Be=se*4,Me=ge*_e,le=18,_="water-scene",J=256,be=80,$e={format:"rgba16f",sampled:!0,dynamic:!0};function Te(t){let o=t.u32,i=o[Z(t.desc,36)],n=t.base+o[Z(t.desc,32)]>>>2;for(let a=0;a<i;a++){let e=n+a*4;if(o[e]!==le)continue;let s=o[e+2]>>>2;return o[e+3]<=be?0:o[s]===0?1:o[s+1]===0?2:3}return 0}var ze=class{constructor(t,o,i,n,a,e){this.g=t,this.scene=o,this.full=i,this.plain=n,this.ready=a,this.report=e}#t=0;#e=!1;frame(t,o){let i=this.g,n=o||t===3,a=t>1&&this.ready(n)?n?1:2:0;if(this.#e&&a!==2&&(t!==1||o)&&(this.#e=!1,this.#t!==2&&i.dropTarget(_)),a===this.#t)return;let e=this.#t;if(this.#t=a,e>0&&i.removePass(this.full.name),e===2&&(i.removePass(_),this.#e||i.dropTarget(_)),a>0){let s=-1;for(let b of["main","decals-end","ssao-apply","ssr-apply"])s=Math.max(s,i.passIndex(b));let u=i.passes[s+1]?.name;a===2&&(this.#e||i.declareTarget(_,$e),this.#e=!0,i.addPass(this.scene,u)),i.addPass(a===2?this.full:this.plain,u)}this.report(a>0,a===1)}},ce=`
 struct WaterBlock {
   vec4 params; // offset 0
   vec4 shores[4]; // offset 16
   vec4 bodies[512]; // offset 80
 }; // size 8272
 
-`,U=256,Z=7,Te=8,J=64,ze=4,je="0.5",ke="1.41421",Re="2.7e-4",Ee=(t,r)=>`
+`,U=256,K=7,je=8,Q=64,ke=4,Re="0.5",Ee="1.41421",Fe="2.7e-4",Ue=(t,o)=>`
     ${t("n")} = float(j);
-    ${t("r")} = ${Te}.0 * exp2(2.0 * fract(n * 0.7548777));
+    ${t("r")} = ${je}.0 * exp2(2.0 * fract(n * 0.7548777));
     ${t("w")} = 1.13 * (fract(n * 0.5698403) + fract(n * 0.3247180) - 1.0);
-    ${r} k = round(r * vec2(cos(w), sin(w)));
+    ${o} k = round(r * vec2(cos(w), sin(w)));
     ${t("e")} = length(k) / size;
     ${t("a")} = 6.2831853 * (dot(k, uv) + fract(n * n * 0.3819660));
-    o += vec4(k * cos(a), k * sin(a)) / length(k) * exp(-5.5 * e * e);`,Fe=`#version 300 es
+    o += vec4(k * cos(a), k * sin(a)) / length(k) * exp(-5.5 * e * e);`,ee=`#version 300 es
 precision highp float;
 uniform float u_size;
 out vec4 c;
@@ -20,35 +20,35 @@ void main() {
   float size = u_size;
   vec2 uv = gl_FragCoord.xy / size;
   vec4 o = vec4(0.0);
-  for (int j = 1; j <= ${J}; j++) {${Ee(t=>`float ${t}`,"vec2")}
+  for (int j = 1; j <= ${Q}; j++) {${Ue(t=>`float ${t}`,"vec2")}
   }
-  c = o * ${(Math.sqrt(2/J)/6.4).toFixed(7)} + 0.5;
-}`,le="0.0397887",Ue="0.02",Q="0.8",Ie="1.5",N="0.35",K="dot(vec4(vp[0].w, vp[1].w, vp[2].w, vp[3].w), vec4(v_world, 1.0))",ee=`  vec4 behind = texelFetch(t_wscene, ivec2(gl_FragCoord.xy), 0);
-`,qe=(t,r,i,n)=>`  ${t} wide_m = wa.shores[${i} >> 6${n}][(${i} >> 4${n}) & 3${n}];
-  ${t} deep = max(behind.a - w0, 0.0) * abs(frame.camera_pos.y - ${r}.y) / w0;
-  ${t} rim = clamp(max(1.0 - deep / wide_m, 0.4 * (3.56 * (${r}.y - at.y) - deep) / wide_m), 0.0, 1.0) * step(behind.a, 65000.0) * clamp(1024.0 * wide_m / max(abs(frame.camera_pos.y - ${r}.y), 1.0) - 1.0, 0.0, 1.0);
-`,ce=`layout(std140) uniform Water { WaterBlock wa; };
-`,de=`vec3 swell_at(int s, vec2 r, float d) {
+  c = o * ${(Math.sqrt(2/Q)/6.4).toFixed(7)} + 0.5;
+}`,de="0.0397887",Ie="0.02",te="0.8",qe="1.5",N="0.35",ae="dot(vec4(vp[0].w, vp[1].w, vp[2].w, vp[3].w), vec4(v_world, 1.0))",re=`  vec4 behind = texelFetch(t_wscene, ivec2(gl_FragCoord.xy), 0);
+`,Pe=(t,o,i,n)=>`  ${t} wide_m = wa.shores[${i} >> 6${n}][(${i} >> 4${n}) & 3${n}];
+  ${t} deep = max(behind.a - w0, 0.0) * abs(frame.camera_pos.y - ${o}.y) / w0;
+  ${t} rim = clamp(max(1.0 - deep / wide_m, 0.4 * (3.56 * (${o}.y - at.y) - deep) / wide_m), 0.0, 1.0) * step(behind.a, 65000.0) * clamp(1024.0 * wide_m / max(abs(frame.camera_pos.y - ${o}.y), 1.0) - 1.0, 0.0, 1.0);
+`,me=`layout(std140) uniform Water { WaterBlock wa; };
+`,ne=`vec3 swell_at(int s, vec2 r, float d) {
   vec3 o = vec3(0.0);
   for (int j = s + 4; j < s + 16; j++) {
     vec4 w = wa.bodies[j];
-    float k = length(w.xy), g = 2.0 - d * k * ${le};
+    float k = length(w.xy), g = 2.0 - d * k * ${de};
     if (g <= 0.0) break;
     float a = dot(w.xy, r) + w.w, h = w.z * min(g, 1.0);
     o += h * vec3(w.xy * (cos(a) / k), sin(a));
   }
   return o * vec3(vec2(wa.bodies[s + 3].x), 1.0);
 }
-`,Pe=(t=!1,r=0)=>`#version 300 es
+`,Ae=(t=!1,o=0)=>`#version 300 es
 precision highp float;
 precision highp int;
 GLSL_STRUCTS
-${se}
+${ce}
 layout(std140) uniform Frame { FrameUniforms frame; };
-${ce}uniform int u_body;
+${me}uniform int u_body;
 out vec3 v_world;
 ${t?`out vec2 v_r;
-${de}void main() {
+${ne}void main() {
   int s = int(wa.bodies[u_body + 4].w);
   vec4 at = wa.bodies[s], box = wa.bodies[s + 1], e = wa.bodies[s + 2];
   vec2 c = wa.bodies[u_body + 1].xy, k = vec2(float(gl_VertexID >> 1), float(gl_InstanceID + (gl_VertexID & 1))) - at.w * 0.5;
@@ -59,7 +59,7 @@ ${de}void main() {
   vec2 p = q + vec2(m.x * c.x + m.y * c.y, m.y * c.x - m.x * c.y) * clamp(min(q - box.xy, box.zw - q) * wa.bodies[s + 3].y, 0.0, 1.0);
   v_world = at.xyz + vec3(p.x * c.x - p.y * c.y, m.z, p.x * c.y + p.y * c.x);`:`void main() {
   vec4 at = wa.bodies[u_body], ax = wa.bodies[u_body + 1];
-  vec2 q = (vec2(float(gl_VertexID >> 1), float(gl_InstanceID + (gl_VertexID & 1))) / ${r>0?"floor(at.w)":"at.w"} * 2.0 - 1.0) * ax.zw;
+  vec2 q = (vec2(float(gl_VertexID >> 1), float(gl_InstanceID + (gl_VertexID & 1))) / ${o>0?"floor(at.w)":"at.w"} * 2.0 - 1.0) * ax.zw;
   vec2 p = vec2(q.x * ax.x - q.y * ax.y, q.x * ax.y + q.y * ax.x);
   float h = 0.0;
   for (int j = 4; j < 8; j++) {
@@ -69,14 +69,14 @@ ${de}void main() {
   v_world = at.xyz + vec3(p.x, h, p.y);`}
   gl_Position = frame.view_proj * vec4(v_world, 1.0);
   gl_Position.z = WEFT_CLIP_Z(gl_Position.z, gl_Position.w);
-}`,te=`${se}
-${ce}uniform int u_body;
+}`,oe=`${ce}
+${me}uniform int u_body;
 uniform vec2 u_rect;
 uniform highp sampler2D t_wscene;
 uniform highp sampler2D t_wsea;
 in vec3 v_world;
-`,Ae=`in vec2 v_r;
-${de}`,De=(t,r,i=!1,n=!1,a=!1,e=!1)=>`${t?"":`
+`,De=`in vec2 v_r;
+${ne}`,Le=(t,o,i=!1,n=!1,a=!1,e=!1)=>`${t?"":`
 vec4 wa_under(vec2 q, vec4 base, float w0) {
   vec2 f = q - 0.5;
   ivec2 c = ivec2(f);
@@ -163,14 +163,14 @@ void main() {
   vec4 at = wa.bodies[u_body], k2 = wa.bodies[u_body + 2], k3 = wa.bodies[u_body + 3];
 ${a?`  int sw = int(wa.bodies[u_body + 4].w);
   vec4 how = wa.bodies[sw + 3];
-`:""}  vec2 p = ${a?"v_r + wa.bodies[sw].xz":"v_world.xz"} - at.xz, dx = dFdx(${a?"v_r":"v_world.xz"}), dy = dFdy(${a?"v_r":"v_world.xz"}), tilt = vec2(0.0);${r>0?`
+`:""}  vec2 p = ${a?"v_r + wa.bodies[sw].xz":"v_world.xz"} - at.xz, dx = dFdx(${a?"v_r":"v_world.xz"}), dy = dFdy(${a?"v_r":"v_world.xz"}), tilt = vec2(0.0);${o>0?`
   o_vel = vec4(0.0, 0.0, -min(fract(at.w) * length(vec4(dx, dy)) / max(abs(dx.x * dy.y - dx.y * dy.x), 1e-9), 100.0), 1.0);`:""}
   float lost = 0.0;
 ${a?`  vec3 m = vec3(0.0);
   float kept = 0.0, away = length(frame.camera_pos - v_world);
   for (int j = sw + 4; j < sw + 16; j++) {
     vec4 w = wa.bodies[j];
-    float k = length(w.xy), near = 2.0 - away * k * ${le};
+    float k = length(w.xy), near = 2.0 - away * k * ${de};
     if (near <= 0.0) break;
     float g = abs(dot(w.xy, dx)) + abs(dot(w.xy, dy)), a = dot(w.xy, v_r) + w.w, h = w.z * min(near, 1.0), f = h * exp(g * g * -0.125);
     tilt += w.xy * (f * cos(a));
@@ -192,18 +192,18 @@ ${a?`  vec3 m = vec3(0.0);
     vec4 m = wa.bodies[u_body + j], a = wa.bodies[u_body + j + 1];
 ${a?`    float amt = j == 8 ? clamp(1.0 - kept / max(a.w, 1e-12), 0.0, 1.0) : ${i?"j == 12 ? 2.0 : ":""}1.0;
 `:""}    mat2 turn = mat2(m.x, -m.y, m.y, m.x);
-    vec4 s = (textureGrad(t_wsea, turn * p - m.zw, turn * dx, turn * dy) - ${je}) * ${a?"a.z * sqrt(amt)":i?`(a.z * ${ke})`:"a.z"};
+    vec4 s = (textureGrad(t_wsea, turn * p - m.zw, turn * dx, turn * dy) - ${Re}) * ${a?"a.z * sqrt(amt)":i?`(a.z * ${Ee})`:"a.z"};
     tilt += (s.xy * a.x + s.zw * a.y) * turn;
     vec2 u = vec2(dot(m.xy, dx), dot(m.xy, dy));
     float q = 0.5 * dot(u, u) + wide * dot(m.xy, m.xy);
-    lost += ${a?"amt * ":i?"2.0 * ":""}a.w * q / (q + ${Re});${a?`
+    lost += ${a?"amt * ":i?"2.0 * ":""}a.w * q / (q + ${Fe});${a?`
     fold += how.x * length(m.xy) * (s.z * a.x - s.x * a.y);`:""}
   }
-${a?`  float ${e?"crest":"white"} = 1.0 / (1.0 + exp((how.z - fold) * 1.7 / sqrt(how.x * how.x * 0.5 * lost + ${Ue} * how.w * how.w + 1e-12)));
+${a?`  float ${e?"crest":"white"} = 1.0 / (1.0 + exp((how.z - fold) * 1.7 / sqrt(how.x * how.x * 0.5 * lost + ${Ie} * how.w * how.w + 1e-12)));
 `:""}${e?`  mat4 vp = frame.view_proj;
-  float w0 = ${K};
-${ee}  vec4 lace = textureGrad(t_wsea, p * ${N}, dx * ${N}, dy * ${N});
-${qe("float","v_world","u_body","")}  float white = ${a?"max(crest, ":""}smoothstep(0.3, 0.7, rim + (lace.x + lace.z - 1.0) * 1.4) * min(rim * 5.0, 1.0)${a?")":""};
+  float w0 = ${ae};
+${re}  vec4 lace = textureGrad(t_wsea, p * ${N}, dx * ${N}, dy * ${N});
+${Pe("float","v_world","u_body","")}  float white = ${a?"max(crest, ":""}smoothstep(0.3, 0.7, rim + (lace.x + lace.z - 1.0) * 1.4) * min(rim * 5.0, 1.0)${a?")":""};
 `:""}  vec3 n = normalize(vec3(-tilt.x, 1.0, -tilt.y)), eye = frame.camera_pos - v_world;
   float len = length(eye);
   vec3 V = eye / len, R = reflect(-V, n);
@@ -211,18 +211,18 @@ ${qe("float","v_world","u_body","")}  float white = ${a?"max(crest, ":""}smooths
   vec3 N = normalize(V + R);
   float r2 = k3.w * k3.w, rough = ${a||e?"mix(min(sqrt(sqrt(r2 * r2 + 0.5 * lost)), 1.0), 1.0, white)":"min(sqrt(sqrt(r2 * r2 + 0.5 * lost)), 1.0)"}, fv = 1.0 - clamp(dot(N, V), 0.0, 1.0);
   float F = ${a||e?"(0.02 + 0.98 * fv * fv * fv * fv * fv) * (1.0 - white)":"0.02 + 0.98 * fv * fv * fv * fv * fv"}, expo = lighting.exposure_flags.x;
-${t?`  vec3 T = ${a?"(1.0 - white) * ":""}exp(-k2.rgb * ${Ie}), body = ${a||e?"mix(":""}k3.rgb * (1.0 - T)${a||e?`, vec3(${Q}), white)`:""};
+${t?`  vec3 T = ${a?"(1.0 - white) * ":""}exp(-k2.rgb * ${qe}), body = ${a||e?"mix(":""}k3.rgb * (1.0 - T)${a||e?`, vec3(${te}), white)`:""};
   vec3 lit = pbr_light(v_world, N, vec3(0.0, 1.0, 0.0), V, body, vec3(0.02), rough, 1.0, body * sh9_irradiance(N) / PI);
   float alpha = 1.0 - (1.0 - F) * dot(T, vec3(1.0 / 3.0));
   o = vec4(out_rgb(mix(lit * expo / alpha, frame.fog_color.rgb, fog_share(v_world))), alpha);
 }`:`${e?`  float per = len / w0;
 `:`  mat4 vp = frame.view_proj;
-  float w0 = ${K}, per = len / w0;
-${ee}`}  float d0 = max(behind.a - w0, 0.0) * per;
+  float w0 = ${ae}, per = len / w0;
+${re}`}  float d0 = max(behind.a - w0, 0.0) * per;
   vec3 bend = vec3(n.x, 0.0, n.z) * (-0.25 * k2.w * min(d0, 4.0) / w0);
   vec2 off = vec2(dot(vec3(vp[0].x, vp[1].x, vp[2].x), bend), dot(vec3(vp[0].y, vp[1].y, vp[2].y), bend));
   vec4 seen = wa_under(clamp(gl_FragCoord.xy + off * u_rect * 0.5, vec2(0.5), u_rect - 0.5), behind, w0);
-  vec3 T = ${a||e?"(1.0 - white) * ":""}exp(-k2.rgb * (max(seen.a - w0, 0.0) * per)), body = ${a||e?"mix(":""}k3.rgb * (1.0 - T)${a||e?`, vec3(${Q}), white)`:""};
+  vec3 T = ${a||e?"(1.0 - white) * ":""}exp(-k2.rgb * (max(seen.a - w0, 0.0) * per)), body = ${a||e?"mix(":""}k3.rgb * (1.0 - T)${a||e?`, vec3(${te}), white)`:""};
   float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy + float(frame.frame_index & 63u) * 5.588238, vec2(0.06711056, 0.00583715))));
   vec4 hit = wa_mirror(v_world, R, w0, sqrt(0.5 * r2 * r2 + 0.25 * lost), max(V.y, 0.0), mix(0.5, 0.25 + 0.5 * ign, float((frame.flags >> 3) & 1u)));
   float sure = hit.a;
@@ -232,8 +232,8 @@ ${ee}`}  float d0 = max(behind.a - w0, 0.0) * per;
   vec3 c = mix(lit * expo, frame.fog_color.rgb * (1.0 - past - mirrored), fog_share(v_world)) + seen.rgb * past + hit.rgb * mirrored;
   o = vec4(mix(behind.rgb, c, clamp(d0 * max(V.y, dot(V, n)) * 20.0, 0.0, 1.0)), 1.0);
 }`}
-`,ae=`#version 300 es
-void main() { gl_Position = vec4(float(gl_VertexID & 1) * 4.0 - 1.0, float(gl_VertexID >> 1) * 4.0 - 1.0, 0.0, 1.0); }`,Le=`#version 300 es
+`,V=`#version 300 es
+void main() { gl_Position = vec4(float(gl_VertexID & 1) * 4.0 - 1.0, float(gl_VertexID >> 1) * 4.0 - 1.0, 0.0, 1.0); }`,Ne=`#version 300 es
 precision highp float;
 precision highp int;
 GLSL_STRUCTS
@@ -247,5 +247,5 @@ void main() {
   vec4 r2 = vec4(vp[0].z, vp[1].z, vp[2].z, vp[3].z), r3 = vec4(vp[0].w, vp[1].w, vp[2].w, vp[3].w);
   float al = dot(r2.xyz, r3.xyz) / dot(r3.xyz, r3.xyz);
   o = vec4(texelFetch(t_color, p, 0).rgb, min((r2.w - al * r3.w) / max(texelFetch(t_depth, p, 0).r - al, 1e-9), 65000.0));
-}`,re=11,j=27,I=4;function Ne(t,r,i,n,a){let e=t.gl,s=t.st,u=e.createBuffer();e.bindBuffer(e.UNIFORM_BUFFER,u),e.bufferData(e.UNIFORM_BUFFER,8272,e.DYNAMIC_DRAW),e.bindBufferBase(e.UNIFORM_BUFFER,re,u);let b=new Uint32Array(16),v=new Uint32Array(16),x=0,k=!0,z=!1,$=0,V=(o,l,c)=>{let w=e.getUniformBlockIndex(o,l);w!==e.INVALID_INDEX&&e.uniformBlockBinding(o,w,c)},h=[],q=null,S=!1,X=!0,B=!1,P=o=>console.error("[weft/render-water] program",o),R=(o,l,c,w=!1,m=!1,p=!1)=>{let T=o+(c?2:0)+(w?4:m?8:0)+(p?16:0);h[T]=null;let f=r.source(m?te+Ae:te,De(c,i,a,w,m,p),l),g=t.compileAsync([[Pe(m,i).replace("GLSL_STRUCTS",t.structs),i>0?f.replace("out vec4 o;",`layout(location = 0) out vec4 o;
-layout(location = 1) out vec4 o_vel;`):f]]).then(([d])=>{r.program(d);for(let[E,F]of[["Frame",0],["Draw",1],["Lighting",2],["Water",re]])V(d,E,F);s.useProgram(d),e.uniform1i(e.getUniformLocation(d,"t_wscene"),j),e.uniform1i(e.getUniformLocation(d,"t_wsea"),I),h[T]={p:d,body:e.getUniformLocation(d,"u_body"),rect:e.getUniformLocation(d,"u_rect"),w:0,h:0}}).catch(P);return c||w||m||p||S?g:(S=!0,Promise.all([g,t.compileAsync([[ae,Le.replace("GLSL_STRUCTS",t.structs)]]).then(([d])=>{V(d,"Frame",0),s.useProgram(d),e.uniform1i(e.getUniformLocation(d,"t_color"),j),e.uniform1i(e.getUniformLocation(d,"t_depth"),j+1),q=d}).catch(P)]).then(()=>{}))},A=e.createTexture(),me=()=>t.compileAsync([[ae,Fe]]).then(([o])=>{s.bindTextureUnit(I,A),e.activeTexture(e.TEXTURE0+I),e.texStorage2D(e.TEXTURE_2D,Z,e.RGBA8,U,U),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR);let l=a?null:e.getExtension("EXT_texture_filter_anisotropic");l&&e.texParameterf(e.TEXTURE_2D,l.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(ze,e.getParameter(l.MAX_TEXTURE_MAX_ANISOTROPY_EXT))),e.activeTexture(e.TEXTURE0);let c=e.createFramebuffer(),w=e.getUniformLocation(o,"u_size");s.useProgram(o),s.bindVertexArray(t.emptyVao),s.cull(!1),s.depth(!1),s.blend(!1),s.bindFramebuffer(c);for(let m=0;m<Z;m++)e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,A,m),s.viewport(0,0,U>>m,U>>m),e.uniform1f(w,U>>m),e.drawArrays(e.TRIANGLES,0,3);s.bindFramebuffer(null),e.deleteFramebuffer(c),e.deleteProgram(o),B=!0}).catch(P),M=o=>{let l=R(t.mode,t.main.hdr,o);return X&&(X=!1,l=Promise.all([l,me()]).then(()=>{}),t.addVariant(c=>R(t.mode^1,c.main.hdr,!c.main.hdr))),l},ne=o=>{let l=h[o?t.mode+2:t.mode];if(l===void 0&&M(o),l&&!k&&h[(o?6:4)+t.mode]===void 0&&R(t.mode,t.main.hdr,o,!0),l&&z&&h[(o?10:8)+t.mode]===void 0&&R(t.mode,t.main.hdr,o,!1,!0),l&&$&&!o)for(let c of[16,24])h[c+t.mode]===void 0&&(c===16||z)&&R(t.mode,t.main.hdr,!1,!1,c===24,!0);return!!l&&B&&(o||q!==null)},D=(o,l)=>{e.activeTexture(e.TEXTURE0+o),e.bindTexture(e.TEXTURE_2D,l),e.activeTexture(e.TEXTURE0)},C=o=>{s.useProgram(o),s.bindVertexArray(t.emptyVao),s.cull(!1),s.bindRange(0,t.frame.ring,0,256)},ve={name:_,reads:["main-out","depth-copy"],writes:[_],run(o,l){C(q),s.depth(!1),s.blend(!1),D(j,l.texture("main-out")),D(j+1,l.texture("depth-copy")),o.drawArrays(o.TRIANGLES,0,3)}},L=i>0?["main-color","depth","out:velocity"]:["main-color","depth"],O=o=>({name:"water",reads:o?L:[...L,_],writes:L,run(l,c){let w=o?t.mode+2:t.mode,m=(k?null:h[w+4])??h[w],p=h[w+8],T=o?null:h[w+16],f=o?null:h[w+24],g=y=>p&&v[y]>0?($>>y&1)!==0&&f||p:($>>y&1)!==0&&T||m,d=g(0);c.passes[c.passIndex("probes")]?.run(l,c),C(d.p),s.bindRange(1,t.frame.ring,0,32),s.bindRange(2,t.frame.ring,ue,512),s.depth(!0),s.depthMask(!0),s.blend(o),s.bindTextureUnit(I,A);let E=o?0:c.rectW(_),F=o?0:c.rectH(_);o||D(j,c.texture(_));for(let y=0;y<x;y++){let pe=p&&v[y]>0,G=pe?v[y]:b[y],W=g(y);W!==d&&s.useProgram((d=W).p),(E!==d.w||F!==d.h)&&(d.w=E,d.h=F,l.uniform2f(d.rect,E,F)),l.uniform1i(d.body,y*(H>>>4)),l.drawArraysInstanced(l.TRIANGLE_STRIP,0,2*G+2,G)}}}),we=new $e(t.graph,ve,O(!1),O(!0),ne,n);return{start:M,frame:(o,l)=>we.frame(o,l),upload(o,l,c,w,m){e.bindBuffer(e.UNIFORM_BUFFER,u),e.bufferSubData(e.UNIFORM_BUFFER,l,m.u8,c,w),x=Math.min(m.f32[c>>>2],16),k=m.f32[(c>>>2)+2]!==0;let p=m.f32,T=c+80>>>2;z=!1,$=0;for(let f=0;f<x;f++){let g=T+f*(H>>>2);p[(c+16>>>2)+f]>0&&($|=1<<f),b[f]=p[g+3],v[f]=p[g+19]>=16?p[T+p[g+19]*4+3]:0,v[f]>0&&(z=!0)}}}}function Me(t){let r=t.render.seam,i=t.render.ext;if(!r||!i||i.water)return;r.kind==="webgpu"?r.graph.declareTarget("depth",{format:r.depthTarget,sampled:!0,samples:r.main.samples}):r.graph.declareTarget("depth-copy",{format:r.depthTarget,sampled:!0,copyOf:"depth"});let n=t.options?.water==="start",a=(v,x)=>t.report?.("render-water",{active:v,plain:x}),e=t.core?new Uint32Array(t.core.buffer,xe.addr+fe.runtimeCaps,8)[4]&255:0,s=e===1||e===2,u=null,b=()=>{};if(i.water={lit(v){let x=i.taa?.velocity??0;u=r.kind==="webgpu"?null(r,v,x,a,s):Ne(r,v,x,a,s),n&&u.start(!r.main.hdr).then(b)},frame(v,x){u?.frame(be(v),x||!r.main.hdr)}},i.post??={want(){},flags(){i.water.frame(r.frame,!0)}},(i.targets??=[])[ie]={cap:8272,unit:16,dstUnit:16,block:1,upload:(v,x,k,z,$)=>u?.upload(v,x,k,z,$)},a(!1,!1),n)return new Promise(v=>{b=v})}export{Me as installWorker};
+}`,ie=11,j=27,I=4;function Ve(t,o,i,n,a){let e=t.gl,s=t.st,u=e.createBuffer();e.bindBuffer(e.UNIFORM_BUFFER,u),e.bufferData(e.UNIFORM_BUFFER,8272,e.DYNAMIC_DRAW),e.bindBufferBase(e.UNIFORM_BUFFER,ie,u);let b=new Uint32Array(16),v=new Uint32Array(16),x=0,k=!0,z=!1,$=0,S=(r,l,c)=>{let w=e.getUniformBlockIndex(r,l);w!==e.INVALID_INDEX&&e.uniformBlockBinding(r,w,c)},h=[],q=null,X=!1,B=!0,M=!1,P=r=>console.error("[weft/render-water] program",r),R=(r,l,c,w=!1,m=!1,p=!1)=>{let T=r+(c?2:0)+(w?4:m?8:0)+(p?16:0);h[T]=null;let f=o.source(m?oe+De:oe,Le(c,i,a,w,m,p),l),g=t.compileAsync([[Ae(m,i).replace("GLSL_STRUCTS",t.structs),i>0?f.replace("out vec4 o;",`layout(location = 0) out vec4 o;
+layout(location = 1) out vec4 o_vel;`):f]]).then(([d])=>{o.program(d);for(let[E,F]of[["Frame",0],["Draw",1],["Lighting",2],["Water",ie]])S(d,E,F);s.useProgram(d),e.uniform1i(e.getUniformLocation(d,"t_wscene"),j),e.uniform1i(e.getUniformLocation(d,"t_wsea"),I),h[T]={p:d,body:e.getUniformLocation(d,"u_body"),rect:e.getUniformLocation(d,"u_rect"),w:0,h:0}}).catch(P);return c||w||m||p||X?g:(X=!0,Promise.all([g,t.compileAsync([[V,Ne.replace("GLSL_STRUCTS",t.structs)]]).then(([d])=>{S(d,"Frame",0),s.useProgram(d),e.uniform1i(e.getUniformLocation(d,"t_color"),j),e.uniform1i(e.getUniformLocation(d,"t_depth"),j+1),q=d}).catch(P)]).then(()=>{}))},A=e.createTexture(),ve=()=>t.opening?(t.compile(V,ee,C),Promise.resolve()):t.compileAsync([[V,ee]]).then(([r])=>C(r)).catch(P),C=r=>{s.bindTextureUnit(I,A),e.activeTexture(e.TEXTURE0+I),e.texStorage2D(e.TEXTURE_2D,K,e.RGBA8,U,U),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR);let l=a?null:e.getExtension("EXT_texture_filter_anisotropic");l&&e.texParameterf(e.TEXTURE_2D,l.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(ke,e.getParameter(l.MAX_TEXTURE_MAX_ANISOTROPY_EXT))),e.activeTexture(e.TEXTURE0);let c=e.createFramebuffer(),w=e.getUniformLocation(r,"u_size");s.useProgram(r),s.bindVertexArray(t.emptyVao),s.cull(!1),s.depth(!1),s.blend(!1),s.bindFramebuffer(c);for(let m=0;m<K;m++)e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,A,m),s.viewport(0,0,U>>m,U>>m),e.uniform1f(w,U>>m),e.drawArrays(e.TRIANGLES,0,3);s.bindFramebuffer(null),e.deleteFramebuffer(c),e.deleteProgram(r),M=!0},O=r=>{let l=R(t.mode,t.main.hdr,r);return B&&(B=!1,l=Promise.all([l,ve()]).then(()=>{}),t.addVariant(c=>R(t.mode^1,c.main.hdr,!c.main.hdr))),l},we=r=>{let l=h[r?t.mode+2:t.mode];if(l===void 0&&O(r),l&&!k&&h[(r?6:4)+t.mode]===void 0&&R(t.mode,t.main.hdr,r,!0),l&&z&&h[(r?10:8)+t.mode]===void 0&&R(t.mode,t.main.hdr,r,!1,!0),l&&$&&!r)for(let c of[16,24])h[c+t.mode]===void 0&&(c===16||z)&&R(t.mode,t.main.hdr,!1,!1,c===24,!0);return!!l&&M&&(r||q!==null)},D=(r,l)=>{e.activeTexture(e.TEXTURE0+r),e.bindTexture(e.TEXTURE_2D,l),e.activeTexture(e.TEXTURE0)},G=r=>{s.useProgram(r),s.bindVertexArray(t.emptyVao),s.cull(!1),s.bindRange(0,t.frame.ring,0,256)},pe={name:_,reads:["main-out","depth-copy"],writes:[_],run(r,l){G(q),s.depth(!1),s.blend(!1),D(j,l.texture("main-out")),D(j+1,l.texture("depth-copy")),r.drawArrays(r.TRIANGLES,0,3)}},L=i>0?["main-color","depth","out:velocity"]:["main-color","depth"],W=r=>({name:"water",reads:r?L:[...L,_],writes:L,run(l,c){let w=r?t.mode+2:t.mode,m=(k?null:h[w+4])??h[w],p=h[w+8],T=r?null:h[w+16],f=r?null:h[w+24],g=y=>p&&v[y]>0?($>>y&1)!==0&&f||p:($>>y&1)!==0&&T||m,d=g(0);c.passes[c.passIndex("probes")]?.run(l,c),G(d.p),s.bindRange(1,t.frame.ring,0,32),s.bindRange(2,t.frame.ring,ye,512),s.depth(!0),s.depthMask(!0),s.blend(r),s.bindTextureUnit(I,A);let E=r?0:c.rectW(_),F=r?0:c.rectH(_);r||D(j,c.texture(_));for(let y=0;y<x;y++){let xe=p&&v[y]>0,Y=xe?v[y]:b[y],H=g(y);H!==d&&s.useProgram((d=H).p),(E!==d.w||F!==d.h)&&(d.w=E,d.h=F,l.uniform2f(d.rect,E,F)),l.uniform1i(d.body,y*(J>>>4)),l.drawArraysInstanced(l.TRIANGLE_STRIP,0,2*Y+2,Y)}}}),fe=new ze(t.graph,pe,W(!1),W(!0),we,n);return{start:O,frame:(r,l)=>fe.frame(r,l),upload(r,l,c,w,m){e.bindBuffer(e.UNIFORM_BUFFER,u),e.bufferSubData(e.UNIFORM_BUFFER,l,m.u8,c,w),x=Math.min(m.f32[c>>>2],16),k=m.f32[(c>>>2)+2]!==0;let p=m.f32,T=c+80>>>2;z=!1,$=0;for(let f=0;f<x;f++){let g=T+f*(J>>>2);p[(c+16>>>2)+f]>0&&($|=1<<f),b[f]=p[g+3],v[f]=p[g+19]>=16?p[T+p[g+19]*4+3]:0,v[f]>0&&(z=!0)}}}}function Ce(t){let o=t.render.seam,i=t.render.ext;if(!o||!i||i.water)return;o.kind==="webgpu"?o.graph.declareTarget("depth",{format:o.depthTarget,sampled:!0,samples:o.main.samples}):o.graph.declareTarget("depth-copy",{format:o.depthTarget,sampled:!0,copyOf:"depth"});let n=t.options?.water==="start",a=(v,x)=>t.report?.("render-water",{active:v,plain:x}),e=t.core?new Uint32Array(t.core.buffer,he.addr+ue.runtimeCaps,8)[4]&255:0,s=e===1||e===2,u=null,b=()=>{};if(i.water={lit(v){let x=i.taa?.velocity??0;u=o.kind==="webgpu"?null(o,v,x,a,s):Ve(o,v,x,a,s),n&&u.start(!o.main.hdr).then(b)},frame(v,x){u?.frame(Te(v),x||!o.main.hdr)}},i.post??={want(){},flags(){i.water.frame(o.frame,!0)}},(i.targets??=[])[le]={cap:8272,unit:16,dstUnit:16,block:1,upload:(v,x,k,z,$)=>u?.upload(v,x,k,z,$)},a(!1,!1),n)return new Promise(v=>{b=v})}export{Ce as installWorker};
