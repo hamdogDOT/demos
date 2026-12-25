@@ -400,27 +400,11 @@
       "deps": [],
       "residentKib": 90
     },
-    "11302": {
-      "kind": 14,
-      "artifact": "assets/b4d8595e5e1a10b5.wcol",
-      "offset": 0,
-      "length": 520376,
-      "deps": [],
-      "residentKib": 0
-    },
     "11303": {
       "kind": 19,
       "artifact": "assets/10c9e70215bc63f4.wscatter",
       "offset": 0,
       "length": 48,
-      "deps": [],
-      "residentKib": 0
-    },
-    "11304": {
-      "kind": 14,
-      "artifact": "assets/4bfed0bb8fc1bced.wcol",
-      "offset": 0,
-      "length": 142008,
       "deps": [],
       "residentKib": 0
     },
@@ -2538,9 +2522,9 @@
     },
     "11955006436990302952": {
       "kind": 2,
-      "artifact": "assets/94172e0084f35b3a.png",
+      "artifact": "assets/02430f24ba08ccfc.webp",
       "offset": 0,
-      "length": 250726,
+      "length": 93082,
       "deps": [],
       "residentKib": 403,
       "srgb": false,
@@ -2558,9 +2542,9 @@
     },
     "9243276940663491995": {
       "kind": 2,
-      "artifact": "assets/5045cf86c93f6aea.png",
+      "artifact": "assets/c708c2daffa912bf.webp",
       "offset": 0,
-      "length": 2464,
+      "length": 1692,
       "deps": [],
       "residentKib": 62,
       "srgb": false,

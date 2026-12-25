@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 32,
   "pages": 512,
-  "schemaHash": 454883189,
+  "schemaHash": 957639233,
   "capacities": {
     "maxEntities": 131072,
     "maxRenderSlots": 65536,
