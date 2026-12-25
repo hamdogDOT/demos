@@ -319,25 +319,29 @@
     },
     "12056": {
       "kind": 18,
-      "artifact": "assets/55a494af09f8b2b0.wfx",
+      "artifact": "assets/9f34ef5ab1590179.wfx",
       "offset": 0,
-      "length": 7785,
-      "deps": [],
+      "length": 21616,
+      "deps": [
+        "12031"
+      ],
       "residentKib": 0
     },
     "12057": {
       "kind": 18,
-      "artifact": "assets/fb9a53b8ea1ab3a9.wfx",
+      "artifact": "assets/d327d0a75cb45790.wfx",
       "offset": 0,
-      "length": 7787,
-      "deps": [],
+      "length": 21620,
+      "deps": [
+        "12031"
+      ],
       "residentKib": 0
     },
     "12059": {
       "kind": 32,
-      "artifact": "assets/2615807052712c43.wwater",
+      "artifact": "assets/2dcc4bbeb4bc93ef.wwater",
       "offset": 0,
-      "length": 10299,
+      "length": 10303,
       "deps": [],
       "residentKib": 5717
     },

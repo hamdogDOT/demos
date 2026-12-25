@@ -1,4 +1,4 @@
-var V=`
+var O=`
 struct LightingBlock {
   vec4 sun_dir_intensity; // offset 0
   vec4 sun_color_count; // offset 16
@@ -14,7 +14,7 @@ struct LightingBlock {
   vec4 grade; // offset 496
 }; // size 512
 
-`,X={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},G=t=>t.replace(/\b[fui]\d\b/g,s=>X[s]),H=`
+`,G={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},X=t=>t.replace(/\b[fui]\d\b/g,s=>G[s]),H=`
 vec3 pbr_neutral(vec3 c) {
   const float start = 0.8 - 0.04;
   const float desat = 0.15;
@@ -78,12 +78,12 @@ f4 noise3(f3 p) {
   f1 c = cells(p, 6.0, 7u) * 0.45 + cells(p, 13.0, 8u) * 0.32 + cells(p, 27.0, 9u) * 0.23;
   return vec4(smoothstep(0.02, 0.98, a * 0.6 + b * 0.95), smoothstep(0.3, 0.85, c), 0.0, 1.0);
 }
-`,O=`
+`,V=`
 f3 ray_of(f2 px) {
   f2 n = (px / vw.size.zw * 2.0 - 1.0) * vec2(1.0, UP);
   return normalize(vw.ray.xyz + vw.ray_x.xyz * n.x + vw.ray_y.xyz * n.y);
 }
-`,ee=`${O}
+`,ee=`${V}
 f1 way_to(f1 y, f1 h) {
   f1 e = y * 6360000.0;
   f1 k = (12720000.0 + h) * h;
@@ -190,7 +190,7 @@ f4 march(f2 texel) {
   f3 clear = exp(-ck.air.rgb * mean);
   return vec4(sum * clear, alpha * clear.g) * (smoothstep(0.0, 0.01, d.y) * ck.air.w);
 }
-`,te=`${O}
+`,te=`${V}
 f4 sharp(f2 uv) {
   f2 p = uv * vw.size.zw;
   f2 c = floor(p - 0.5) + 0.5;
@@ -249,7 +249,7 @@ f4 resolve(f2 px) {
   f1 soft = max(vw.ray_y.w, clamp((max(ago.x, ago.y) - 1.0) * 5.0, 0.0, 1.0) * 0.15);
   return max(mix(cur, past, seen * (1.0 - soft)), vec4(0.0));
 }
-`,q="clouds-now",R="clouds-far",b="clouds-all",S=["clouds-march","clouds-resolve"],re=16,fe=0,B=48,ae=23,E=0/4,se=[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12],oe=1920*1200,ie=class{constructor(t,s,f,e,r){this.g=t,this.ext=s,this.side=f,this.depth=e,this.report=r}view=new Float32Array(U.length*4);#e="none";#f=0;#t=!1;#s=0;#o=0;#a=0;#r=null;#c=new Float64Array(12);get active(){return this.#t}block(){let t=this.ext.wanted();if(t&&this.#e==="none"&&(this.#e="asked",this.side.start().then(()=>{this.#e="baking"},r=>{this.#e="failed",console.warn("[weft/render-clouds-volume] quality 2 instead:",r)})),t&&this.#e==="baking"){let r=this.#f+re;this.side.bake(this.#f,r),this.#f=r,r>=this.depth&&(this.#e="ready");return}let s=t&&this.#e==="ready",f=this.g.width("canvas"),e=this.g.height("canvas");if(!(s===this.#t&&(!s||f===this.#s&&e===this.#o))){if(s){this.#s=f,this.#o=e;let r=Math.min(1,Math.sqrt(oe/(f*e))),i={sampled:!0,scale:r/4};this.g.declareTarget(q,{format:"rgba16f",...i}),this.g.declareTarget(R,{format:"r32f",...i}),this.g.declareTarget(b,{format:"rgba16f",sampled:!0,filter:"linear",history:!0,scale:r})}if(s!==this.#t){if(this.#t=s,this.#a=0,s){let r=this.g.passes[0]?.name;for(let i of this.side.nodes)this.g.addPass(i,r)}else{for(let r of this.side.nodes)this.g.removePass(r.name);for(let r of[q,R,b])this.g.dropTarget(r)}this.report({active:s})}}}frame(t){let s=t.u32,f=this.view,e=this.#c,r=this.ext.head;(this.#r===null||this.#r.buffer!==s.buffer)&&(this.#r=new Float32Array(s.buffer));let i=this.#r,p=t.base+s[Y(t.desc,80)]>>>2,k=(s[p+ae]&8)!==0,m=k?i[p+B]:0,h=k?i[p+B+1]:0,n=p+fe,u=i[n+3],d=i[n+7],v=i[n+11],x=i[n]-m*u,w=i[n+4]-m*d,z=i[n+8]-m*v,y=i[n+1]-h*u,T=i[n+5]-h*d,_=i[n+9]-h*v,A=w*_-z*T,g=z*y-x*_,o=x*T-w*y,a=A*u+g*d+o*v>0?1:-1;A*=a,g*=a,o*=a,f[0]=A,f[1]=g,f[2]=o,f[4]=-(d*_-v*T)*a,f[5]=-(v*y-u*_)*a,f[6]=-(u*T-d*y)*a,f[8]=-(w*v-z*d)*a,f[9]=-(z*u-x*v)*a,f[10]=-(x*d-w*u)*a;for(let F=0;F<3;F++)for(let L=0;L<3;L++)f[12+F*4+L]=e[F*3+L];let l=r[E+2];f[15]=this.#i(r[E]-e[9])/l,f[19]=e[11]-r[E+3],f[23]=this.#i(r[E+1]-e[10])/l,e[0]=x,e[1]=w,e[2]=z,e[3]=y,e[4]=T,e[5]=_,e[6]=u,e[7]=d,e[8]=v,e[9]=r[E],e[10]=r[E+1],e[11]=r[E+3];let c=this.g.historyValid(b)?this.#a:0,N=se[c&15],M=this.g.height(b);f[3]=c>0&&f[15]*f[15]+f[23]*f[23]<4e6?1:0,f[7]=.2,f[11]=c<16?1/(c+1):0,f[24]=this.g.width(q),f[25]=this.g.height(q),f[26]=this.g.width(b),f[27]=M,f[28]=(N&3)+.5,f[29]=(N>>2)+.5,f[30]=2/M*Math.hypot(f[8],f[9],f[10])/Math.hypot(A,g,o),f[31]=(c>>4)*.61803399%1,this.#a=c+1}#i(t){return t>12.5?t-25:t<-12.5?t+25:t}},j=["at","shape","sun","light","sky","air","ground","shade"],D=t=>G(t).replace(/\bUP\b/g,"1.0").replace(/\bck\.(\w+)/g,(s,f)=>`ck[${j.indexOf(f)}]`).replace(/\bvw\.(\w+)/g,(s,f)=>`vw[${U.indexOf(f)}]`),$=`#version 300 es
+`,q="clouds-now",R="clouds-far",b="clouds-all",S=["clouds-march","clouds-resolve"],re=16,fe=0,B=48,ae=23,E=0/4,se=[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12],oe=1920*1200,ie=class{constructor(t,s,f,e,r){this.g=t,this.ext=s,this.side=f,this.depth=e,this.report=r}view=new Float32Array(U.length*4);#e="none";#f=0;#t=!1;#s=0;#o=0;#a=0;#r=null;#c=new Float64Array(12);get active(){return this.#t}block(){let t=this.ext.wanted();if(t&&this.#e==="none"&&(this.#e="asked",this.side.start().then(()=>{this.#e="baking"},r=>{this.#e="failed",console.warn("[weft/render-clouds-volume] quality 2 instead:",r)})),t&&this.#e==="baking"){let r=this.#f+re;this.side.bake(this.#f,r),this.#f=r,r>=this.depth&&(this.#e="ready");return}let s=t&&this.#e==="ready",f=this.g.width("canvas"),e=this.g.height("canvas");if(!(s===this.#t&&(!s||f===this.#s&&e===this.#o))){if(s){this.#s=f,this.#o=e;let r=Math.min(1,Math.sqrt(oe/(f*e))),i={sampled:!0,scale:r/4};this.g.declareTarget(q,{format:"rgba16f",...i}),this.g.declareTarget(R,{format:"r32f",...i}),this.g.declareTarget(b,{format:"rgba16f",sampled:!0,filter:"linear",history:!0,scale:r})}if(s!==this.#t){if(this.#t=s,this.#a=0,s){let r=this.g.passes[0]?.name;for(let i of this.side.nodes)this.g.addPass(i,r)}else{for(let r of this.side.nodes)this.g.removePass(r.name);for(let r of[q,R,b])this.g.dropTarget(r)}this.report({active:s})}}}frame(t){let s=t.u32,f=this.view,e=this.#c,r=this.ext.head;(this.#r===null||this.#r.buffer!==s.buffer)&&(this.#r=new Float32Array(s.buffer));let i=this.#r,p=t.base+s[Y(t.desc,80)]>>>2,k=(s[p+ae]&8)!==0,m=k?i[p+B]:0,h=k?i[p+B+1]:0,n=p+fe,u=i[n+3],d=i[n+7],v=i[n+11],x=i[n]-m*u,w=i[n+4]-m*d,z=i[n+8]-m*v,y=i[n+1]-h*u,T=i[n+5]-h*d,_=i[n+9]-h*v,A=w*_-z*T,g=z*y-x*_,o=x*T-w*y,a=A*u+g*d+o*v>0?1:-1;A*=a,g*=a,o*=a,f[0]=A,f[1]=g,f[2]=o,f[4]=-(d*_-v*T)*a,f[5]=-(v*y-u*_)*a,f[6]=-(u*T-d*y)*a,f[8]=-(w*v-z*d)*a,f[9]=-(z*u-x*v)*a,f[10]=-(x*d-w*u)*a;for(let F=0;F<3;F++)for(let L=0;L<3;L++)f[12+F*4+L]=e[F*3+L];let l=r[E+2];f[15]=this.#i(r[E]-e[9])/l,f[19]=e[11]-r[E+3],f[23]=this.#i(r[E+1]-e[10])/l,e[0]=x,e[1]=w,e[2]=z,e[3]=y,e[4]=T,e[5]=_,e[6]=u,e[7]=d,e[8]=v,e[9]=r[E],e[10]=r[E+1],e[11]=r[E+3];let c=this.g.historyValid(b)?this.#a:0,N=se[c&15],M=this.g.height(b);f[3]=c>0&&f[15]*f[15]+f[23]*f[23]<4e6?1:0,f[7]=.2,f[11]=c<16?1/(c+1):0,f[24]=this.g.width(q),f[25]=this.g.height(q),f[26]=this.g.width(b),f[27]=M,f[28]=(N&3)+.5,f[29]=(N>>2)+.5,f[30]=2/M*Math.hypot(f[8],f[9],f[10])/Math.hypot(A,g,o),f[31]=(c>>4)*.61803399%1,this.#a=c+1}#i(t){return t>12.5?t-25:t<-12.5?t+25:t}},j=["at","shape","sun","light","sky","air","ground","shade"],D=t=>X(t).replace(/\bUP\b/g,"1.0").replace(/\bck\.(\w+)/g,(s,f)=>`ck[${j.indexOf(f)}]`).replace(/\bvw\.(\w+)/g,(s,f)=>`vw[${U.indexOf(f)}]`),$=`#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -293,7 +293,7 @@ void main() {
   uv = (p - frame.taa.xy * float((frame.flags >> 3) & 1u)) * 0.5 + 0.5;
   gl_Position = vec4(p, WEFT_CLIP_Z(${Z}, 1.0), 1.0);
 }
-`,ve=t=>`${$}${V}
+`,ve=t=>`${$}${O}
 layout(std140) uniform Lighting { LightingBlock lighting; };
 uniform sampler2D t_a;
 ${t?"":H+W}
