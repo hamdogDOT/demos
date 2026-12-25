@@ -1,4 +1,4 @@
-var g=`#version 300 es
+var h=`#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -16,7 +16,7 @@ vec3 picture(vec2 p) {
 `,z=`
 layout(location = 1) out vec4 o1;
 const mat2 TURN = mat2(-0.7373688, -0.6754903, 0.6754903, -0.7373688);
-`,q=o=>[`${g}
+`,q=o=>[`${h}
 uniform sampler2D t_depth;
 ${o?"uniform sampler2D t_was;":""}
 vec2 coc(ivec2 p) {
@@ -43,7 +43,7 @@ void main() {
   }
   float near = 1.0 + 0.1 * abs(n);
   o0 = vec4(clamp(m.x, n - near, n + near), m.y, m.x, 1.0);`:"o0 = vec4(now, 0.0, 1.0);"}
-}`,`${g}${$("1024.0")}
+}`,`${h}${$("1024.0")}
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy) * 2;
   ivec2 e = lim(t_coc);
@@ -59,7 +59,7 @@ void main() {
     c += vec4(x, 1.0) * max(1.0 - abs(texelFetch(t_coc, q, 0).x - m.x) / (1.0 + 0.25 * abs(m.x)), 0.0) / (1.0 + max(x.r, max(x.g, x.b)));
   }
   o0 = vec4(c.rgb / c.a, m.x * m.y * 0.4825);
-}`,`${g}
+}`,`${h}
 uniform sampler2D t_half;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy) * 8;
@@ -67,7 +67,7 @@ void main() {
   float r = 0.0;
   for (int i = 0; i < 64; i++) r = max(r, -texelFetch(t_half, min(p + ivec2(i & 7, i >> 3), e), 0).a);
   o0 = vec4(r, 0.0, 0.0, 1.0);
-}`,`${g}
+}`,`${h}
 uniform sampler2D t_tile;
 void main() {
   ivec2 e = lim(t_tile);
@@ -78,7 +78,7 @@ void main() {
     r = max(r, s * step(length(vec2(max(abs(o) - 1, ivec2(0)))) * 8.0, s));
   }
   o0 = vec4(r, 0.0, 0.0, 1.0);
-}`,`${g}${z}
+}`,`${h}${z}
 uniform sampler2D t_half;
 uniform sampler2D t_reach;
 void main() {
@@ -106,7 +106,7 @@ void main() {
   }
   o0 = vec4(bg.rgb / bg.a, own.a);
   o1 = fg / max(fg.a + seen, 1e-3);
-}`,`${g}${z}
+}`,`${h}${z}
 uniform sampler2D t_bg;
 uniform sampler2D t_fg;
 uniform sampler2D t_reach;
@@ -130,7 +130,7 @@ void main() {
   }
   o0 = vec4(bg.rgb / bg.a, own.a);
   o1 = fg / 13.0;
-}`,`${g}${$("64512.0")}
+}`,`${h}${$("64512.0")}
 uniform sampler2D t_bg;
 uniform sampler2D t_fg;
 void main() {
@@ -149,4 +149,4 @@ void main() {
     fg += texelFetch(t_fg, q, 0) * f.x * f.y;
   }
   o0 = vec4(mix(picture(gl_FragCoord.xy), bg.rgb / bg.a, r.y) * (1.0 - fg.a) + fg.rgb, 1.0);
-}`],N=1024;var A=48,L=256,O=1<<20,T=(o,e)=>o+e>>>2,S=N*32,j=N*4,B=L*A,R=22,k=16,y=16,P=64,Y=0,I=[["dof-coc",["depth"],["dof-coc"]],["dof-half",["dof-coc","dof-in"],["dof-half"]],["dof-tile",["dof-half"],["dof-tile"]],["dof-reach",["dof-tile"],["dof-reach"]],["dof-gather",["dof-half","dof-reach"],["dof-bg","dof-fg"]],["dof-fill",["dof-bg","dof-fg","dof-reach"],["dof-bg2","dof-fg2"]],["dof",["dof-in","dof-coc","dof-bg2","dof-fg2"],["dof"]]],x={format:"rgba16f",sampled:!0,scale:1/2},E={format:"r32f",sampled:!0,scale:1/16},U=[["dof-half",x],["dof-tile",E],["dof-reach",E],["dof-bg",x],["dof-fg",x],["dof-bg2",x],["dof-fg2",x]],W=class{constructor(o,e,r,t,i){this.g=o,this.nodes=e,this.up=r,this.ready=t,this.report=i}u=new Float32Array(k);steady=!1;#e=!1;#t=-1;#r=!1;#o=null;frame(o,e,r){let t=e?-1:H(o);if(t>=0&&!r&&!this.#r&&(this.#r=!0,console.warn("[weft/render-dof] no float render targets: no depth of field")),!(t>=0&&r&&this.#i(o,t)&&this.ready())){this.#e&&this.#a();return}let i=this.g;if(this.#e&&i.version===this.#t)return;let a=i.resolve("post-in");a!=="dof"&&i.alias("dof-in",a);let c=i.resolve("dof-in")==="taa",d=this.#e;if(!d||c!==this.steady){this.steady=c;let s={format:"rgba16f",sampled:!0};i.declareTarget("dof-coc",c?{...s,history:!0}:s)}if(!d){this.#e=!0;for(let[f,m]of U)i.declareTarget(f,m);i.declareTarget("dof",{format:i.desc("main-out").format,sampled:!0,filter:"linear"});let s=i.passes.find(f=>f.name==="exposure-lum"||f.name==="bloom-down0"||f.name==="post")?.name;for(let f of this.nodes)i.addPass(f,s);this.report(!0)}a!=="dof"&&i.alias("post-in","dof"),this.#t=i.version}sizes(o){let e=this.u,r=this.g,t=r.height("canvas"),i=r.width("dof-in"),a=r.height("dof-in"),c=r.rectW("dof-in"),d=r.rectH("dof-in"),s=Math.min(e[2]*t,P);e[0]=e[0]*t,e[1]=e[1]*t,e[2]=s,e[3]=this.steady&&o?.95:0,e[4]=r.rectW("depth"),e[5]=r.rectH("depth"),e[6]=r.width("canvas"),e[7]=t,e[8]=c/i,e[9]=d/a,e[10]=(c-.5)/i,e[11]=(d-.5)/a}#i(o,e){let r=o.u32;(this.#o===null||this.#o.buffer!==r.buffer)&&(this.#o=new Float32Array(r.buffer));let t=this.#o,i=o.base+r[T(o.desc,80)]>>>2,a=i+Y,c=this.u;if(t[a+3]===0&&t[a+7]===0&&t[a+11]===0)return!1;let d=t[e],s=t[e+1],f=Math.hypot(t[a+1],t[a+5],t[a+9]),m=s*f/(4*d);if(!(m>0&&m<1/0&&t[e+2]>0))return!1;c[0]=m,c[1]=m*d/t[a+14],c[2]=t[e+2];let l=(r[i+23]&8)!==0,n=i+48;return c[12]=l?t[n]*.5:0,c[13]=l?t[n+1]*.5*this.up:0,!0}#a(){let o=this.g;this.#e=!1,o.resolve("post-in")==="dof"&&o.alias("post-in",o.resolve("dof-in"));for(let e of this.nodes)o.removePass(e.name);for(let[e]of U)o.dropTarget(e);o.dropTarget("dof-coc"),o.dropTarget("dof"),this.report(!1)}};function H(o){let e=o.u32,r=e[T(o.desc,36)],t=o.base+e[T(o.desc,32)]>>>2;for(let i=0;i<r;i++){let a=t+i*4;if(e[a]===R)return e[a+3]<y?-1:e[a+2]>>>2}return-1}var _=27,C=[[["t_depth","depth-copy"]],[["t_in","dof-in"],["t_coc","dof-coc"]],[["t_half","dof-half"]],[["t_tile","dof-tile"]],[["t_half","dof-half"],["t_reach","dof-reach"]],[["t_bg","dof-bg"],["t_fg","dof-fg"],["t_reach","dof-reach"]],[["t_in","dof-in"],["t_coc","dof-coc"],["t_bg","dof-bg2"],["t_fg","dof-fg2"]]];function M(o,e){let r=o.gl,t=o.st,i=!1,a=!1,c=[],d=()=>(i||(i=!0,o.compileAsync([...q(!0),q(!1)[0]].map(l=>[X,l])).then(l=>{l.forEach((n,u)=>{t.useProgram(n),C[u%7].forEach(([v],h)=>r.uniform1i(r.getUniformLocation(n,v),_+h)),u===0&&r.uniform1i(r.getUniformLocation(n,"t_was"),_+1),c.push({p:n,u:r.getUniformLocation(n,"u")})}),a=!0},l=>console.error("[weft/render-dof] program",l))),a),s=(l,n)=>{r.activeTexture(r.TEXTURE0+l),r.bindTexture(r.TEXTURE_2D,n)},f=null,m=I.map(([l,n,u],v)=>({name:l,reads:v===0?["depth-copy"]:n,writes:u,run(h,w){let p=f,F=c[v===0&&!p.steady?7:v];v===0&&p.sizes(p.steady&&w.historyValid("dof-coc")),t.useProgram(F.p),F.u!==null&&h.uniform4fv(F.u,p.u),t.bindVertexArray(o.emptyVao),t.depth(!1),t.blend(!1),t.cull(!1);let D=C[v];for(let b=0;b<D.length;b++)s(_+b,w.texture(D[b][1]));v===0&&p.steady&&s(_+1,w.prevTexture("dof-coc")),h.activeTexture(h.TEXTURE0),h.drawArrays(h.TRIANGLES,0,3)}}));return f=new W(o.graph,m,1,d,e)}function K(o){let e=o.render.seam,r=o.render.ext;if(!e||!r)return;e.kind==="webgpu"?e.graph.declareTarget("depth",{format:e.depthTarget,sampled:!0,samples:e.main.samples}):e.graph.declareTarget("depth-copy",{format:e.depthTarget,sampled:!0,copyOf:"depth"});let t=a=>o.report?.("render-dof",{active:a}),i=e.kind==="webgpu"?null(e,t):M(e,t);r.dof={frame:(a,c)=>i.frame(a,c,e.main.hdr)},(r.targets??=[])[R]={cap:y,unit:y,dstUnit:y,block:1,upload(){}},t(!1)}export{K as installWorker};
+}`],N=1024;var A=48,L=256,O=1<<20,T=(o,e)=>o+e>>>2,S=N*32,j=N*4,B=L*A,R=22,k=16,y=16,P=64,Y=0,I=[["dof-coc",["depth"],["dof-coc"]],["dof-half",["dof-coc","dof-in"],["dof-half"]],["dof-tile",["dof-half"],["dof-tile"]],["dof-reach",["dof-tile"],["dof-reach"]],["dof-gather",["dof-half","dof-reach"],["dof-bg","dof-fg"]],["dof-fill",["dof-bg","dof-fg","dof-reach"],["dof-bg2","dof-fg2"]],["dof",["dof-in","dof-coc","dof-bg2","dof-fg2"],["dof"]]],u={format:"rgba16f",sampled:!0,scale:1/2},E={format:"r32f",sampled:!0,scale:1/16},U=[["dof-half",u],["dof-tile",E],["dof-reach",E],["dof-bg",u],["dof-fg",u],["dof-bg2",u],["dof-fg2",u]],W=class{constructor(o,e,r,t,i){this.g=o,this.nodes=e,this.up=r,this.ready=t,this.report=i}u=new Float32Array(k);steady=!1;#e=!1;#t=-1;#r=!1;#o=null;frame(o,e,r){let t=e?-1:H(o);if(t>=0&&!r&&!this.#r&&(this.#r=!0,console.warn("[weft/render-dof] no float render targets: no depth of field")),!(t>=0&&r&&this.#i(o,t)&&this.ready())){this.#e&&this.#a();return}let i=this.g;if(this.#e&&i.version===this.#t)return;let a=i.resolve("post-in");a!=="dof"&&i.alias("dof-in",a);let c=i.resolve("dof-in")==="taa",d=this.#e;if(!d||c!==this.steady){this.steady=c;let s={format:"rgba16f",sampled:!0};i.declareTarget("dof-coc",c?{...s,history:!0}:s)}if(!d){this.#e=!0;for(let[f,m]of U)i.declareTarget(f,m);i.declareTarget("dof",{format:i.desc("main-out").format,sampled:!0,filter:"linear"});let s=i.passes.find(f=>f.name==="exposure-lum"||f.name==="bloom-down0"||f.name==="post")?.name;for(let f of this.nodes)i.addPass(f,s);this.report(!0)}a!=="dof"&&i.alias("post-in","dof"),this.#t=i.version}sizes(o){let e=this.u,r=this.g,t=r.height("canvas"),i=r.width("dof-in"),a=r.height("dof-in"),c=r.rectW("dof-in"),d=r.rectH("dof-in"),s=Math.min(e[2]*t,P);e[0]=e[0]*t,e[1]=e[1]*t,e[2]=s,e[3]=this.steady&&o?.95:0,e[4]=r.rectW("depth"),e[5]=r.rectH("depth"),e[6]=r.width("canvas"),e[7]=t,e[8]=c/i,e[9]=d/a,e[10]=(c-.5)/i,e[11]=(d-.5)/a}#i(o,e){let r=o.u32;(this.#o===null||this.#o.buffer!==r.buffer)&&(this.#o=new Float32Array(r.buffer));let t=this.#o,i=o.base+r[T(o.desc,80)]>>>2,a=i+Y,c=this.u;if(t[a+3]===0&&t[a+7]===0&&t[a+11]===0)return!1;let d=t[e],s=t[e+1],f=Math.hypot(t[a+1],t[a+5],t[a+9]),m=s*f/(4*d);if(!(m>0&&m<1/0&&t[e+2]>0))return!1;c[0]=m,c[1]=m*d/t[a+14],c[2]=t[e+2];let l=(r[i+23]&8)!==0,n=i+48;return c[12]=l?t[n]*.5:0,c[13]=l?t[n+1]*.5*this.up:0,!0}#a(){let o=this.g;this.#e=!1,o.resolve("post-in")==="dof"&&o.alias("post-in",o.resolve("dof-in"));for(let e of this.nodes)o.removePass(e.name);for(let[e]of U)o.dropTarget(e);o.dropTarget("dof-coc"),o.dropTarget("dof"),this.report(!1)}};function H(o){let e=o.u32,r=e[T(o.desc,36)],t=o.base+e[T(o.desc,32)]>>>2;for(let i=0;i<r;i++){let a=t+i*4;if(e[a]===R)return e[a+3]<y?-1:e[a+2]>>>2}return-1}var _=27,C=[[["t_depth","depth-copy"]],[["t_in","dof-in"],["t_coc","dof-coc"]],[["t_half","dof-half"]],[["t_tile","dof-tile"]],[["t_half","dof-half"],["t_reach","dof-reach"]],[["t_bg","dof-bg"],["t_fg","dof-fg"],["t_reach","dof-reach"]],[["t_in","dof-in"],["t_coc","dof-coc"],["t_bg","dof-bg2"],["t_fg","dof-fg2"]]];function M(o,e){let r=o.gl,t=o.st,i=!1,a=!1,c=[],d=()=>(i||(i=!0,o.compileAsync([...q(!0),q(!1)[0]].map(l=>[X,l])).then(l=>{l.forEach((n,b)=>{t.useProgram(n),C[b%7].forEach(([v],g)=>r.uniform1i(r.getUniformLocation(n,v),_+g)),b===0&&r.uniform1i(r.getUniformLocation(n,"t_was"),_+1),c.push({p:n,u:r.getUniformLocation(n,"u")})}),a=!0},l=>console.error("[weft/render-dof] program",l))),a),s=(l,n)=>{r.activeTexture(r.TEXTURE0+l),r.bindTexture(r.TEXTURE_2D,n)},f=null,m=I.map(([l,n,b],v)=>({name:l,reads:v===0?["depth-copy"]:n,writes:b,run(g,w){let p=f,F=c[v===0&&!p.steady?7:v];v===0&&p.sizes(p.steady&&w.historyValid("dof-coc")),t.useProgram(F.p),F.u!==null&&g.uniform4fv(F.u,p.u),t.bindVertexArray(o.emptyVao),t.depth(!1),t.blend(!1),t.cull(!1);let D=C[v];for(let x=0;x<D.length;x++)s(_+x,w.texture(D[x][1]));v===0&&p.steady&&s(_+1,w.prevTexture("dof-coc")),g.activeTexture(g.TEXTURE0),g.drawArrays(g.TRIANGLES,0,3)}}));return f=new W(o.graph,m,1,d,e)}function K(o){let e=o.render.seam,r=o.render.ext;if(!e||!r)return;e.kind==="webgpu"?e.graph.declareTarget("depth",{format:e.depthTarget,sampled:!0,samples:e.main.samples}):e.graph.declareTarget("depth-copy",{format:e.depthTarget,sampled:!0,copyOf:"depth"});let t=a=>o.report?.("render-dof",{active:a}),i=e.kind==="webgpu"?null(e,t):M(e,t);r.dof={frame:(a,c)=>i.frame(a,c,e.main.hdr)},(r.targets??=[])[R]={cap:y,unit:y,dstUnit:y,block:1,upload(){}},t(!1)}export{K as installWorker};

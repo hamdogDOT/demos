@@ -104,7 +104,7 @@ vec4 wa_mirror(vec3 o, vec3 r, float w0, float sl, float vy, float jit) {
   float dw = dot(vec3(vp[0].w, vp[1].w, vp[2].w), r), reach = min(w0 * 4.0 + 20.0, 0.8 * w0 / max(-dw, 1e-4));
   vec4 a = vp * vec4(o, 1.0), c = vp * vec4(o + r * reach, 1.0);
   vec2 p0 = a.xy / a.w, d = c.xy / c.w - p0;
-  vec2 sg = vec2(greaterThanEqual(d, vec2(0.0))) * 2.0 - 1.0, e = (sg - p0) / (sg * max(abs(d), vec2(1e-6)));
+  vec2 sg = vec2(greaterThanEqual(d, vec2(0.0))) * 2.0 - 1.0, e = (sg * vec2(1.25, 1.0) - p0) / (sg * max(abs(d), vec2(1e-6)));
 ${a?`  float span = clamp(min(e.x, e.y), 0.0, 1.0), any = clamp(sl * 40.0 - 0.4, 0.0, 1.0);
   int steps = any < 1.0 ? 16 : 4;
 `:""}  float stp = ${a?"span / float(steps)":"clamp(min(e.x, e.y), 0.0, 1.0) / 16.0"}, k0 = 1.0 / a.w, dk = 1.0 / c.w - k0;
@@ -148,7 +148,7 @@ ${a?`    int sw = int(wa.bodies[u_body + 4].w);
     top += w.z * sin(dot(w.xy, q) + w.w);
   }
 `}  near *= clamp(((h0 + dh * hi) * s.a - top) * 50.0 + 1.0, 0.0, 1.0);
-  ${a?"":"float "}sure = found * near * clamp((1.0 - max(abs(p.x), abs(p.y))) * 10.0, 0.0, 1.0) * clamp(4.0 - 4.0 * wr / c.w, 0.0, 1.0);
+  ${a?"":"float "}sure = found * near * clamp((1.0 - max(abs(p.x) * 0.8, abs(p.y))) * 10.0, 0.0, 1.0) * clamp(4.0 - 4.0 * wr / c.w, 0.0, 1.0);
 ${a?`  far = reach * mix(1.0, hi * wr / c.w, step(1e-3, sure));
   }
   float`:"  float far = reach * mix(1.0, hi * wr / c.w, step(1e-3, sure)), any = clamp(sl * 40.0 - 0.4, 0.0, 1.0),"} all = 0.0;
@@ -158,7 +158,7 @@ ${a?`  far = reach * mix(1.0, hi * wr / c.w, step(1e-3, sure));
     vec4 v = mid + up * max(t, -0.5 * r.y / max(sl, 1e-5));
     vec2 m2 = v.xy / max(v.w, 1e-6);
     vec4 m = wa_texel(m2);
-    float g = max(vy + sl * t, 0.0) + 1e-4, k = g * step(w0, m.a) * step(m.a, 6e4) * step(1e-6, v.w) * clamp((1.0 - max(abs(m2.x), abs(m2.y))) * 10.0, 0.0, 1.0) * max(any, sure);
+    float g = max(vy + sl * t, 0.0) + 1e-4, k = g * step(w0, m.a) * step(m.a, 6e4) * step(1e-6, v.w) * clamp((1.0 - max(abs(m2.x) * 0.8, abs(m2.y))) * 10.0, 0.0, 1.0) * max(any, sure);
     sum += vec4(m.rgb * k, k);
     all += g;
   }
@@ -229,7 +229,7 @@ ${ee}`}  float d0 = max(behind.a - w0, 0.0) * per;
   vec4 seen = wa_under(clamp(gl_FragCoord.xy + off * u_rect * 0.5, vec2(0.5), u_rect - 0.5), behind, w0);
   vec3 T = ${a||e?"(1.0 - white) * ":""}exp(-k2.rgb * (max(seen.a - w0, 0.0) * per)), body = ${a||e?"mix(":""}k3.rgb * (1.0 - T)${a||e?`, vec3(${Q}), white)`:""};
   float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy + float(frame.frame_index & 63u) * 5.588238, vec2(0.06711056, 0.00583715))));
-  vec4 hit = wa_mirror(v_world, R, w0, sqrt(0.5 * r2 * r2 + 0.25 * lost), max(V.y, 0.0), mix(0.5, 0.05 + 0.9 * ign, float((frame.flags >> 3) & 1u)));
+  vec4 hit = wa_mirror(v_world, R, w0, sqrt(0.5 * r2 * r2 + 0.25 * lost), max(V.y, 0.0), mix(0.5, 0.25 + 0.5 * ign, float((frame.flags >> 3) & 1u)));
   float sure = hit.a;
   vec3 lit = pbr_light(v_world, N, vec3(0.0, 1.0, 0.0), V, body, vec3(0.02), rough, wa_env(fv, rough) * (1.0 - sure), body * sh9_irradiance(N) / PI);
   vec3 past = T * (1.0 - F);

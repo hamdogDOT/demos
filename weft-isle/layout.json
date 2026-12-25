@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 32,
   "pages": 512,
-  "schemaHash": 811027168,
+  "schemaHash": 180466641,
   "capacities": {
     "maxEntities": 131072,
     "maxRenderSlots": 65536,
@@ -26,6 +26,7 @@
     "asset-image",
     "asset-ktx2",
     "asset-mesh",
+    "debug-report",
     "fluid2d",
     "foliage",
     "hierarchy",
