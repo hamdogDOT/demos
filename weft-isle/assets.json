@@ -341,7 +341,7 @@
     },
     "12059": {
       "kind": 32,
-      "artifact": "assets/2dcc4bbeb4bc93ef.wwater",
+      "artifact": "assets/f72d3a037c0f1def.wwater",
       "offset": 0,
       "length": 10303,
       "deps": [],
@@ -2702,7 +2702,7 @@
     },
     "4611737560182423552": {
       "kind": 30,
-      "artifact": "assets/de252093c71c0478.wcells",
+      "artifact": "assets/c5696042506dc915.wcells",
       "offset": 0,
       "length": 165703,
       "deps": [],
@@ -2710,7 +2710,7 @@
     },
     "4611737560182423558": {
       "kind": 27,
-      "artifact": "assets/7f327a12f81b52da.wterrain",
+      "artifact": "assets/4628af647b308e24.wterrain",
       "offset": 0,
       "length": 395712,
       "deps": [

@@ -23,6 +23,7 @@
     "maxMaterials": 2048
   },
   "features": [
+    "asset-cache",
     "asset-image",
     "asset-ktx2",
     "asset-mesh",
