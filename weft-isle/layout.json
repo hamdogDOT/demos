@@ -11,7 +11,7 @@
   "engineVersion": "0.0.1",
   "coreMib": 32,
   "pages": 512,
-  "schemaHash": 671137010,
+  "schemaHash": 530956807,
   "capacities": {
     "maxEntities": 131072,
     "maxRenderSlots": 65536,
@@ -30,6 +30,7 @@
     "fluid2d",
     "fluid3d",
     "foliage",
+    "gas3d",
     "hierarchy",
     "material-hooks",
     "physics",
@@ -171,31 +172,38 @@
       "flags": 0
     },
     {
+      "id": 54,
+      "name": "gas3d",
+      "offset": 24838144,
+      "size": 65536,
+      "flags": 0
+    },
+    {
       "id": 51,
       "name": "physics",
-      "offset": 24838144,
+      "offset": 24903680,
       "size": 262144,
       "flags": 0
     },
     {
       "id": 36,
       "name": "spatial",
-      "offset": 25100288,
+      "offset": 25165824,
       "size": 2097152,
       "flags": 0
     },
     {
       "id": 43,
       "name": "vfx",
-      "offset": 27197440,
+      "offset": 27262976,
       "size": 131072,
       "flags": 0
     },
     {
       "id": 13,
       "name": "spare",
-      "offset": 27328512,
-      "size": 6225920,
+      "offset": 27394048,
+      "size": 6160384,
       "flags": 0
     }
   ]
