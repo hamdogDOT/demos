@@ -1,6 +1,6 @@
 # Bistro sample: third-party assets
 
-Nothing listed here is committed to this repository. `node tools/bistro/prepare.ts` fetches and
+Nothing listed here but `outside.glb` is committed to this repository. `node tools/bistro/prepare.ts` fetches and
 converts the files into `samples/bistro/weft/assets/` (git-ignored).
 
 ## Amazon Lumberyard Bistro (interior)
@@ -21,6 +21,7 @@ converts the files into `samples/bistro/weft/assets/` (git-ignored).
     positions with the sample's own intensities and colours, and a sun of the sample's own)
   - the floor tiles, the wood and the tables are shown smoother than their textures say (`hooks/polish`)
   - a lightmap and four reflection pictures are computed from the scene
+  - the street outside the windows is not of the asset: `outside.glb` is drawn by `tools/bistro/outside.ts` (self-made, CC0)
 
 Citation requested by the asset's README:
 

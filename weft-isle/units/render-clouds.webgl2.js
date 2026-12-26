@@ -1,8 +1,7 @@
-var q=`
+var S=`
 struct FrameUniforms {
   mat4 view_proj; // offset 0
-  vec3 camera_pos; // offset 64
-  float time; // offset 76
+  vec4 camera_time; // offset 64
   vec2 viewport; // offset 80
   uint frame_index; // offset 88
   uint flags; // offset 92
@@ -18,7 +17,7 @@ struct FrameUniforms {
   vec4 prev_w; // offset 240
 }; // size 256
 
-`,C=`
+`,q=`
 struct LightingBlock {
   vec4 sun_dir_intensity; // offset 0
   vec4 sun_color_count; // offset 16
@@ -34,7 +33,7 @@ struct LightingBlock {
   vec4 grade; // offset 496
 }; // size 512
 
-`,D=`
+`,C=`
 vec3 pbr_neutral(vec3 c) {
   const float start = 0.8 - 0.04;
   const float desat = 0.15;
@@ -49,9 +48,9 @@ vec3 pbr_neutral(vec3 c) {
   float g = 1.0 - 1.0 / (desat * (peak - np) + 1.0);
   return mix(c, vec3(np), g);
 }
-`,O=`
+`,D=`
 vec3 srgb_oetf(vec3 c) { return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-`,X=[[1,0,0,0,0,-1,0,-1,0],[-1,0,0,0,0,1,0,-1,0],[0,1,0,1,0,0,0,0,1],[0,-1,0,1,0,0,0,0,-1],[0,0,1,1,0,0,0,-1,0],[0,0,-1,-1,0,0,0,-1,0]],G=(a,t)=>{let r=X[t],e=a/5;return[r[0],r[1],r[2],(1<<a)/64,r[3],r[4],r[5],e*e,r[6],r[7],r[8],0]},j=(a,t="0.0")=>`#version 300 es
+`,O=[[1,0,0,0,0,-1,0,-1,0],[-1,0,0,0,0,1,0,-1,0],[0,1,0,1,0,0,0,0,1],[0,-1,0,1,0,0,0,0,-1],[0,0,1,1,0,0,0,-1,0],[0,0,-1,-1,0,0,0,-1,0]],X=(a,f)=>{let r=O[f],e=a/5;return[r[0],r[1],r[2],(1<<a)/64,r[3],r[4],r[5],e*e,r[6],r[7],r[8],0]},G=(a,f="0.0")=>`#version 300 es
 ${a}
 layout(std140) uniform Frame { FrameUniforms frame; };
 out vec3 ray;
@@ -60,11 +59,11 @@ void main() {
   mat4 m = transpose(frame.view_proj);
   float turn = dot(m[3].xyz, cross(m[0].xyz, m[1].xyz)) > 0.0 ? 1.0 : -1.0;
   ray = cross(m[0].xyz - p.x * m[3].xyz, m[1].xyz - p.y * m[3].xyz) * turn;
-  gl_Position = vec4(p, WEFT_CLIP_Z(${t}, 1.0), 1.0);
+  gl_Position = vec4(p, WEFT_CLIP_Z(${f}, 1.0), 1.0);
 }
-`,k=`#version 300 es
+`,_=`#version 300 es
 void main() { gl_Position = vec4(vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0, 0.0, 1.0); }
-`,V="ray.y * 1.0e-9",H=`
+`,j="ray.y * 1.0e-9",V=`
 u1 hash(u1 x) {
   u1 a = x * 747796405u + 2891336453u;
   u1 b = ((a >> ((a >> 28u) + 4u)) ^ a) * 277803737u;
@@ -124,14 +123,14 @@ f1 lobe(f1 g, f1 c) {
   f1 q = 1.0 + g * g - 2.0 * g * c;
   return (1.0 - g * g) / (q * sqrt(q));
 }
-`,W=`
+`,H=`
 f1 cloud_shade(f3 p) {
   f1 v = max((tx(ck.ground.xy + p.xz * ck.at.z - p.y * ck.ground.zw, 1.5).x * 0.78 + ck.shade.x) * ck.shape.y, 0.0);
   return 0.1 + 0.9 * exp(-0.5 * ck.shape.z * v * v / (0.8 + v));
 }
 f1 cloud_sun() { return ck.shade.y; }
-`,Q=(a,t,r,e)=>({decl:a.decl+t,fn:`${a.fn.replace(/\bshadow_factor\(/g,"shadow_map(")}${r}${e}`,sun:" * cloud_sun()"}),z=`f1 c = dot(d, ck.sun.xyz);
-  f1 near = min(lobe(0.76, c), 9.0) * 0.32 + lobe(-0.25, c) * 0.3;`,Y=[`${R}
+`,W=(a,f,r,e)=>({decl:a.decl+f,fn:`${a.fn.replace(/\bshadow_factor\(/g,"shadow_map(")}${r}${e}`,sun:" * cloud_sun()"}),z=`f1 c = dot(d, ck.sun.xyz);
+  f1 near = min(lobe(0.76, c), 9.0) * 0.32 + lobe(-0.25, c) * 0.3;`,K=[`${R}
 f4 clouds(f3 d, f1 px, f1 jit) {
   f2 far = hit(max(d.y, 0.0), ck.at.w);
   f2 uv = ck.at.xy + d.xz * (far.x * ck.at.z);
@@ -185,32 +184,32 @@ f4 clouds(f3 d, f1 px, f1 jit) {
   f3 clear = exp(-ck.air.rgb * (way / max(alpha, 0.0001)));
   return vec4(sum * clear, alpha * clear.g) * (smoothstep(0.0, 0.01, d.y) * ck.air.w);
 }
-`.replaceAll("STEPS","10")],Z={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},J=a=>a.replace(/\b[fui]\d\b/g,t=>Z[t]),U=256,A=48/4+3,I=64/4+3,K=class{constructor(a){this.sky=a,this.head[112/4+1]=1}head=new Float32Array(128/4);version=0;serial=0;mode(){return this.sky.shown()?Math.min(this.head[A],2):0}wanted(){return this.sky.shown()&&this.head[A]===3}read(a,t){let r=this.head;for(let e=0,f=t>>>2;e<r.length;e++)r[e]=a[f+e];this.version++,r[I]!==this.serial&&(this.serial=r[I],this.sky.again())}},ee=["at","shape","sun","light","sky","air","ground","shade"],w=a=>J(a).replace(/\bck\.(\w+)/g,(t,r)=>`ck[${ee.indexOf(r)}]`),b=`#version 300 es
+`.replaceAll("STEPS","10")],Q={f1:"float",f2:"vec2",f3:"vec3",f4:"vec4",u1:"uint",u3:"uvec3",i1:"int"},Y=a=>a.replace(/\b[fui]\d\b/g,f=>Q[f]),Z=["at","shape","sun","light","sky","air","ground","shade"],w=a=>Y(a).replace(/\bck\.(\w+)/g,(f,r)=>`ck[${Z.indexOf(r)}]`),b=`#version 300 es
 precision highp float;
 precision highp int;
 out vec4 frag;
-`,ae=`${b}${w(H)}void main() { frag = noise(gl_FragCoord.xy / 512.0); }
-`,M=a=>`uniform vec4 ck[8];
+`,J=`${b}${w(V)}void main() { frag = noise(gl_FragCoord.xy / 512.0); }
+`,N=a=>`uniform vec4 ck[8];
 uniform sampler2D t_noise;
 vec4 tx(vec2 uv, float lod) { return textureLod(t_noise, uv, lod); }
-${w(Y[a])}`,re=(a,t)=>`${b}${q}${C}
+${w(K[a])}`,ee=(a,f)=>`${b}${S}${q}
 layout(std140) uniform Frame { FrameUniforms frame; };
 layout(std140) uniform Lighting { LightingBlock lighting; };
-${M(a)}${t?"":D+O}
+${N(a)}${f?"":C+D}
 in vec3 ray;
 void main() {
   vec3 d = normalize(ray);
   float taa = float((frame.flags >> 3) & 1u);
   float jit = mix(0.5, fract(52.9829189 * fract(dot(gl_FragCoord.xy + float(frame.frame_index & 63u) * 5.588238, vec2(0.06711056, 0.00583715)))), taa);
   vec4 c = clouds(d, length(fwidth(d)) * 0.7, jit);
-  frag = ${t?"vec4(min(c.rgb * lighting.exposure_flags.x, vec3(65000.0)), c.a)":"vec4(srgb_oetf(clamp(pbr_neutral(c.rgb / max(c.a, 0.0001) * lighting.exposure_flags.x), vec3(0.0), vec3(1.0))) * c.a, c.a)"};
+  frag = ${f?"vec4(min(c.rgb * lighting.exposure_flags.x, vec3(65000.0)), c.a)":"vec4(srgb_oetf(clamp(pbr_neutral(c.rgb / max(c.a, 0.0001) * lighting.exposure_flags.x), vec3(0.0), vec3(1.0))) * c.a, c.a)"};
 }
-`,L=()=>`${b}${M(0)}uniform vec4 face[3];
+`,U=()=>`${b}${N(0)}uniform vec4 face[3];
 void main() {
   vec2 p = gl_FragCoord.xy * face[0].w * 2.0 - 1.0;
   frag = clouds(normalize(face[0].xyz + face[1].xyz * p.x + face[2].xyz * p.y), 2.0 * face[0].w + face[1].w * 1.5, 0.5);
 }
-`,fe=a=>Q(a,`layout(std140) uniform Clouds { vec4 ck[8]; };
+`,ae=a=>W(a,`layout(std140) uniform Clouds { vec4 ck[8]; };
 uniform sampler2D t_clouds;
-`,w(W).replace("tx(","textureLod(t_clouds, "),`float shadow_factor(vec3 world, vec3 n) { return shadow_map(world, n) * cloud_shade(world); }
-`),B=28,P=24,$=15;function te(a,t,r){let e=a.gl,f=a.st,d=e.TEXTURE_2D,n=e.createTexture(),m=e.createFramebuffer(),i=()=>{e.activeTexture(e.TEXTURE0+B),e.bindTexture(d,n)},x=()=>{f.bindVertexArray(a.emptyVao),f.cull(!1)};i(),e.texStorage2D(d,10,e.RGBA8,512,512),e.texParameteri(d,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),e.activeTexture(e.TEXTURE0),a.compile(k,ae,o=>{i(),f.bindFramebuffer(m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,d,n,0),f.viewport(0,0,512,512),f.useProgram(o),x(),f.blend(!1),f.depth(!1),e.drawArrays(e.TRIANGLES,0,3),f.bindFramebuffer(null),e.generateMipmap(d),e.activeTexture(e.TEXTURE0),e.deleteFramebuffer(m)});let p=(o,s,u=!1)=>{let c={p:null,ck:null,face:null,sent:-1};return c.p=a.compile(o,s,l=>{f.useProgram(l),e.uniform1i(e.getUniformLocation(l,"t_noise"),B),c.ck=e.getUniformLocation(l,"ck"),c.face=e.getUniformLocation(l,"face"),u&&(e.uniformBlockBinding(l,e.getUniformBlockIndex(l,"Frame"),0),e.uniformBlockBinding(l,e.getUniformBlockIndex(l,"Lighting"),2))}),c},h=o=>{f.useProgram(o.p),o.sent!==r.version&&(o.sent=r.version,e.uniform4fv(o.ck,r.head)),x(),f.blend(!0),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),i(),e.activeTexture(e.TEXTURE0)},g=()=>{e.blendFuncSeparate(e.SRC_ALPHA,e.ONE_MINUS_SRC_ALPHA,e.ONE,e.ONE_MINUS_SRC_ALPHA),f.blend(!1)};if(t.cube){let o=[],s=[],u=null;a.later(()=>{u=p(k,L())});for(let c=0;c<6;c++)for(let l=0;l<6;l++){let v=e.createFramebuffer();f.bindFramebuffer(v),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_CUBE_MAP_POSITIVE_X+l,t.cube,c),o.push(v),s.push(new Float32Array(G(c,l)))}f.bindFramebuffer(null),a.graph.addPass({name:"clouds-cube",reads:[],writes:[],run(){let c=t.fresh[0]*6,l=t.fresh[1]*6;if(c!==l&&(t.fresh[0]=t.fresh[1],r.mode()!==0)){h(u??=p(k,L())),f.depth(!1);for(let v=c;v<l;v++){let F=64>>Math.floor(v/6);f.bindFramebuffer(o[v]),f.viewport(0,0,F,F),e.uniform4fv(u.face,s[v]),e.drawArrays(e.TRIANGLES,0,3)}f.bindFramebuffer(null),g()}}},"main")}let _=[],E=[!1,!1],T=o=>{let s=a.mode,u=a.main.hdr,c=s*2+o-1;return E[s]!==u&&(E[s]=u,_[s*2]=_[s*2+1]=void 0),_[c]??=p(j(a.structs,V),re(o-1,u),!0)};a.later(()=>{T(1)});let S=()=>{let o=r.mode();o!==0&&(h(T(o)),f.bindRange(0,a.frame.ring,0,256),f.bindRange(2,a.frame.ring,U,2*U),f.depth(!0),f.depthMask(!1),f.depthFunc(e.GEQUAL),e.drawArrays(e.TRIANGLES,0,3),f.depthFunc(e.GREATER),g())},y=null;return{noise:n,draw:S,onGround:o=>{let s=o,u=o.glProgram;y=e.createBuffer(),e.bindBufferBase(e.UNIFORM_BUFFER,$,y),e.bufferData(e.UNIFORM_BUFFER,r.head,e.DYNAMIC_DRAW),s.glsl=fe(o.glsl),s.glProgram=c=>{u.call(o,c),e.uniformBlockBinding(c,e.getUniformBlockIndex(c,"Clouds"),$),e.uniform1i(e.getUniformLocation(c,"t_clouds"),P)},a.graph.addPass({name:"clouds-lit",reads:[],writes:[],run(){e.activeTexture(e.TEXTURE0+P),e.bindTexture(d,n),e.activeTexture(e.TEXTURE0)}},"main")},upload(o,s,u,c,l){r.read(l.f32,u),y&&(e.bindBuffer(e.UNIFORM_BUFFER,y),e.bufferSubData(e.UNIFORM_BUFFER,0,r.head))}}}var N=23;function oe(a){let t=a.render.seam,r=a.render.ext,e=r?.sky;if(!t||!r||!e||r.targets[N])return;let f=new K(e),d=e.draw,n=t.kind==="webgpu"?null(t,e,f):te(t,e,f);a.options?.clouds==="shadows"&&r.shadow&&n.onGround(r.shadow);let m=r.clouds={noise:n.noise,head:f.head,wanted:()=>f.wanted(),volume:null};e.draw=i=>{d(i),m.volume?.draw(i)||n.draw(i)},r.targets[N]={cap:128,unit:16,dstUnit:16,block:1,upload(i,x,p,h,g){n.upload(i,x,p,h,g),m.volume?.block()}}}export{oe as installWorker};
+`,w(H).replace("tx(","textureLod(t_clouds, "),`float shadow_factor(vec3 world, vec3 n) { return shadow_map(world, n) * cloud_shade(world); }
+`),A=28,I=24,L=15;function re(a,f,r){let e=a.gl,t=a.st,d=e.TEXTURE_2D,n=e.createTexture(),m=e.createFramebuffer(),i=()=>{e.activeTexture(e.TEXTURE0+A),e.bindTexture(d,n)},x=()=>{t.bindVertexArray(a.emptyVao),t.cull(!1)};i(),e.texStorage2D(d,10,e.RGBA8,512,512),e.texParameteri(d,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),e.activeTexture(e.TEXTURE0),a.compile(_,J,o=>{i(),t.bindFramebuffer(m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,d,n,0),t.viewport(0,0,512,512),t.useProgram(o),x(),t.blend(!1),t.depth(!1),e.drawArrays(e.TRIANGLES,0,3),t.bindFramebuffer(null),e.generateMipmap(d),e.activeTexture(e.TEXTURE0),e.deleteFramebuffer(m)});let p=(o,l,u=!1)=>{let s={p:null,ck:null,face:null,sent:-1};return s.p=a.compile(o,l,c=>{t.useProgram(c),e.uniform1i(e.getUniformLocation(c,"t_noise"),A),s.ck=e.getUniformLocation(c,"ck"),s.face=e.getUniformLocation(c,"face"),u&&(e.uniformBlockBinding(c,e.getUniformBlockIndex(c,"Frame"),0),e.uniformBlockBinding(c,e.getUniformBlockIndex(c,"Lighting"),2))}),s},h=o=>{t.useProgram(o.p),o.sent!==r.version&&(o.sent=r.version,e.uniform4fv(o.ck,r.head)),x(),t.blend(!0),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),i(),e.activeTexture(e.TEXTURE0)},g=()=>{e.blendFuncSeparate(e.SRC_ALPHA,e.ONE_MINUS_SRC_ALPHA,e.ONE,e.ONE_MINUS_SRC_ALPHA),t.blend(!1)};if(f.cube){let o=[],l=[],u=null;a.later(()=>{u=p(_,U())});for(let s=0;s<6;s++)for(let c=0;c<6;c++){let v=e.createFramebuffer();t.bindFramebuffer(v),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_CUBE_MAP_POSITIVE_X+c,f.cube,s),o.push(v),l.push(new Float32Array(X(s,c)))}t.bindFramebuffer(null),a.graph.addPass({name:"clouds-cube",reads:[],writes:[],run(){let s=f.fresh[0]*6,c=f.fresh[1]*6;if(s!==c&&(f.fresh[0]=f.fresh[1],r.mode()!==0)){h(u??=p(_,U())),t.depth(!1);for(let v=s;v<c;v++){let F=64>>Math.floor(v/6);t.bindFramebuffer(o[v]),t.viewport(0,0,F,F),e.uniform4fv(u.face,l[v]),e.drawArrays(e.TRIANGLES,0,3)}t.bindFramebuffer(null),g()}}},"main")}let y=[],E=[!1,!1],T=o=>{let l=a.mode,u=a.main.hdr,s=l*2+o-1;return E[l]!==u&&(E[l]=u,y[l*2]=y[l*2+1]=void 0),y[s]??=p(G(a.structs,j),ee(o-1,u),!0)};a.later(()=>{T(1)});let M=()=>{let o=r.mode();o!==0&&(h(T(o)),t.bindRange(0,a.frame.ring,0,256),t.bindRange(2,a.frame.ring,256,2*256),t.depth(!0),t.depthMask(!1),t.depthFunc(e.GEQUAL),e.drawArrays(e.TRIANGLES,0,3),t.depthFunc(e.GREATER),g())},k=null;return{noise:n,draw:M,onGround:o=>{let l=o,u=o.glProgram;k=e.createBuffer(),e.bindBufferBase(e.UNIFORM_BUFFER,L,k),e.bufferData(e.UNIFORM_BUFFER,r.head,e.DYNAMIC_DRAW),l.glsl=ae(o.glsl),l.glProgram=s=>{u.call(o,s),e.uniformBlockBinding(s,e.getUniformBlockIndex(s,"Clouds"),L),e.uniform1i(e.getUniformLocation(s,"t_clouds"),I)},a.graph.addPass({name:"clouds-lit",reads:[],writes:[],run(){e.activeTexture(e.TEXTURE0+I),e.bindTexture(d,n),e.activeTexture(e.TEXTURE0)}},"main")},upload(o,l,u,s,c){r.read(c.f32,u),k&&(e.bindBuffer(e.UNIFORM_BUFFER,k),e.bufferSubData(e.UNIFORM_BUFFER,0,r.head))}}}var $=48/4+3,B=64/4+3,te=class{constructor(a){this.sky=a,this.head[112/4+1]=1}head=new Float32Array(128/4);version=0;serial=0;mode(){return this.sky.shown()?Math.min(this.head[$],2):0}wanted(){return this.sky.shown()&&this.head[$]===3}read(a,f){let r=this.head;for(let e=0,t=f>>>2;e<r.length;e++)r[e]=a[t+e];this.version++,r[B]!==this.serial&&(this.serial=r[B],this.sky.again())}},P=23;function fe(a){let f=a.render.seam,r=a.render.ext,e=r?.sky;if(!f||!r||!e||r.targets[P])return;let t=new te(e),d=e.draw,n=f.kind==="webgpu"?null(f,e,t):re(f,e,t);a.options?.clouds==="shadows"&&r.shadow&&n.onGround(r.shadow);let m=r.clouds={noise:n.noise,head:t.head,wanted:()=>t.wanted(),volume:null};e.draw=i=>{d(i),m.volume?.draw(i)||n.draw(i)},r.targets[P]={cap:128,unit:16,dstUnit:16,block:1,upload(i,x,p,h,g){n.upload(i,x,p,h,g),m.volume?.block()}}}var oe=153285860;export{oe as abi,fe as installWorker};

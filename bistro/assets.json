@@ -246,6 +246,20 @@
       "deps": [],
       "residentKib": 683
     },
+    "4007": {
+      "kind": 9,
+      "artifact": "assets/5cc5a0b938e31937.wpfb",
+      "offset": 0,
+      "length": 488,
+      "deps": [
+        "9638463386949333905",
+        "10607825892090769570",
+        "13507352575946392898",
+        "9508653322253094372",
+        "10635932551523652546"
+      ],
+      "residentKib": 1
+    },
     "10520321443202837502": {
       "kind": 3,
       "artifact": "assets/61ce497a0e0956a1.wmat",
@@ -4353,13 +4367,66 @@
     },
     "15324581010371211727": {
       "kind": 2,
-      "artifact": "assets/4121a9c7fb0351de.ktx2",
+      "artifact": "assets/d33dfd9537411f23.ktx2",
       "offset": 0,
-      "length": 2837014,
+      "length": 3329975,
       "deps": [],
       "residentKib": 4077,
       "format": "ktx2",
-      "srgb": false
+      "srgb": false,
+      "whole": true
+    },
+    "10635932551523652546": {
+      "kind": 3,
+      "artifact": "assets/119c917c0ab8e3df.wmat",
+      "offset": 0,
+      "length": 144,
+      "deps": [
+        "17953804674846034861"
+      ],
+      "residentKib": 1
+    },
+    "9638463386949333905": {
+      "kind": 1,
+      "artifact": "assets/64b08308f06e2559.wmesh",
+      "offset": 0,
+      "length": 382,
+      "deps": [],
+      "residentKib": 1
+    },
+    "10607825892090769570": {
+      "kind": 1,
+      "artifact": "assets/745cae99f7745135.wmesh",
+      "offset": 0,
+      "length": 384,
+      "deps": [],
+      "residentKib": 1
+    },
+    "13507352575946392898": {
+      "kind": 1,
+      "artifact": "assets/07e22c84510e10ad.wmesh",
+      "offset": 0,
+      "length": 383,
+      "deps": [],
+      "residentKib": 1
+    },
+    "9508653322253094372": {
+      "kind": 1,
+      "artifact": "assets/6f6e1ac0c48859bf.wmesh",
+      "offset": 0,
+      "length": 377,
+      "deps": [],
+      "residentKib": 1
+    },
+    "17953804674846034861": {
+      "kind": 2,
+      "artifact": "assets/aae28a9b80467899.ktx2",
+      "offset": 0,
+      "length": 56539,
+      "deps": [],
+      "residentKib": 118,
+      "format": "ktx2",
+      "srgb": true
     }
   }
 }

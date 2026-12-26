@@ -12,11 +12,11 @@ struct LightsBlock {
   vec4 lights[768]; // offset 2576
 }; // size 14864
 
-`,v=19,p="brdf(N, V, L, diffuse, f0, a) * (cl_c.rgb * att);";function a(e,c,r){if(e.split(c).length!==2)throw new Error(`render-lights: anchor ${c.trim()} is not once in render-pbr's shader`);return e.replace(c,()=>r+c)}var h=`  color += ambient;
+`,u=19,p="brdf(N, V, L, diffuse, f0, a) * (cl_c.rgb * att);";function a(e,c,r){if(e.split(c).length!==2)throw new Error(`render-lights: anchor ${c.trim()} is not once in render-pbr's shader`);return e.replace(c,()=>r+c)}var h=`  color += ambient;
 `,U=e=>a(a(e,`
 // M4-C7b: the lighting of fs_pbr`,`
 ${B}
-@group(0) @binding(${v}) var<uniform> cl: LightsBlock;
+@group(0) @binding(${u}) var<uniform> cl: LightsBlock;
 `),h,`  let cl_p = frame.view_proj * vec4(world, 1.0);
   let cl_t = clamp(vec2<i32>((cl_p.xy / cl_p.w * 0.5 + 0.5) * vec2(32.0, 16.0)), vec2(0), vec2(31, 15));
   let cl_x = cl_t.x * 2;
@@ -42,7 +42,7 @@ ${B}
       color += ${p}
     }
   }
-`),y=e=>a(a(e,`
+`),k=e=>a(a(e,`
 // M4-C7b: the lighting of main`,`
 ${x}
 layout(std140) uniform Lights { LightsBlock cl; };
@@ -66,4 +66,4 @@ layout(std140) uniform Lights { LightsBlock cl; };
       color += ${p}
     }
   }
-`),w=14,m=7;function k(e){let c=e.render.seam,r=e.render.ext;if(!c||!r||r.lights)return;let n=14864,d={cap:n,unit:16,dstUnit:16,block:1},i=r.lightShadows,b={wgsl:l=>{let t=U(l);return i?i.wgsl(t):t},glsl:l=>{let t=y(l);return i?i.glsl(t):t}},o;if(c.kind==="webgpu"){let l=c.device,t=l.createBuffer({label:"lights",size:n,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});o={...b,glProgram(){},bglEntries:()=>[{binding:v,visibility:GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}},...i?.bglEntries()??[]],bindEntries:()=>[{binding:v,resource:{buffer:t}},...i?.bindEntries()??[]]},(r.targets??=[])[w]={...d,upload:(s,f,g,_,u)=>l.queue.writeBuffer(t,f,u.u8,g,_)}}else{let l=c.gl,t=l.createBuffer();l.bindBuffer(l.UNIFORM_BUFFER,t),l.bufferData(l.UNIFORM_BUFFER,n,l.DYNAMIC_DRAW),l.bindBufferBase(l.UNIFORM_BUFFER,m,t),o={...b,glProgram(s){l.uniformBlockBinding(s,l.getUniformBlockIndex(s,"Lights"),m),i?.glProgram(s)},bglEntries:()=>[],bindEntries:()=>[]},(r.targets??=[])[w]={...d,upload(s,f,g,_,u){l.bindBuffer(l.UNIFORM_BUFFER,t),l.bufferSubData(l.UNIFORM_BUFFER,f,u.u8,g,_)}}}r.lights=o}export{k as installWorker};
+`),w=14,m=7;function y(e){let c=e.render.seam,r=e.render.ext;if(!c||!r||r.lights)return;let n=14864,v={cap:n,unit:16,dstUnit:16,block:1},i=r.lightShadows,d={wgsl:l=>{let t=U(l);return i?i.wgsl(t):t},glsl:l=>{let t=k(l);return i?i.glsl(t):t}},o;if(c.kind==="webgpu"){let l=c.device,t=l.createBuffer({label:"lights",size:n,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});o={...d,glProgram(){},bglEntries:()=>[{binding:u,visibility:GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}},...i?.bglEntries()??[]],bindEntries:()=>[{binding:u,resource:{buffer:t}},...i?.bindEntries()??[]]},(r.targets??=[])[w]={...v,upload:(s,f,g,_,b)=>l.queue.writeBuffer(t,f,b.u8,g,_)}}else{let l=c.gl,t=l.createBuffer();l.bindBuffer(l.UNIFORM_BUFFER,t),l.bufferData(l.UNIFORM_BUFFER,n,l.DYNAMIC_DRAW),l.bindBufferBase(l.UNIFORM_BUFFER,m,t),o={...d,glProgram(s){l.uniformBlockBinding(s,l.getUniformBlockIndex(s,"Lights"),m),i?.glProgram(s)},bglEntries:()=>[],bindEntries:()=>[]},(r.targets??=[])[w]={...v,upload(s,f,g,_,b){l.bindBuffer(l.UNIFORM_BUFFER,t),l.bufferSubData(l.UNIFORM_BUFFER,f,b.u8,g,_)}}}r.lights=o}var F=524961716;export{F as abi,y as installWorker};

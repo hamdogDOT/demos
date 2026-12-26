@@ -1,18 +1,18 @@
-var Ge={header:0,runtimeCaps:1024,frameDesc:4096,stepState:4352,highWater:8192,jsTrace:9216,cvars:12288},Be={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},ge=1024;var Ue=48,Se=256,tt=1<<20,me=(e,r)=>e+r>>>2,at=ge*32,rt=ge*4,lt=Se*Ue,_e=18,u="water-scene",Fe=256,Re=80,Ae={format:"rgba16f",sampled:!0,dynamic:!0};function Le(e){let r=e.u32,i=r[me(e.desc,36)],c=e.base+r[me(e.desc,32)]>>>2;for(let t=0;t<i;t++){let l=c+t*4;if(r[l]!==_e)continue;let p=r[l+2]>>>2;return r[l+3]<=Re?0:r[p]===0?1:r[p+1]===0?2:3}return 0}var We=class{constructor(e,r,i,c,t,l){this.g=e,this.scene=r,this.full=i,this.plain=c,this.ready=t,this.report=l}#t=0;#e=!1;frame(e,r){let i=this.g,c=r||e===3,t=e>1&&this.ready(c)?c?1:2:0;if(this.#e&&t!==2&&(e!==1||r)&&(this.#e=!1,this.#t!==2&&i.dropTarget(u)),t===this.#t)return;let l=this.#t;if(this.#t=t,l>0&&i.removePass(this.full.name),l===2&&(i.removePass(u),this.#e||i.dropTarget(u)),t>0){let p=-1;for(let $ of["main","decals-end","ssao-apply","ssr-apply"])p=Math.max(p,i.passIndex($));let h=i.passes[p+1]?.name;t===2&&(this.#e||i.declareTarget(u,Ae),this.#e=!0,i.addPass(this.scene,h)),i.addPass(t===2?this.full:this.plain,h)}this.report(t>0,t===1)}},Ne=`
+var Te={header:0,runtimeCaps:1024,frameDesc:4096,stepState:4352,highWater:8192,jsTrace:9216,cvars:12288},Be={addr:720896,magic:1413891415,bytes:64,rowBytes:16,allowedPages:[256,512,1024]},me=(e,r)=>e+r>>>2,ge=18,u="water-scene",Ge=256,Ue=80,Se={format:"rgba16f",sampled:!0,dynamic:!0};function Fe(e){let r=e.u32,i=r[me(e.desc,16)],c=e.base+r[me(e.desc,12)]>>>2;for(let t=0;t<i;t++){let l=c+t*4;if(r[l+0]!==ge)continue;let p=r[l+2]>>>2;return r[l+3]<=Ue?0:r[p]===0?1:r[p+1]===0?2:3}return 0}var Re=class{constructor(e,r,i,c,t,l){this.g=e,this.scene=r,this.full=i,this.plain=c,this.ready=t,this.report=l}#t=0;#e=!1;frame(e,r){let i=this.g,c=r||e===3,t=e>1&&this.ready(c)?c?1:2:0;if(this.#e&&t!==2&&(e!==1||r)&&(this.#e=!1,this.#t!==2&&i.dropTarget(u)),t===this.#t)return;let l=this.#t;if(this.#t=t,l>0&&i.removePass(this.full.name),l===2&&(i.removePass(u),this.#e||i.dropTarget(u)),t>0){let p=-1;for(let $ of["main","decals-end","ssao-apply","ssr-apply"])p=Math.max(p,i.passIndex($));let h=i.passes[p+1]?.name;t===2&&(this.#e||i.declareTarget(u,Se),this.#e=!0,i.addPass(this.scene,h)),i.addPass(t===2?this.full:this.plain,h)}this.report(t>0,t===1)}},Le=`
 struct WaterBlock {
   @align(16) params: vec4<f32>,
   @align(16) shores: array<vec4<f32>, 4>,
   @align(16) bodies: array<vec4<f32>, 512>,
 }
 
-`,D=256,ve=7,Ve=8,fe=64,Me=4,Ee="0.5",Ce="1.41421",Ie="2.7e-4",De=(e,r)=>`
+`,D=256,ve=7,Ae=8,fe=64,We=4,Ve="0.5",Ne="1.41421",Me="2.7e-4",Ee=(e,r)=>`
     ${e("n")} = float(j);
-    ${e("r")} = ${Ve}.0 * exp2(2.0 * fract(n * 0.7548777));
+    ${e("r")} = ${Ae}.0 * exp2(2.0 * fract(n * 0.7548777));
     ${e("w")} = 1.13 * (fract(n * 0.5698403) + fract(n * 0.3247180) - 1.0);
     ${r} k = round(r * vec2(cos(w), sin(w)));
     ${e("e")} = length(k) / size;
     ${e("a")} = 6.2831853 * (dot(k, uv) + fract(n * n * 0.3819660));
-    o += vec4(k * cos(a), k * sin(a)) / length(k) * exp(-5.5 * e * e);`,He=`struct SeaOut { @builtin(position) at: vec4<f32>, @location(0) @interpolate(flat) mip: u32 }
+    o += vec4(k * cos(a), k * sin(a)) / length(k) * exp(-5.5 * e * e);`,Ce=`struct SeaOut { @builtin(position) at: vec4<f32>, @location(0) @interpolate(flat) mip: u32 }
 @vertex
 fn vs_sea(@builtin(vertex_index) i: u32, @builtin(instance_index) m: u32) -> SeaOut { return SeaOut(vec4(f32(i & 1u) * 4.0 - 1.0, f32(i >> 1u) * 4.0 - 1.0, 0.0, 1.0), m); }
 @fragment
@@ -20,18 +20,18 @@ fn fs_sea(i: SeaOut) -> @location(0) vec4<f32> {
   let size = f32(${D}u >> i.mip);
   let uv = i.at.xy / size;
   var o = vec4(0.0);
-  for (var j = 1; j <= ${fe}; j++) {${De(e=>`let ${e}`,"let").replaceAll("float(j)","f32(j)")}
+  for (var j = 1; j <= ${fe}; j++) {${Ee(e=>`let ${e}`,"let").replaceAll("float(j)","f32(j)")}
   }
   return o * ${(Math.sqrt(2/fe)/6.4).toFixed(7)} + 0.5;
 }
-`,xe="0.0397887",Xe="0.02",be="0.8",Ye="1.5",C="0.35",I="0.06",Je="smoothstep(0.35, 0.9, 0.5 * min(rim * 2.0, 1.0) + 0.12 * pow(rim, 6.0) + (lace.x + lace.z - 1.0) * 1.9)",ye=`  let vp = frame.view_proj;
+`,xe="0.0397887",Ie="0.02",be="0.8",De="1.5",C="0.35",I="0.06",He="smoothstep(0.35, 0.9, 0.5 * min(rim * 2.0, 1.0) + 0.12 * pow(rim, 6.0) + (lace.x + lace.z - 1.0) * 1.9)",ye=`  let vp = frame.view_proj;
   let w0 = dot(vec4(vp[0].w, vp[1].w, vp[2].w, vp[3].w), vec4(i.world, 1.0));
   let behind = textureLoad(wa_scene, vec2<i32>(i.pos.xy), 0);
-`,Ke=(e,r,i,c)=>`  ${e} wide_m = wa.shores[${i} >> 6${c}][(${i} >> 4${c}) & 3${c}] * clamp(0.65 + (slow.x + slow.z - 1.0) * 1.6, 0.25, 1.2);
-  ${e} deep = max(behind.a - w0, 0.0) * abs(frame.camera_pos.y - ${r}.y) / w0;
-  ${e} rim = clamp(max(1.0 - deep / wide_m, 0.4 * (3.56 * (${r}.y - at.y) - deep) / wide_m), 0.0, 1.0) * step(behind.a, 65000.0) * clamp(1024.0 * wide_m / max(abs(frame.camera_pos.y - ${r}.y), 1.0) - 1.0, 0.0, 1.0);
-`,Qe=(e,r,i=!1,c=!1,t=!1,l=!1)=>`
-${Ne}
+`,Xe=(e,r,i,c)=>`  ${e} wide_m = wa.shores[${i} >> 6${c}][(${i} >> 4${c}) & 3${c}] * clamp(0.65 + (slow.x + slow.z - 1.0) * 1.6, 0.25, 1.2);
+  ${e} deep = max(behind.a - w0, 0.0) * abs(frame.camera_time.y - ${r}.y) / w0;
+  ${e} rim = clamp(max(1.0 - deep / wide_m, 0.4 * (3.56 * (${r}.y - at.y) - deep) / wide_m), 0.0, 1.0) * step(behind.a, 65000.0) * clamp(1024.0 * wide_m / max(abs(frame.camera_time.y - ${r}.y), 1.0) - 1.0, 0.0, 1.0);
+`,Ye=(e,r,i=!1,c=!1,t=!1,l=!1)=>`
+${Le}
 @group(1) @binding(0) var<uniform> wa: WaterBlock;
 @group(1) @binding(1) var<uniform> wa_rect: vec4<f32>;
 @group(1) @binding(2) var wa_scene: texture_2d<f32>;
@@ -123,9 +123,9 @@ ${t?`  let span = clamp(min(e.x, e.y), 0.0, 1.0);
 `:`  let stp = clamp(min(e.x, e.y), 0.0, 1.0) / 16.0;
 `}  let k0 = 1.0 / a.w;
   let dk = 1.0 / c.w - k0;
-  let y0 = o.y - frame.camera_pos.y;
+  let y0 = o.y - frame.camera_time.y;
   let h0 = y0 * k0;
-  let dh = (o.y + r.y * reach - frame.camera_pos.y) / c.w - h0;
+  let dh = (o.y + r.y * reach - frame.camera_time.y) / c.w - h0;
   var lo = 0.0;
   var hi = 0.0;
   var found = 0.0;
@@ -165,10 +165,10 @@ ${t?`  var sure = 0.0;
   let near = clamp(2.0 - (wr - s.a) / (0.1 + 0.02 * wr), 0.0, 1.0);
   let edge = clamp((1.0 - max(abs(p.x) * 0.8, abs(p.y))) * 10.0, 0.0, 1.0);
   let q = o.xz + r.xz * (reach * hi * wr / c.w) - wa.bodies[b].xz;
-  var top = wa.bodies[b].y - frame.camera_pos.y;
+  var top = wa.bodies[b].y - frame.camera_time.y;
 ${t?`    let sw = u32(wa.bodies[b + 4u].w);
     let u = q + wa.bodies[b].xz - wa.bodies[sw].xz;
-    let ud = length(vec3(q + wa.bodies[b].xz - frame.camera_pos.xz, top));
+    let ud = length(vec3(q + wa.bodies[b].xz - frame.camera_time.xz, top));
     top += swell_at(sw, u - swell_at(sw, u, ud).xy, ud).z;
 `:c?"":`  for (var j = 4u; j < 8u; j++) {
     let w = wa.bodies[b + j];
@@ -216,7 +216,7 @@ ${t?`  let sw = u32(wa.bodies[i.b + 4u].w);
   var lost = 0.0;
 ${t?`  var m = vec3(0.0);
   var kept = 0.0;
-  let away = length(frame.camera_pos - i.world);
+  let away = length(frame.camera_time.xyz - i.world);
   for (var j = sw + 4u; j < sw + 16u; j++) {
     let w = wa.bodies[j];
     let k = length(w.xy);
@@ -247,19 +247,19 @@ ${t?`  var m = vec3(0.0);
     let a = wa.bodies[i.b + j + 1u];
 ${t?`    let amt = select(${i?"select(1.0, 2.0, j == 12u)":"1.0"}, clamp(1.0 - kept / max(a.w, 1e-12), 0.0, 1.0), j == 8u);
 `:""}    let turn = mat2x2(m.x, -m.y, m.y, m.x);
-    let s = (textureSampleGrad(wa_sea, wa_samp, turn * p - m.zw, turn * dx, turn * dy) - ${Ee}) * ${t?"a.z * sqrt(amt)":i?`(a.z * ${Ce})`:"a.z"};
+    let s = (textureSampleGrad(wa_sea, wa_samp, turn * p - m.zw, turn * dx, turn * dy) - ${Ve}) * ${t?"a.z * sqrt(amt)":i?`(a.z * ${Ne})`:"a.z"};
     tilt += (s.xy * a.x + s.zw * a.y) * turn;
     let u = vec2(dot(m.xy, dx), dot(m.xy, dy));
     let q = 0.5 * dot(u, u) + wide * dot(m.xy, m.xy);
-    lost += ${t?"amt * ":i?"2.0 * ":""}a.w * q / (q + ${Ie});${t?`
+    lost += ${t?"amt * ":i?"2.0 * ":""}a.w * q / (q + ${Me});${t?`
     fold += how.x * length(m.xy) * (s.z * a.x - s.x * a.y);`:""}
   }
-${t?`  let ${l?"crest":"white"} = 1.0 / (1.0 + exp((how.z - fold) * 1.7 / sqrt(how.x * how.x * 0.5 * lost + ${Xe} * how.w * how.w + 1e-12)));
+${t?`  let ${l?"crest":"white"} = 1.0 / (1.0 + exp((how.z - fold) * 1.7 / sqrt(how.x * how.x * 0.5 * lost + ${Ie} * how.w * how.w + 1e-12)));
 `:""}${l?`${ye}  let lace = textureSampleGrad(wa_sea, wa_samp, p * ${C}, dx * ${C}, dy * ${C});
   let slow = textureSampleGrad(wa_sea, wa_samp, p * ${I} - wa.bodies[i.b + 8u].zw, dx * ${I}, dy * ${I});
-${Ke("let","i.world","i.b","u")}  let white = ${t?"max(crest, ":""}${Je} * min(rim * 5.0, 1.0)${t?")":""};
+${Xe("let","i.world","i.b","u")}  let white = ${t?"max(crest, ":""}${He} * min(rim * 5.0, 1.0)${t?")":""};
 `:""}  let n = normalize(vec3(-tilt.x, 1.0, -tilt.y));
-  let eye = frame.camera_pos - i.world;
+  let eye = frame.camera_time.xyz - i.world;
   let len = length(eye);
   let V = eye / len;
   var R = reflect(-V, n);
@@ -270,7 +270,7 @@ ${Ke("let","i.world","i.b","u")}  let white = ${t?"max(crest, ":""}${Je} * min(r
   let fv = 1.0 - clamp(dot(N, V), 0.0, 1.0);
   let F = ${t||l?"(0.02 + 0.98 * fv * fv * fv * fv * fv) * (1.0 - white)":"0.02 + 0.98 * fv * fv * fv * fv * fv"};
   let expo = lighting.exposure_flags.x;
-${e?`  let T = ${t?"(1.0 - white) * ":""}exp(-k2.rgb * ${Ye});
+${e?`  let T = ${t?"(1.0 - white) * ":""}exp(-k2.rgb * ${De});
   let body = ${t||l?"mix(":""}k3.rgb * (vec3(1.0) - T)${t||l?`, vec3(${be}), white)`:""};
   let lit = pbr_light(i.world, N, vec3(0.0, 1.0, 0.0), V, body, vec3(0.02), rough, 1.0, body * sh9_irradiance(N) / PI);
   let alpha = 1.0 - (1.0 - F) * dot(T, vec3(1.0 / 3.0));
@@ -295,7 +295,7 @@ ${e?`  let T = ${t?"(1.0 - white) * ":""}exp(-k2.rgb * ${Ye});
   let shore = clamp(d0 * max(V.y, dot(V, n)) * 20.0, 0.0, 1.0);
   return vec4(mix(behind.rgb, c, shore), 1.0);
 }`}
-`,Ze=e=>`
+`,Je=e=>`
 @group(1) @binding(3) var wa_color: texture_2d<f32>;
 @group(1) @binding(4) var wa_depth: texture_depth_${e?"multisampled_":""}2d;
 @vertex
@@ -309,4 +309,4 @@ fn fs_wscene(@builtin(position) at: vec4<f32>) -> @location(0) vec4<f32> {
   let al = dot(r2.xyz, r3.xyz) / dot(r3.xyz, r3.xyz);
   return vec4(textureLoad(wa_color, p, 0).rgb, min((r2.w - al * r3.w) / max(textureLoad(wa_depth, p, 0) - al, 1e-9), 65000.0));
 }
-`,he=1023;function et(e,r,i,c,t){let l=e.device,p=GPUShaderStage.FRAGMENT,h=GPUShaderStage.VERTEX,$=l.createBuffer({label:"water",size:8272,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),v=l.createBuffer({label:"water-rect",size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),m=new Uint16Array(6*he);for(let a=0;a<2*he;a++){let o=a&1;m[3*a]=a+o,m[3*a+1]=a+1-o,m[3*a+2]=a+2}let q=l.createBuffer({label:"water-row",size:m.byteLength,usage:GPUBufferUsage.INDEX|GPUBufferUsage.COPY_DST});l.queue.writeBuffer(q,0,m);let z=new Float32Array(4),O=new Uint32Array(16),T=new Uint32Array(16),A=0,L=!0,G=!1,B=0,H=e.main.samples===4,X={sampleType:"unfilterable-float"},Y=[{binding:0,visibility:h|p,buffer:{type:"uniform"}},{binding:5,visibility:p,texture:{}},{binding:6,visibility:p,sampler:{}}],J=l.createBindGroupLayout({label:"water-plain",entries:Y}),K=l.createBindGroupLayout({label:"water",entries:[...Y,{binding:1,visibility:p,buffer:{type:"uniform"}},{binding:2,visibility:p,texture:X}]}),Q=l.createBindGroupLayout({label:u,entries:[{binding:3,visibility:p,texture:X},{binding:4,visibility:p,texture:{sampleType:"depth",multisampled:H}}]}),Z=l.createTexture({label:"water-sea",size:[D,D],mipLevelCount:ve,format:"rgba8unorm",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT}),$e=l.createSampler({addressModeU:"repeat",addressModeV:"repeat",magFilter:"linear",minFilter:"linear",mipmapFilter:"linear",maxAnisotropy:t?1:Me}),ee=[{binding:0,resource:{buffer:$}},{binding:5,resource:Z.createView()},{binding:6,resource:$e}],ze=l.createBindGroup({layout:J,entries:ee}),je=()=>{let a=l.createShaderModule({label:"water-sea",code:He});return l.createRenderPipelineAsync({label:"water-sea",layout:"auto",vertex:{module:a,entryPoint:"vs_sea"},fragment:{module:a,entryPoint:"fs_sea",targets:[{format:"rgba8unorm"}]}}).then(o=>{let s=l.createCommandEncoder({label:"water-sea"});for(let n=0;n<ve;n++){let d=s.beginRenderPass({label:"water-sea",colorAttachments:[{view:Z.createView({baseMipLevel:n,mipLevelCount:1}),loadOp:"clear",storeOp:"store"}]});d.setPipeline(o),d.draw(3,1,0,n),d.end()}l.queue.submit([s.finish()]),ae=!0}).catch(N)},x=[],W=null,te=!1,ae=!1,N=a=>console.error("[weft/render-water] pipeline",a),j=(a,o,s,n=!1,d=!1,w=!1)=>{let b=a+(s?2:0)+(n?4:d?8:0)+(w?16:0);x[b]=null;let f=l.createShaderModule({label:"water",code:r.code+Qe(s,i,t,n,d,w)}),_=s?{color:{srcFactor:"src-alpha",dstFactor:"one-minus-src-alpha",operation:"add"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha",operation:"add"}}:void 0,R=o.targets(_,i>0?1<<i:0),E=i>0?R.slice(0,i+1).map((g,P)=>P===0||P===i?g:null):R.slice(0,1),k=l.createRenderPipelineAsync({label:"water",layout:l.createPipelineLayout({bindGroupLayouts:[r.layout,s?J:K]}),vertex:{module:f,entryPoint:"vs_water"},fragment:{module:f,entryPoint:"fs_water",targets:E,constants:{HDR:o.hdr?1:0}},primitive:{topology:"triangle-list"},depthStencil:{format:o.depthFormat,depthWriteEnabled:!0,depthCompare:o.depthCompare},multisample:{count:o.samples}}).then(g=>{x[b]=g},N);if(s||n||d||w||te)return k;te=!0;let y=l.createShaderModule({label:u,code:r.code+Ze(H)});return Promise.all([k,l.createRenderPipelineAsync({label:u,layout:l.createPipelineLayout({bindGroupLayouts:[r.layout,Q]}),vertex:{module:y,entryPoint:"vs_wscene"},fragment:{module:y,entryPoint:"fs_wscene",targets:[{format:"rgba16float"}]}}).then(g=>{W=g},N)]).then(()=>{})},re=!0,le=a=>{let o=j(e.mode,e.main,a);return re&&(re=!1,o=Promise.all([o,je()]).then(()=>{}),e.addVariant(s=>j(e.mode^1,s.main,!s.main.hdr))),o},ke=a=>{let o=x[a?e.mode+2:e.mode];if(o===void 0&&le(a),o&&!L&&x[(a?6:4)+e.mode]===void 0&&j(e.mode,e.main,a,!0),o&&G&&x[(a?10:8)+e.mode]===void 0&&j(e.mode,e.main,a,!1,!0),o&&B&&!a)for(let s of[16,24])x[s+e.mode]===void 0&&(s===16||G)&&j(e.mode,e.main,!1,!1,s===24,!0);return!!o&&ae&&(a||W!==null)},ie=-1,oe=-1,se=null,ne=null,Pe=a=>{if(a.epoch!==ie)se=l.createBindGroup({layout:Q,entries:[{binding:3,resource:a.view("main-out")},{binding:4,resource:a.view("depth")}]}),ne=l.createBindGroup({layout:K,entries:[...ee,{binding:1,resource:{buffer:v}},{binding:2,resource:a.view(u)}]});else if(a.scaleEpoch===oe)return;ie=a.epoch,oe=a.scaleEpoch,z[0]=a.rectW(u),z[1]=a.rectH(u),l.queue.writeBuffer(v,0,z)},de={view:void 0,loadOp:"clear",storeOp:"store"},qe={label:u,colorAttachments:[de]},ce={name:u,reads:["main-out","depth"],writes:[u],encode(a,o){Pe(o),de.view=o.view(u);let s=a.beginRenderPass(qe);o.viewport(s,ce.index),s.setPipeline(W),s.setBindGroup(0,r.group()),s.setBindGroup(1,se),s.draw(3),s.end()}},U={view:void 0,loadOp:"load",storeOp:"store"},S={view:void 0,loadOp:"load",storeOp:"store"},V={view:void 0,depthLoadOp:"load",depthStoreOp:"store"},F=[U];if(i>0){for(;F.length<i;)F.push(null);F.push(S)}let Oe={label:"water",colorAttachments:F,depthStencilAttachment:V},M=i>0?["main-color","depth","out:velocity"]:["main-color","depth"],pe=a=>{let o={name:"water",reads:a?M:[...M,u],writes:M,encode(s,n){let d=o.index;U.view=n.view("main-color"),U.storeOp=n.storeOp(d,0),U.resolveTarget=n.resolveTarget(d,0),V.view=n.view("depth"),V.depthStoreOp=n.storeOp(d,1),i>0&&(S.view=n.view("out:velocity"),S.storeOp=n.storeOp(d,2),S.resolveTarget=n.resolveTarget(d,2));let w=s.beginRenderPass(Oe);n.viewport(w,d);let b=a?e.mode+2:e.mode,f=(L?null:x[b+4])??x[b],_=x[b+8],R=a?null:x[b+16],E=a?null:x[b+24],k=null;w.setBindGroup(0,r.group()),w.setBindGroup(1,a?ze:ne),w.setIndexBuffer(q,"uint16");for(let y=0;y<A;y++){let g=_&&T[y]>0,P=g?T[y]:O[y],we=(B>>y&1)!==0,ue=g?we&&E||_:we&&R||f;ue!==k&&w.setPipeline(k=ue),w.drawIndexed(6*P,P,0,0,y<<(g?10:8))}w.end()}};return o},Te=new We(e.graph,ce,pe(!1),pe(!0),ke,c);return{start:le,frame:(a,o)=>Te.frame(a,o),upload(a,o,s,n,d){l.queue.writeBuffer($,o,d.u8,s,n),A=Math.min(d.f32[s>>>2],16),L=d.f32[(s>>>2)+2]!==0;let w=d.f32,b=s+80>>>2;G=!1,B=0;for(let f=0;f<A;f++){let _=b+f*(Fe>>>2);w[(s+16>>>2)+f]>0&&(B|=1<<f),O[f]=w[_+3],T[f]=w[_+19]>=16?w[b+w[_+19]*4+3]:0,T[f]>0&&(G=!0)}}}}function it(e){let r=e.render.seam,i=e.render.ext;if(!r||!i||i.water)return;r.kind==="webgpu"?r.graph.declareTarget("depth",{format:r.depthTarget,sampled:!0,samples:r.main.samples}):r.graph.declareTarget("depth-copy",{format:r.depthTarget,sampled:!0,copyOf:"depth"});let c=e.options?.water==="start",t=(v,m)=>e.report?.("render-water",{active:v,plain:m}),l=e.core?new Uint32Array(e.core.buffer,Be.addr+Ge.runtimeCaps,8)[4]&255:0,p=l===1||l===2,h=null,$=()=>{};if(i.water={lit(v){let m=i.taa?.velocity??0;h=r.kind==="webgpu"?et(r,v,m,t,p):null(r,v,m,t,p),c&&h.start(!r.main.hdr).then($)},frame(v,m){h?.frame(Le(v),m||!r.main.hdr)}},i.post??={want(){},flags(){i.water.frame(r.frame,!0)}},(i.targets??=[])[_e]={cap:8272,unit:16,dstUnit:16,block:1,upload:(v,m,q,z,O)=>h?.upload(v,m,q,z,O)},t(!1,!1),c)return new Promise(v=>{$=v})}export{it as installWorker};
+`,he=1023;function Ke(e,r,i,c,t){let l=e.device,p=GPUShaderStage.FRAGMENT,h=GPUShaderStage.VERTEX,$=l.createBuffer({label:"water",size:8272,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),v=l.createBuffer({label:"water-rect",size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),m=new Uint16Array(6*he);for(let a=0;a<2*he;a++){let s=a&1;m[3*a]=a+s,m[3*a+1]=a+1-s,m[3*a+2]=a+2}let q=l.createBuffer({label:"water-row",size:m.byteLength,usage:GPUBufferUsage.INDEX|GPUBufferUsage.COPY_DST});l.queue.writeBuffer(q,0,m);let z=new Float32Array(4),O=new Uint32Array(16),T=new Uint32Array(16),L=0,A=!0,B=!1,G=0,H=e.main.samples===4,X={sampleType:"unfilterable-float"},Y=[{binding:0,visibility:h|p,buffer:{type:"uniform"}},{binding:5,visibility:p,texture:{}},{binding:6,visibility:p,sampler:{}}],J=l.createBindGroupLayout({label:"water-plain",entries:Y}),K=l.createBindGroupLayout({label:"water",entries:[...Y,{binding:1,visibility:p,buffer:{type:"uniform"}},{binding:2,visibility:p,texture:X}]}),Q=l.createBindGroupLayout({label:u,entries:[{binding:3,visibility:p,texture:X},{binding:4,visibility:p,texture:{sampleType:"depth",multisampled:H}}]}),Z=l.createTexture({label:"water-sea",size:[D,D],mipLevelCount:ve,format:"rgba8unorm",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT}),_e=l.createSampler({addressModeU:"repeat",addressModeV:"repeat",magFilter:"linear",minFilter:"linear",mipmapFilter:"linear",maxAnisotropy:t?1:We}),ee=[{binding:0,resource:{buffer:$}},{binding:5,resource:Z.createView()},{binding:6,resource:_e}],$e=l.createBindGroup({layout:J,entries:ee}),ze=()=>{let a=l.createShaderModule({label:"water-sea",code:Ce});return l.createRenderPipelineAsync({label:"water-sea",layout:"auto",vertex:{module:a,entryPoint:"vs_sea"},fragment:{module:a,entryPoint:"fs_sea",targets:[{format:"rgba8unorm"}]}}).then(s=>{let o=l.createCommandEncoder({label:"water-sea"});for(let n=0;n<ve;n++){let d=o.beginRenderPass({label:"water-sea",colorAttachments:[{view:Z.createView({baseMipLevel:n,mipLevelCount:1}),loadOp:"clear",storeOp:"store"}]});d.setPipeline(s),d.draw(3,1,0,n),d.end()}l.queue.submit([o.finish()]),ae=!0}).catch(V)},x=[],W=null,te=!1,ae=!1,V=a=>console.error("[weft/render-water] pipeline",a),j=(a,s,o,n=!1,d=!1,w=!1)=>{let b=a+(o?2:0)+(n?4:d?8:0)+(w?16:0);x[b]=null;let f=l.createShaderModule({label:"water",code:r.code+Ye(o,i,t,n,d,w)}),_=o?{color:{srcFactor:"src-alpha",dstFactor:"one-minus-src-alpha",operation:"add"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha",operation:"add"}}:void 0,R=s.targets(_,i>0?1<<i:0),E=i>0?R.slice(0,i+1).map((g,P)=>P===0||P===i?g:null):R.slice(0,1),k=l.createRenderPipelineAsync({label:"water",layout:l.createPipelineLayout({bindGroupLayouts:[r.layout,o?J:K]}),vertex:{module:f,entryPoint:"vs_water"},fragment:{module:f,entryPoint:"fs_water",targets:E,constants:{HDR:s.hdr?1:0}},primitive:{topology:"triangle-list"},depthStencil:{format:s.depthFormat,depthWriteEnabled:!0,depthCompare:s.depthCompare},multisample:{count:s.samples}}).then(g=>{x[b]=g},V);if(o||n||d||w||te)return k;te=!0;let y=l.createShaderModule({label:u,code:r.code+Je(H)});return Promise.all([k,l.createRenderPipelineAsync({label:u,layout:l.createPipelineLayout({bindGroupLayouts:[r.layout,Q]}),vertex:{module:y,entryPoint:"vs_wscene"},fragment:{module:y,entryPoint:"fs_wscene",targets:[{format:"rgba16float"}]}}).then(g=>{W=g},V)]).then(()=>{})},re=!0,le=a=>{let s=j(e.mode,e.main,a);return re&&(re=!1,s=Promise.all([s,ze()]).then(()=>{}),e.addVariant(o=>j(e.mode^1,o.main,!o.main.hdr))),s},je=a=>{let s=x[a?e.mode+2:e.mode];if(s===void 0&&le(a),s&&!A&&x[(a?6:4)+e.mode]===void 0&&j(e.mode,e.main,a,!0),s&&B&&x[(a?10:8)+e.mode]===void 0&&j(e.mode,e.main,a,!1,!0),s&&G&&!a)for(let o of[16,24])x[o+e.mode]===void 0&&(o===16||B)&&j(e.mode,e.main,!1,!1,o===24,!0);return!!s&&ae&&(a||W!==null)},ie=-1,se=-1,oe=null,ne=null,ke=a=>{if(a.epoch!==ie)oe=l.createBindGroup({layout:Q,entries:[{binding:3,resource:a.view("main-out")},{binding:4,resource:a.view("depth")}]}),ne=l.createBindGroup({layout:K,entries:[...ee,{binding:1,resource:{buffer:v}},{binding:2,resource:a.view(u)}]});else if(a.scaleEpoch===se)return;ie=a.epoch,se=a.scaleEpoch,z[0]=a.rectW(u),z[1]=a.rectH(u),l.queue.writeBuffer(v,0,z)},de={view:void 0,loadOp:"clear",storeOp:"store"},Pe={label:u,colorAttachments:[de]},ce={name:u,reads:["main-out","depth"],writes:[u],encode(a,s){ke(s),de.view=s.view(u);let o=a.beginRenderPass(Pe);s.viewport(o,ce.index),o.setPipeline(W),o.setBindGroup(0,r.group()),o.setBindGroup(1,oe),o.draw(3),o.end()}},U={view:void 0,loadOp:"load",storeOp:"store"},S={view:void 0,loadOp:"load",storeOp:"store"},N={view:void 0,depthLoadOp:"load",depthStoreOp:"store"},F=[U];if(i>0){for(;F.length<i;)F.push(null);F.push(S)}let qe={label:"water",colorAttachments:F,depthStencilAttachment:N},M=i>0?["main-color","depth","out:velocity"]:["main-color","depth"],pe=a=>{let s={name:"water",reads:a?M:[...M,u],writes:M,encode(o,n){let d=s.index;U.view=n.view("main-color"),U.storeOp=n.storeOp(d,0),U.resolveTarget=n.resolveTarget(d,0),N.view=n.view("depth"),N.depthStoreOp=n.storeOp(d,1),i>0&&(S.view=n.view("out:velocity"),S.storeOp=n.storeOp(d,2),S.resolveTarget=n.resolveTarget(d,2));let w=o.beginRenderPass(qe);n.viewport(w,d);let b=a?e.mode+2:e.mode,f=(A?null:x[b+4])??x[b],_=x[b+8],R=a?null:x[b+16],E=a?null:x[b+24],k=null;w.setBindGroup(0,r.group()),w.setBindGroup(1,a?$e:ne),w.setIndexBuffer(q,"uint16");for(let y=0;y<L;y++){let g=_&&T[y]>0,P=g?T[y]:O[y],we=(G>>y&1)!==0,ue=g?we&&E||_:we&&R||f;ue!==k&&w.setPipeline(k=ue),w.drawIndexed(6*P,P,0,0,y<<(g?10:8))}w.end()}};return s},Oe=new Re(e.graph,ce,pe(!1),pe(!0),je,c);return{start:le,frame:(a,s)=>Oe.frame(a,s),upload(a,s,o,n,d){l.queue.writeBuffer($,s,d.u8,o,n),L=Math.min(d.f32[o>>>2],16),A=d.f32[(o>>>2)+2]!==0;let w=d.f32,b=o+80>>>2;B=!1,G=0;for(let f=0;f<L;f++){let _=b+f*(Ge>>>2);w[(o+16>>>2)+f]>0&&(G|=1<<f),O[f]=w[_+3],T[f]=w[_+19]>=16?w[b+w[_+19]*4+3]:0,T[f]>0&&(B=!0)}}}}function Qe(e){let r=e.render.seam,i=e.render.ext;if(!r||!i||i.water)return;r.kind==="webgpu"?r.graph.declareTarget("depth",{format:r.depthTarget,sampled:!0,samples:r.main.samples}):r.graph.declareTarget("depth-copy",{format:r.depthTarget,sampled:!0,copyOf:"depth"});let c=e.options?.water==="start",t=(v,m)=>e.report?.("render-water",{active:v,plain:m}),l=e.core?new Uint32Array(e.core.buffer,Be.addr+Te.runtimeCaps,8)[4]&255:0,p=l===1||l===2,h=null,$=()=>{};if(i.water={lit(v){let m=i.taa?.velocity??0;h=r.kind==="webgpu"?Ke(r,v,m,t,p):null(r,v,m,t,p),c&&h.start(!r.main.hdr).then($)},frame(v,m){h?.frame(Fe(v),m||!r.main.hdr)}},i.post??={want(){},flags(){i.water.frame(r.frame,!0)}},(i.targets??=[])[ge]={cap:8272,unit:16,dstUnit:16,block:1,upload:(v,m,q,z,O)=>h?.upload(v,m,q,z,O)},t(!1,!1),c)return new Promise(v=>{$=v})}var Ze=585390918;export{Ze as abi,Qe as installWorker};

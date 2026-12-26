@@ -1,17 +1,32 @@
 {
   "abi": {
-    "asset": 1,
-    "draw": 1,
-    "field": 1,
-    "layout": 1,
-    "meta": 1,
-    "msg": 1,
-    "world": 1
+    "asset": 669644505,
+    "draw": 1077742254,
+    "layout": 251523601,
+    "msg": 496561961,
+    "asset-cache": 721822535,
+    "asset-image": 721822535,
+    "asset-ktx2": 721822535,
+    "asset-mesh": 721822535,
+    "material-hooks": 721822535,
+    "quality": 721822535,
+    "render-bloom": 721822535,
+    "render-light-shadows": 524961716,
+    "render-lightmap": 721822535,
+    "render-lights": 524961716,
+    "render-pbr": 969017242,
+    "render-post": 721822535,
+    "render-probes": 1690405811,
+    "render-shadow": 1261114410,
+    "render-ssao": 721822535,
+    "render-ssr": 721822535,
+    "render-taa": 1410951171,
+    "ui-dom": 461407813
   },
   "engineVersion": "0.0.1",
   "coreMib": 64,
   "pages": 1024,
-  "schemaHash": 1356938305,
+  "schemaHash": 830577104,
   "capacities": {
     "maxEntities": 262144,
     "maxRenderSlots": 262144,
@@ -46,6 +61,7 @@
   "options": {
     "shadow": "2,2048",
     "taa": "max:0.5/0.6/0.77/1",
+    "texmax": "512/0/0/0",
     "hooks": "[{\"name\":\"polish\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh1_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh1_surface(PbrSurface s, PbrHookIn h) {\\n  PbrSurface o = s;\\n  o.roughness = max(s.roughness * h.params.x, h.params.y);\\n  return o;\\n}\\n\"},{\"name\":\"lamp\",\"fns\":[\"surface\"],\"wgsl\":\"fn mh2_surface(s: PbrSurface, h: PbrHookIn) -> PbrSurface {\\n  var o = s;\\n  o.emissive = s.emissive * h.params.xyz;\\n  return o;\\n}\\n\",\"glsl\":\"PbrSurface mh2_surface(PbrSurface s, PbrHookIn h) {\\n  s.emissive *= h.params.xyz;\\n  return s;\\n}\\n\"}]"
   },
   "regions": [

@@ -18,7 +18,7 @@
   <div id="hud"><div id="status">loading…</div></div>
   <div id="ui"></div>
   
-  <script>window.weft={worker:new Worker("./worker.js?v=411bdb1b",{type:"module",name:"weft-game"}),workerEarly:[]},weft.worker.onmessage=function(e){weft.workerEarly.push(e)},weft.worker.onerror=function(e){weft.workerError=e.message||"worker.js failed to load"};</script>
-  <script type="module" src="./main.js?v=411bdb1b"></script>
+  <script>window.weft={worker:new Worker("./worker.js?v=458c4bb8",{type:"module",name:"weft-game"}),workerEarly:[]},weft.worker.onmessage=function(e){weft.workerEarly.push(e)},weft.worker.onerror=function(e){weft.workerError=e.message||"worker.js failed to load"};</script>
+  <script type="module" src="./main.js?v=458c4bb8"></script>
 <script>(()=>{const s=document.getElementById("status");if(!s)return;const f=()=>{s.style.display=s.textContent.startsWith("backend")?"none":""};new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true})})()</script></body>
 </html>
